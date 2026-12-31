@@ -768,5 +768,61 @@
       "گشتاور",
       "مکانیک موتور"
     ]
+  },
+  {
+    "id": "disc-lock-chain-anti-theft",
+    "t": "مقایسه قفل دیسک، زنجیر فولادی و قفل U: بهترین ترکیب ضدسرقت چیست؟",
+    "e": "Motorcycle Disc Lock vs Chain vs U-Lock",
+    "c": "ضدسرقت، باکس، ترک‌بند و هولدر",
+    "l": "beginner",
+    "f": "data/security-luggage-mounts/security-luggage-mounts-01.json",
+    "g": [
+      "قفل دیسک",
+      "ضدسرقت",
+      "زنجیر ضدسرقت",
+      "امنیت موتور"
+    ]
+  },
+  {
+    "id": "gps-tracker-motorcycle-guide",
+    "t": "ردیاب GPS موتورسیکلت: مصرف باتری، محل نصب مخفی و نکات مهم",
+    "e": "Motorcycle GPS Tracker Installation & Battery Tips",
+    "c": "ضدسرقت، باکس، ترک‌بند و هولدر",
+    "l": "intermediate",
+    "f": "data/security-luggage-mounts/security-luggage-mounts-01.json",
+    "g": [
+      "ردیاب موتور",
+      "GPS",
+      "دزدگیر",
+      "امنیت"
+    ]
+  },
+  {
+    "id": "top-box-weight-balance",
+    "t": "نصب باکس عقب (Top Box) و ترک‌بند: حداکثر وزن مجاز و اثر بر تعادل",
+    "e": "Motorcycle Top Box & Rack Weight Limits",
+    "c": "ضدسرقت، باکس، ترک‌بند و هولدر",
+    "l": "beginner",
+    "f": "data/security-luggage-mounts/security-luggage-mounts-01.json",
+    "g": [
+      "باکس موتور",
+      "ترک بند",
+      "سفر",
+      "تعادل موتور"
+    ]
+  },
+  {
+    "id": "phone-holder-vibration-danger",
+    "t": "هولدر موبایل روی موتور: چرا لرزش فرمان دوربین گوشی را خراب می‌کند؟",
+    "e": "Motorcycle Phone Mounts & Camera OIS Damage",
+    "c": "ضدسرقت، باکس، ترک‌بند و هولدر",
+    "l": "beginner",
+    "f": "data/security-luggage-mounts/security-luggage-mounts-01.json",
+    "g": [
+      "هولدر موبایل",
+      "لرزش فرمان",
+      "مسیریابی",
+      "لوازم جانبی"
+    ]
   }
 ]
