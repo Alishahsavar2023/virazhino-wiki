@@ -368,5 +368,63 @@
       "دانستنی",
       "مشخصات"
     ]
+  },
+  {
+    "id": "chain-tension-lube-guide",
+    "t": "تنظیم خلاصی و روغن‌کاری اصولی زنجیر موتور",
+    "e": "Motorcycle Chain Tension & Lubrication Guide",
+    "c": "انتقال قدرت، زنجیر و کلاچ",
+    "l": "beginner",
+    "f": "data/drive-train/drive-train-01.json",
+    "g": [
+      "زنجیر موتور",
+      "خلاصی زنجیر",
+      "روغن کاری",
+      "سرویس",
+      "نگهداری"
+    ]
+  },
+  {
+    "id": "sprocket-wear-signs",
+    "t": "علائم خرابی خورشیدی و چرخ‌دنده زنجیر موتور",
+    "e": "Worn Motorcycle Sprocket Symptoms",
+    "c": "انتقال قدرت، زنجیر و کلاچ",
+    "l": "intermediate",
+    "f": "data/drive-train/drive-train-01.json",
+    "g": [
+      "خورشیدی",
+      "چرخ دنده",
+      "زنجیر",
+      "انتقال قدرت",
+      "سرویس"
+    ]
+  },
+  {
+    "id": "clutch-cable-freeplay",
+    "t": "خلاصی سیم کلاچ موتور: روش تنظیم و خطای رایج",
+    "e": "Motorcycle Clutch Cable Freeplay Adjustment",
+    "c": "انتقال قدرت، زنجیر و کلاچ",
+    "l": "beginner",
+    "f": "data/drive-train/drive-train-01.json",
+    "g": [
+      "کلاچ",
+      "سیم کلاچ",
+      "صفحه کلاچ",
+      "تنظیم"
+    ]
+  },
+  {
+    "id": "clutch-slipping-signs",
+    "t": "نشانه‌های تمام شدن صفحه کلاچ و بکسواد کردن موتور",
+    "e": "Worn Motorcycle Clutch Plates & Slipping Signs",
+    "c": "انتقال قدرت، زنجیر و کلاچ",
+    "l": "intermediate",
+    "f": "data/drive-train/drive-train-01.json",
+    "g": [
+      "صفحه کلاچ",
+      "بکسواد",
+      "شتاب",
+      "تعمیرات"
+    ]
   }
 ]
