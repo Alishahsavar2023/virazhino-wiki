@@ -1498,5 +1498,61 @@
       "تایر موتور",
       "ایمنی"
     ]
+  },
+  {
+    "id": "spongy-brake-lever-causes",
+    "t": "علت اسفنجی شدن یا فرو رفتن اهرم ترمز موتور تا ته چیست؟",
+    "e": "Spongy Motorcycle Brake Lever Causes & Fixes",
+    "c": "سیستم ترمز، لنت و دیسک",
+    "l": "beginner",
+    "f": "data/brake-system/brake-system-02.json",
+    "g": [
+      "اهرم ترمز",
+      "هواگیری ترمز",
+      "عیب یابی ترمز",
+      "سیستم ترمز"
+    ]
+  },
+  {
+    "id": "brake-caliper-piston-sticking",
+    "t": "گیر کردن پیستون کالیپر ترمز: علائم داغ شدن دیسک و سایش یک‌طرفه",
+    "e": "Sticking Motorcycle Brake Caliper Pistons",
+    "c": "سیستم ترمز، لنت و دیسک",
+    "l": "intermediate",
+    "f": "data/brake-system/brake-system-02.json",
+    "g": [
+      "کالیپر ترمز",
+      "داغ شدن دیسک",
+      "لنت ترمز",
+      "سرویس ترمز"
+    ]
+  },
+  {
+    "id": "cbs-combined-braking-explained",
+    "t": "سیستم ترمز ترکیبی (CBS) چیست و چه فرقی با ABS دارد؟",
+    "e": "Combined Braking System (CBS) vs ABS Explained",
+    "c": "سیستم ترمز، لنت و دیسک",
+    "l": "beginner",
+    "f": "data/brake-system/brake-system-02.json",
+    "g": [
+      "CBS",
+      "ترمز ترکیبی",
+      "ABS",
+      "ایمنی ترمز"
+    ]
+  },
+  {
+    "id": "master-cylinder-bore-ratio-basics",
+    "t": "نسبت پمپ ترمز (Master Cylinder) و کالیپر: چرا «بزرگ‌تر» همیشه بهتر نیست؟",
+    "e": "Brake Master Cylinder Bore Size & Lever Feel",
+    "c": "سیستم ترمز، لنت و دیسک",
+    "l": "pro",
+    "f": "data/brake-system/brake-system-02.json",
+    "g": [
+      "پمپ ترمز",
+      "کالیپر",
+      "مکانیک ترمز",
+      "تیونینگ ترمز"
+    ]
   }
 ]
