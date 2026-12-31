@@ -936,5 +936,61 @@
       "سرویس اولیه",
       "نگهداری"
     ]
+  },
+  {
+    "id": "ev-scooter-range-factors",
+    "t": "برد واقعی اسکوتر و موتور برقی چطور محاسبه می‌شود؟ عوامل افت پیمایش",
+    "e": "Electric Scooter Real-World Range Factors",
+    "c": "موتورهای برقی و اسکوترهای جدید",
+    "l": "beginner",
+    "f": "data/electric-scooters/electric-scooters-01.json",
+    "g": [
+      "موتور برقی",
+      "اسکوتر برقی",
+      "برد باتری",
+      "مصرف انرژی"
+    ]
+  },
+  {
+    "id": "ev-battery-lifespan-charging",
+    "t": "اصول شارژ و افزایش عمر باتری لیتیومی موتور برقی (قانون ۲۰ تا ۸۰٪)",
+    "e": "Lithium EV Scooter Battery Care & Charging Rules",
+    "c": "موتورهای برقی و اسکوترهای جدید",
+    "l": "intermediate",
+    "f": "data/electric-scooters/electric-scooters-01.json",
+    "g": [
+      "باتری لیتیومی",
+      "شارژر برقی",
+      "BMS",
+      "نگهداری باتری"
+    ]
+  },
+  {
+    "id": "hub-vs-mid-drive-motor",
+    "t": "موتور هاب (چرخ‌عقب) در برابر موتور میانی (Mid-Drive) در موتورسیکلت برقی",
+    "e": "Hub Motor vs Mid-Drive Electric Motorcycles",
+    "c": "موتورهای برقی و اسکوترهای جدید",
+    "l": "intermediate",
+    "f": "data/electric-scooters/electric-scooters-01.json",
+    "g": [
+      "موتور هاب",
+      "موتور میانی",
+      "موتور برقی",
+      "انتقال قدرت"
+    ]
+  },
+  {
+    "id": "ev-scooter-ip-water-safety",
+    "t": "استاندارد ضدآب IP در اسکوتر برقی یعنی چه؟ باران، شست‌وشو و ایمنی",
+    "e": "IP Rating & Water Safety for Electric Scooters",
+    "c": "موتورهای برقی و اسکوترهای جدید",
+    "l": "beginner",
+    "f": "data/electric-scooters/electric-scooters-01.json",
+    "g": [
+      "استاندارد IP",
+      "اسکوتر برقی",
+      "باران",
+      "ایمنی برقی"
+    ]
   }
 ]
