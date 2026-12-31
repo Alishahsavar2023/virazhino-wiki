@@ -1161,5 +1161,61 @@
       "لوازم یدکی",
       "خرید آنلاین"
     ]
+  },
+  {
+    "id": "paa-why-moto-backfires-deceleration",
+    "t": "چرا هنگام رها کردن گاز از اگزوز موتور صدای پت‌پت یا انفجار می‌آید؟",
+    "e": "Why Does a Motorcycle Backfire on Deceleration?",
+    "c": "سوالات پرسرچ (SEO & PAA)",
+    "l": "intermediate",
+    "f": "data/search-trends-faq/search-trends-faq-01.json",
+    "g": [
+      "پت پت اگزوز",
+      "انفجار اگزوز",
+      "سوالات پرسرچ",
+      "عیب یابی"
+    ]
+  },
+  {
+    "id": "paa-can-you-mix-engine-oils",
+    "t": "آیا می‌توان دو روغن موتور با برند یا ویسکوزیتهٔ متفاوت را قاطی کرد؟",
+    "e": "Can You Mix Different Motorcycle Engine Oils?",
+    "c": "سوالات پرسرچ (SEO & PAA)",
+    "l": "beginner",
+    "f": "data/search-trends-faq/search-trends-faq-01.json",
+    "g": [
+      "قاطی کردن روغن موتور",
+      "روغن موتور",
+      "سوالات پرسرچ",
+      "سرویس"
+    ]
+  },
+  {
+    "id": "paa-cold-start-smoke-meaning",
+    "t": "معنی رنگ دود اگزوز در استارت سرد: سفید، آبی یا سیاه؟",
+    "e": "Motorcycle Exhaust Smoke Colors on Cold Start",
+    "c": "سوالات پرسرچ (SEO & PAA)",
+    "l": "intermediate",
+    "f": "data/search-trends-faq/search-trends-faq-01.json",
+    "g": [
+      "دود اگزوز",
+      "روغن سوزی",
+      "استارت سرد",
+      "عیب یابی"
+    ]
+  },
+  {
+    "id": "paa-how-often-replace-brake-pads",
+    "t": "هر چند کیلومتر باید لنت ترمز موتور را عوض کرد؟ (علائم قطعی)",
+    "e": "How Often Should You Replace Motorcycle Brake Pads?",
+    "c": "سوالات پرسرچ (SEO & PAA)",
+    "l": "beginner",
+    "f": "data/search-trends-faq/search-trends-faq-01.json",
+    "g": [
+      "تعویض لنت ترمز",
+      "لنت جلو",
+      "سوالات پرسرچ",
+      "ایمنی"
+    ]
   }
 ]
