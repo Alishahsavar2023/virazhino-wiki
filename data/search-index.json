@@ -1105,5 +1105,61 @@
       "باتری",
       "باک بنزین"
     ]
+  },
+  {
+    "id": "maint-valve-clearance-basics",
+    "t": "فیلرگیری سوپاپ (تنظیم تایپیت): علائم، زمان‌بندی و خطرات نادیده گرفتن",
+    "e": "Motorcycle Valve Clearance Check & Adjustment",
+    "c": "سرویس، عیب‌یابی و تطبیق قطعه",
+    "l": "intermediate",
+    "f": "data/maintenance/maintenance-01.json",
+    "g": [
+      "فیلرگیری سوپاپ",
+      "تایپیت",
+      "سرویس موتور",
+      "عیب یابی"
+    ]
+  },
+  {
+    "id": "maint-throttle-body-idle-issue",
+    "t": "علت نوسان دور موتور درجا و خاموش شدن ناگهانی موتور انژکتوری",
+    "e": "FI Motorcycle Idle Fluctuation & Stalling Causes",
+    "c": "سرویس، عیب‌یابی و تطبیق قطعه",
+    "l": "intermediate",
+    "f": "data/maintenance/maintenance-01.json",
+    "g": [
+      "دور موتور درجا",
+      "انژکتور",
+      "دریچه گاز",
+      "عیب یابی موتور"
+    ]
+  },
+  {
+    "id": "maint-wheel-bearing-play-check",
+    "t": "تست لقی بلبرینگ چرخ و بوش‌توپی: نشانه‌های صدای سایشی و ناپایداری",
+    "e": "Motorcycle Wheel Bearing Play & Noise Check",
+    "c": "سرویس، عیب‌یابی و تطبیق قطعه",
+    "l": "beginner",
+    "f": "data/maintenance/maintenance-01.json",
+    "g": [
+      "بلبرینگ چرخ",
+      "بوش توپی",
+      "لقی چرخ",
+      "سرویس"
+    ]
+  },
+  {
+    "id": "maint-part-compatibility-guide",
+    "t": "اصول تطبیق قطعه (Part Fitment): چطور قطعهٔ درست را بدون خطا انتخاب کنیم؟",
+    "e": "Motorcycle Part Compatibility & Fitment Guide",
+    "c": "سرویس، عیب‌یابی و تطبیق قطعه",
+    "l": "beginner",
+    "f": "data/maintenance/maintenance-01.json",
+    "g": [
+      "تطبیق قطعه",
+      "پارت نامبر",
+      "لوازم یدکی",
+      "خرید آنلاین"
+    ]
   }
 ]

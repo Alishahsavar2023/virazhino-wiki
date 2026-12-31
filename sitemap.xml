@@ -261,6 +261,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://virazhino.ir/wiki/items/maint-valve-clearance-basics.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://virazhino.ir/wiki/items/maint-throttle-body-idle-issue.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://virazhino.ir/wiki/items/maint-wheel-bearing-play-check.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://virazhino.ir/wiki/items/maint-part-compatibility-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://virazhino.ir/wiki/items/maint-oil-change.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
