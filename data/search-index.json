@@ -1442,5 +1442,61 @@
       "واژه نامه",
       "کنترل سرعت"
     ]
+  },
+  {
+    "id": "suspension-sag-setup-basics",
+    "t": "تنظیم Sag (افت تعلیق) در موتور چیست و چطور جلوی کوبش را می‌گیرد؟",
+    "e": "Motorcycle Suspension Sag Setup Guide",
+    "c": "تعلیق، فرمان، تایر و رینگ",
+    "l": "intermediate",
+    "f": "data/chassis-tires-suspension/chassis-tires-suspension-02.json",
+    "g": [
+      "تنظیم تعلیق",
+      "Sag",
+      "کمک فنر",
+      "هندلینگ"
+    ]
+  },
+  {
+    "id": "steering-damper-headshake-guide",
+    "t": "کمک‌فنر فرمان (Steering Damper) چیست و چه زمانی واقعاً کاربرد دارد؟",
+    "e": "Motorcycle Steering Damper Explained",
+    "c": "تعلیق، فرمان، تایر و رینگ",
+    "l": "intermediate",
+    "f": "data/chassis-tires-suspension/chassis-tires-suspension-02.json",
+    "g": [
+      "کمک فنر فرمان",
+      "لرزش فرمان",
+      "هندلینگ",
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "tire-balancing-cupping-guide",
+    "t": "بالانس چرخ موتور و علت پله‌ای شدن عاج (Cupping) تایر",
+    "e": "Motorcycle Tire Balancing & Cupping Causes",
+    "c": "تعلیق، فرمان، تایر و رینگ",
+    "l": "beginner",
+    "f": "data/chassis-tires-suspension/chassis-tires-suspension-02.json",
+    "g": [
+      "بالانس چرخ",
+      "تایر موتور",
+      "لرزش موتور",
+      "سایش تایر"
+    ]
+  },
+  {
+    "id": "cold-vs-hot-tire-pressure",
+    "t": "تنظیم باد تایر سرد در برابر گرم: خطای رایج پمپ‌بادهای جاده‌ای",
+    "e": "Cold vs Hot Motorcycle Tire Pressure",
+    "c": "تعلیق، فرمان، تایر و رینگ",
+    "l": "beginner",
+    "f": "data/chassis-tires-suspension/chassis-tires-suspension-02.json",
+    "g": [
+      "فشار باد تایر",
+      "تنظیم باد",
+      "تایر موتور",
+      "ایمنی"
+    ]
   }
 ]
