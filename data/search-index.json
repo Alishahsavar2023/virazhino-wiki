@@ -1330,5 +1330,61 @@
       "کلاس موتور",
       "راهنمای خرید"
     ]
+  },
+  {
+    "id": "history-isle-of-man-tt-legend",
+    "t": "افسانهٔ تی‌تی جزیره من (Isle of Man TT): چرا خطرناک‌ترین مسابقهٔ دنیاست؟",
+    "e": "Isle of Man TT History & Legacy",
+    "c": "history-trivia",
+    "l": "beginner",
+    "f": "data/history-trivia/history-trivia-01.json",
+    "g": [
+      "جزیره من",
+      "مسابقه موتور",
+      "تاریخچه موتورسیکلت",
+      "دانستنی"
+    ]
+  },
+  {
+    "id": "history-abs-on-motorcycles-evolution",
+    "t": "تاریخچهٔ ABS در موتورسیکلت: از ترمزهای مکانیکی تا سیستم‌های زاویه‌حساس (Cornering)",
+    "e": "Evolution of Motorcycle ABS to Cornering ABS",
+    "c": "history-trivia",
+    "l": "intermediate",
+    "f": "data/history-trivia/history-trivia-01.json",
+    "g": [
+      "تاریخچه ABS",
+      "سیستم ترمز",
+      "ایمنی موتور",
+      "فناوری"
+    ]
+  },
+  {
+    "id": "trivia-desmodromic-and-valve-tech",
+    "t": "دانستنی فنی: سوپاپ دزمودرومیک (Desmodromic) چیست و چطور کار می‌کند؟",
+    "e": "Desmodromic Valve System Explained",
+    "c": "history-trivia",
+    "l": "pro",
+    "f": "data/history-trivia/history-trivia-01.json",
+    "g": [
+      "دزمودرومیک",
+      "سوپاپ",
+      "مهندسی موتور",
+      "دانستنی"
+    ]
+  },
+  {
+    "id": "trivia-cafe-racer-origin",
+    "t": "ریشهٔ سبک کافه‌ریسر (Cafe Racer): از کافه‌های لندن تا طراحی مدرن",
+    "e": "Origins of the Cafe Racer Motorcycle Culture",
+    "c": "history-trivia",
+    "l": "beginner",
+    "f": "data/history-trivia/history-trivia-01.json",
+    "g": [
+      "کافه ریسر",
+      "فرهنگ موتورسواری",
+      "تاریخچه",
+      "استایل موتور"
+    ]
   }
 ]
