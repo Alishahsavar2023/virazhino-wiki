@@ -58,6 +58,18 @@
         radial-gradient(circle at 85% 5%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 34%),
         linear-gradient(180deg, #091020 0%, var(--bg) 100%);
       -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    input,
+    textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
     }
 
     a {
@@ -67,7 +79,6 @@
     }
     a:hover { text-decoration: underline; }
 
-    /* تایپوگرافی خوانا و شفاف با عمق ملایم */
     .title-3d {
       font-weight: 900;
       color: #ffffff;
@@ -81,7 +92,6 @@
       padding: 16px;
     }
 
-    /* هدر */
     header {
       position: sticky;
       top: 0;
@@ -185,7 +195,6 @@
       color: #ffffff;
     }
 
-    /* دکمه‌های سه‌بعدی برجسته و خوانا */
     button {
       font-family: inherit;
       font-weight: 800;
@@ -252,7 +261,6 @@
       object-fit: cover;
     }
 
-    /* نوار دسته‌بندی وسط‌چین */
     .cats {
       width: 100%;
       display: flex;
@@ -280,7 +288,6 @@
       box-shadow: 0 3px 0 #042538, 0 0 14px color-mix(in srgb, var(--accent-1) 30%, transparent);
     }
 
-    /* بخش معرفی و کارت پروفایل */
     .hero-box {
       margin: 20px auto 16px;
       padding: 24px 20px;
@@ -388,7 +395,6 @@
       gap: 14px;
     }
 
-    /* شبکه کارت‌ها */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -520,7 +526,6 @@
       padding: 10px;
     }
 
-    /* مودال‌ها */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -713,7 +718,6 @@
       font-weight: 600;
     }
 
-    /* بهینه‌سازی اختصاصی برای گوشی عمودی (9:16) */
     @media (max-width: 680px) {
       .wrap { padding: 12px; }
       .brand-title { font-size: 1.15rem; }
@@ -787,12 +791,10 @@
     جامعه موتورسواران ویراژینو • <a href="https://virazhino.ir" target="_blank" rel="noopener">virazhino.ir</a>
   </footer>
 
-  <!-- مودال مطالعه کامل -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal" id="detailContent"></div>
   </div>
 
-  <!-- مودال پروفایل -->
   <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <h2 class="title-3d">پروفایل من</h2>
@@ -913,529 +915,4 @@
 
     const RANKS = [
       { minRead: 0, title: "تازه‌وارد", lvl: 1, next: 1 },
-      { minRead: 1, title: "مسیرشناس", lvl: 2, next: 3 },
-      { minRead: 3, title: "خیابانگرد", lvl: 3, next: 6 },
-      { minRead: 6, title: "ویراژباز", lvl: 4, next: 12 },
-      { minRead: 12, title: "فنی‌کار", lvl: 5, next: 25 },
-      { minRead: 25, title: "استاد ویراژینو", lvl: 6, next: 40 }
-    ];
-
-    const DEFAULT_PROFILE = {
-      name: "", city: "", bike: "", style: "street", exp: "less1",
-      bio: "", avatarEmoji: "🏍️", avatarData: "", theme: "dual", updatedAt: ""
-    };
-
-    const state = {
-      manifest: null,
-      categories: [],
-      loadedFiles: new Set(),
-      itemsByCat: {},
-      activeCat: "all",
-      level: "all",
-      query: "",
-      onlyFavs: false,
-      favs: loadJson(STORAGE_KEYS.favs, []),
-      profile: { ...DEFAULT_PROFILE, ...loadJson(STORAGE_KEYS.profile, {}) },
-      progress: { readIds: [], recent: [], ...loadJson(STORAGE_KEYS.progress, {}) },
-      draftAvatarEmoji: "🏍️",
-      draftAvatarData: ""
-    };
-
-    if (!Array.isArray(state.favs)) state.favs = [];
-    if (!Array.isArray(state.progress.readIds)) state.progress.readIds = [];
-    if (!Array.isArray(state.progress.recent)) state.progress.recent = [];
-
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch { return fallback; }
-    }
-
-    function saveJson(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-        return true;
-      } catch {
-        showToast("حافظه مرورگر پر است.");
-        return false;
-      }
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-
-    function normalizeFa(text) {
-      return String(text ?? "")
-        .toLowerCase()
-        .replace(/ي/g, "ی")
-        .replace(/ك/g, "ک")
-        .replace(/\u200c/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function applyTheme(theme) {
-      document.body.dataset.theme = ["dual", "cyan", "crimson"].includes(theme) ? theme : "dual";
-    }
-
-    function getRankInfo() {
-      const readCount = state.progress.readIds.length;
-      const favCount = state.favs.length;
-      const xp = readCount * 50 + favCount * 15;
-      let rank = RANKS[0];
-      for (const r of RANKS) {
-        if (readCount >= r.minRead) rank = r;
-      }
-      const span = Math.max(1, rank.next - rank.minRead);
-      const pct = readCount >= rank.next
-        ? 100
-        : Math.min(100, Math.round(((readCount - rank.minRead) / span) * 100));
-      return { readCount, favCount, xp, rank, pct };
-    }
-
-    function renderAvatarContent(el, emoji, dataUrl) {
-      if (dataUrl && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(dataUrl)) {
-        el.innerHTML = `<img src="${escapeAttr(dataUrl)}" alt="آواتار" />`;
-      } else {
-        el.textContent = emoji || "🏍️";
-      }
-    }
-
-    function updateProfileUI() {
-      applyTheme(state.profile.theme);
-      const { readCount, favCount, xp, rank, pct } = getRankInfo();
-      const displayName = state.profile.name.trim() || "موتورسوار مهمان";
-      const subParts = [state.profile.bike.trim(), state.profile.city.trim()].filter(Boolean);
-
-      document.getElementById("headerProfileLabel").textContent = state.profile.name.trim() || "پروفایل من";
-      renderAvatarContent(document.getElementById("headerAvatar"), state.profile.avatarEmoji, state.profile.avatarData);
-      renderAvatarContent(document.getElementById("heroAvatar"), state.profile.avatarEmoji, state.profile.avatarData);
-
-      document.getElementById("heroName").textContent = displayName;
-      document.getElementById("heroBike").textContent = subParts.length ? subParts.join(" • ") : "پروفایلت را بساز تا اطلاعاتت ذخیره شود";
-      document.getElementById("heroRank").textContent = `رتبه: ${rank.title} • سطح ${rank.lvl}`;
-      document.getElementById("heroCountsText").textContent = `${xp} XP • ${readCount} خوانده • ${favCount} ذخیره`;
-      document.getElementById("heroXpBar").style.width = `${Math.max(6, pct)}%`;
-      document.getElementById("heroEditProfileBtn").textContent = state.profile.name.trim() ? "ویرایش پروفایل" : "ساخت پروفایل";
-
-      document.getElementById("statRead").textContent = readCount;
-      document.getElementById("statFav").textContent = favCount;
-      document.getElementById("statXp").textContent = xp;
-      document.getElementById("favBtn").textContent = `★ علاقه‌مندی (${favCount})`;
-    }
-
-    async function init() {
-      bindEvents();
-      updateProfileUI();
-      renderAvatarPicker();
-
-      try {
-        const res = await fetch("data/manifest.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("manifest not found");
-        state.manifest = await res.json();
-        state.categories = state.manifest.categories || [];
-        renderChips();
-        await ensureCategoryLoaded(state.categories[0]?.id || "all");
-        renderCards();
-      } catch {
-        document.getElementById("statusText").textContent = "خطا در خواندن فایل اطلاعات";
-        document.getElementById("cardsGrid").innerHTML = '<div class="empty">فایل data/manifest.json پیدا نشد.</div>';
-      }
-    }
-
-    function renderChips() {
-      const container = document.getElementById("categoryChips");
-      const allChip = `<button type="button" class="chip ${state.activeCat === "all" ? "active" : ""}" data-cat="all">همه دسته‌ها</button>`;
-      const catChips = state.categories.map(c =>
-        `<button type="button" class="chip ${state.activeCat === c.id ? "active" : ""}" data-cat="${escapeAttr(c.id)}">${escapeHtml(c.title)}</button>`
-      ).join("");
-      container.innerHTML = allChip + catChips;
-    }
-
-    async function ensureCategoryLoaded(catId) {
-      const targets = catId === "all" ? state.categories : state.categories.filter(c => c.id === catId);
-      for (const cat of targets) {
-        if (state.loadedFiles.has(cat.id)) continue;
-        try {
-          const res = await fetch(cat.file, { cache: "no-store" });
-          if (!res.ok) { state.itemsByCat[cat.id] = []; state.loadedFiles.add(cat.id); continue; }
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : (data.items || []);
-          state.itemsByCat[cat.id] = list.map(item => ({ ...item, category: item.category || cat.id }));
-          state.loadedFiles.add(cat.id);
-        } catch {
-          state.itemsByCat[cat.id] = [];
-          state.loadedFiles.add(cat.id);
-        }
-      }
-    }
-
-    function getAllLoadedItems() { return Object.values(state.itemsByCat).flat(); }
-    function getCategoryTitle(catId) { return state.categories.find(c => c.id === catId)?.title || catId; }
-
-    function matchesQuery(item, q) {
-      const needle = normalizeFa(q);
-      if (!needle) return true;
-      const faqText = Array.isArray(item.faq) ? item.faq.map(f => `${f.q || ""} ${f.a || ""}`).join(" ") : "";
-      const tagsText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
-      const tipsText = Array.isArray(item.tips) ? item.tips.join(" ") : (item.tips || "");
-      const exampleText = Array.isArray(item.example) ? item.example.join(" ") : (item.example || "");
-      return normalizeFa([item.title, item.en, item.summary, item.fullText, exampleText, tipsText, tagsText, faqText].filter(Boolean).join(" ")).includes(needle);
-    }
-
-    function renderCards() {
-      const baseItems = state.activeCat === "all" ? getAllLoadedItems() : (state.itemsByCat[state.activeCat] || []);
-      const items = baseItems
-        .filter(item => state.level === "all" || item.level === state.level)
-        .filter(item => !state.onlyFavs || state.favs.includes(item.id))
-        .filter(item => matchesQuery(item, state.query));
-
-      document.getElementById("statusText").textContent = `${items.length} مطلب آماده نمایش`;
-      const grid = document.getElementById("cardsGrid");
-
-      if (!items.length) {
-        grid.innerHTML = `<div class="empty">هنوز مطلبی در این بخش نیست.</div>`;
-        return;
-      }
-
-      grid.innerHTML = items.map(item => {
-        const isFav = state.favs.includes(item.id);
-        const isRead = state.progress.readIds.includes(item.id);
-        const levelKey = ["beginner", "intermediate", "pro"].includes(item.level) ? item.level : "beginner";
-        const levelText = LEVEL_LABELS[item.level] || item.level || "عمومی";
-        const tags = (item.tags || []).slice(0, 4).map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("");
-        return `
-          <article class="card ${isRead ? "is-read" : ""}">
-            <div class="badges-row">
-              <span class="level ${levelKey}">${escapeHtml(levelText)}</span>
-              ${isRead ? `<span class="read-pill">✓ خوانده‌شده</span>` : ""}
-            </div>
-            <div class="cat-tag">${escapeHtml(getCategoryTitle(item.category))}</div>
-            <h3 class="title">${escapeHtml(item.title || "بدون عنوان")}</h3>
-            ${item.en ? `<div class="en">${escapeHtml(item.en)}</div>` : ""}
-            <p class="summary">${escapeHtml(item.summary || "")}</p>
-            <div class="tags">${tags}</div>
-            <div class="card-actions">
-              <button type="button" class="primary" onclick="openDetail('${escapeAttr(item.id)}')">مطالعه کامل</button>
-              <button type="button" class="${isFav ? "is-active" : ""}" onclick="toggleFav('${escapeAttr(item.id)}')">${isFav ? "★ ذخیره شده" : "☆ ذخیره"}</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    window.toggleFav = function(id) {
-      const idx = state.favs.indexOf(id);
-      if (idx >= 0) { state.favs.splice(idx, 1); showToast("از علاقه‌مندی‌ها حذف شد"); }
-      else { state.favs.push(id); showToast("ذخیره شد ★"); }
-      saveJson(STORAGE_KEYS.favs, state.favs);
-      updateProfileUI();
-      renderCards();
-    };
-
-    window.toggleRead = function(id) {
-      const idx = state.progress.readIds.indexOf(id);
-      if (idx >= 0) { state.progress.readIds.splice(idx, 1); showToast("نشان مطالعه برداشته شد"); }
-      else { state.progress.readIds.push(id); showToast("عالی! +50 امتیاز گرفتی"); }
-      saveJson(STORAGE_KEYS.progress, state.progress);
-      updateProfileUI();
-      renderCards();
-      openDetail(id, true);
-    };
-
-    function formatFieldContent(val) {
-      if (Array.isArray(val)) return `<ul>${val.map(v => `<li>${escapeHtml(v)}</li>`).join("")}</ul>`;
-      return escapeHtml(val || "");
-    }
-
-    window.openDetail = function(id, skipRecent) {
-      const item = getAllLoadedItems().find(x => x.id === id);
-      if (!item) return;
-
-      if (!skipRecent) {
-        state.progress.recent = [id, ...state.progress.recent.filter(x => x !== id)].slice(0, 5);
-        saveJson(STORAGE_KEYS.progress, state.progress);
-      }
-
-      const isRead = state.progress.readIds.includes(id);
-      const isFav = state.favs.includes(id);
-      const faqHtml = Array.isArray(item.faq) && item.faq.length
-        ? `<div class="box"><span class="box-title">سوالات پرتکرار</span>${item.faq.map(f =>
-            `<p style="margin:10px 0;"><b>${escapeHtml(f.q)}</b><br/>${escapeHtml(f.a)}</p>`
-          ).join("")}</div>`
-        : "";
-
-      document.getElementById("detailContent").innerHTML = `
-        <h2 class="title-3d">${escapeHtml(item.title || "")}</h2>
-        ${item.en ? `<div class="en" style="margin-bottom:10px;">${escapeHtml(item.en)}</div>` : ""}
-        <div class="box">${escapeHtml(item.fullText || item.summary || "")}</div>
-        ${item.example ? `<div class="box"><span class="box-title">مثال ساده</span>${formatFieldContent(item.example)}</div>` : ""}
-        ${item.tips ? `<div class="box"><span class="box-title">نکته مهم</span>${formatFieldContent(item.tips)}</div>` : ""}
-        ${faqHtml}
-        <div class="modal-footer">
-          <button type="button" class="${isRead ? "is-active" : "primary"}" onclick="toggleRead('${escapeAttr(item.id)}')">
-            ${isRead ? "✓ خوانده‌شده" : "خواندم (+50 امتیاز)"}
-          </button>
-          <button type="button" class="${isFav ? "is-active" : ""}" onclick="toggleFav('${escapeAttr(item.id)}'); openDetail('${escapeAttr(item.id)}', true);">
-            ${isFav ? "★ ذخیره شده" : "☆ ذخیره"}
-          </button>
-          <a href="${escapeAttr(safeUrl(item.shopLink))}" target="_blank" rel="noopener">فروشگاه ویراژینو</a>
-          <button type="button" onclick="closeModals()">بستن</button>
-        </div>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    };
-
-    function renderAvatarPicker() {
-      const box = document.getElementById("avatarPicker");
-      box.innerHTML = AVATAR_OPTIONS.map(emoji =>
-        `<button type="button" class="avatar-opt ${!state.draftAvatarData && state.draftAvatarEmoji === emoji ? "selected" : ""}" data-emoji="${emoji}">${emoji}</button>`
-      ).join("");
-      renderAvatarContent(document.getElementById("modalAvatarPreview"), state.draftAvatarEmoji, state.draftAvatarData);
-      document.getElementById("removeAvatarPhotoBtn").style.display = state.draftAvatarData ? "inline-flex" : "none";
-    }
-
-    function openProfileModal() {
-      state.draftAvatarEmoji = state.profile.avatarEmoji || "🏍️";
-      state.draftAvatarData = state.profile.avatarData || "";
-      document.getElementById("riderName").value = state.profile.name || "";
-      document.getElementById("riderCity").value = state.profile.city || "";
-      document.getElementById("riderBike").value = state.profile.bike || "";
-      document.getElementById("riderStyle").value = state.profile.style || "street";
-      document.getElementById("riderExp").value = state.profile.exp || "less1";
-      document.getElementById("riderTheme").value = state.profile.theme || "dual";
-      document.getElementById("riderBio").value = state.profile.bio || "";
-      renderAvatarPicker();
-      renderRecentItems();
-      updateProfileUI();
-      document.getElementById("profileModal").classList.add("open");
-    }
-
-    function renderRecentItems() {
-      const recentBox = document.getElementById("recentBox");
-      const listEl = document.getElementById("recentList");
-      const loaded = getAllLoadedItems();
-      const found = state.progress.recent.map(id => loaded.find(x => x.id === id)).filter(Boolean);
-      if (!found.length) { recentBox.style.display = "none"; return; }
-      recentBox.style.display = "block";
-      listEl.innerHTML = found.map(item =>
-        `<button type="button" style="font-size:0.84rem;padding:7px 12px;" onclick="closeModals(); openDetail('${escapeAttr(item.id)}', true);">${escapeHtml(item.title)}</button>`
-      ).join("");
-    }
-
-    window.saveProfile = function() {
-      state.profile = {
-        name: document.getElementById("riderName").value.trim(),
-        city: document.getElementById("riderCity").value.trim(),
-        bike: document.getElementById("riderBike").value.trim(),
-        style: document.getElementById("riderStyle").value,
-        exp: document.getElementById("riderExp").value,
-        bio: document.getElementById("riderBio").value.trim(),
-        avatarEmoji: state.draftAvatarEmoji || "🏍️",
-        avatarData: state.draftAvatarData || "",
-        theme: document.getElementById("riderTheme").value,
-        updatedAt: new Date().toISOString()
-      };
-      if (saveJson(STORAGE_KEYS.profile, state.profile)) {
-        updateProfileUI();
-        closeModals();
-        showToast("پروفایل ذخیره شد!");
-      }
-    };
-
-    window.closeModals = function() {
-      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
-    };
-
-    function handleAvatarUpload(file) {
-      if (!file || !file.type.startsWith("image/")) { showToast("یک عکس معتبر انتخاب کن."); return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const size = 140;
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          const minSide = Math.min(img.width, img.height);
-          ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
-          state.draftAvatarData = canvas.toDataURL("image/jpeg", 0.78);
-          renderAvatarPicker();
-          showToast("عکس آماده ذخیره است");
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function exportBackup() {
-      const payload = {
-        app: "virazhino-wiki",
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        profile: state.profile,
-        favs: state.favs,
-        progress: state.progress
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "virazhino-profile-backup.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("فایل بکاپ دانلود شد");
-    }
-
-    function importBackup(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(String(reader.result || "{}"));
-          if (data.profile && typeof data.profile === "object") {
-            state.profile = { ...DEFAULT_PROFILE, ...data.profile };
-            saveJson(STORAGE_KEYS.profile, state.profile);
-          }
-          if (Array.isArray(data.favs)) {
-            state.favs = data.favs.filter(x => typeof x === "string");
-            saveJson(STORAGE_KEYS.favs, state.favs);
-          }
-          if (data.progress && typeof data.progress === "object") {
-            state.progress = {
-              readIds: Array.isArray(data.progress.readIds) ? data.progress.readIds.filter(x => typeof x === "string") : [],
-              recent: Array.isArray(data.progress.recent) ? data.progress.recent.filter(x => typeof x === "string").slice(0, 5) : []
-            };
-            saveJson(STORAGE_KEYS.progress, state.progress);
-          }
-          openProfileModal();
-          renderCards();
-          showToast("پروفایل بازیابی شد!");
-        } catch { showToast("فایل بکاپ نامعتبر است."); }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetProfile() {
-      if (!confirm("پروفایل و امتیازها پاک شوند؟")) return;
-      state.profile = { ...DEFAULT_PROFILE };
-      state.favs = [];
-      state.progress = { readIds: [], recent: [] };
-      state.draftAvatarEmoji = "🏍️";
-      state.draftAvatarData = "";
-      localStorage.removeItem(STORAGE_KEYS.profile);
-      localStorage.removeItem(STORAGE_KEYS.favs);
-      localStorage.removeItem(STORAGE_KEYS.progress);
-      updateProfileUI();
-      renderCards();
-      closeModals();
-      showToast("پروفایل پاک شد");
-    }
-
-    function bindEvents() {
-      document.getElementById("brandHome").addEventListener("click", () => {
-        state.activeCat = "all";
-        state.onlyFavs = false;
-        state.query = "";
-        document.getElementById("searchInput").value = "";
-        document.getElementById("favBtn").classList.remove("is-active");
-        renderChips();
-        ensureCategoryLoaded("all").then(renderCards);
-      });
-
-      document.getElementById("categoryChips").addEventListener("click", async (e) => {
-        const btn = e.target.closest(".chip");
-        if (!btn) return;
-        state.activeCat = btn.dataset.cat;
-        renderChips();
-        await ensureCategoryLoaded(state.activeCat);
-        renderCards();
-      });
-
-      document.getElementById("searchInput").addEventListener("input", async (e) => {
-        state.query = e.target.value.trim();
-        if (state.query.length >= 2 && state.loadedFiles.size < state.categories.length) {
-          await ensureCategoryLoaded("all");
-        }
-        renderCards();
-      });
-
-      document.getElementById("levelFilter").addEventListener("change", (e) => {
-        state.level = e.target.value;
-        renderCards();
-      });
-
-      document.getElementById("favBtn").addEventListener("click", async () => {
-        state.onlyFavs = !state.onlyFavs;
-        document.getElementById("favBtn").classList.toggle("is-active", state.onlyFavs);
-        if (state.onlyFavs) await ensureCategoryLoaded("all");
-        renderCards();
-      });
-
-      document.getElementById("profileBtn").addEventListener("click", openProfileModal);
-      document.getElementById("heroEditProfileBtn").addEventListener("click", openProfileModal);
-
-      document.getElementById("avatarPicker").addEventListener("click", (e) => {
-        const btn = e.target.closest(".avatar-opt");
-        if (!btn) return;
-        state.draftAvatarEmoji = btn.dataset.emoji;
-        state.draftAvatarData = "";
-        renderAvatarPicker();
-      });
-
-      document.getElementById("avatarUpload").addEventListener("change", (e) => {
-        handleAvatarUpload(e.target.files?.[0]);
-        e.target.value = "";
-      });
-
-      document.getElementById("removeAvatarPhotoBtn").addEventListener("click", () => {
-        state.draftAvatarData = "";
-        renderAvatarPicker();
-      });
-
-      document.getElementById("riderTheme").addEventListener("change", (e) => applyTheme(e.target.value));
-      document.getElementById("exportBackupBtn").addEventListener("click", exportBackup);
-      document.getElementById("importBackupInput").addEventListener("change", (e) => {
-        importBackup(e.target.files?.[0]);
-        e.target.value = "";
-      });
-      document.getElementById("resetProfileBtn").addEventListener("click", resetProfile);
-
-      document.querySelectorAll(".modal-backdrop").forEach(m => {
-        m.addEventListener("click", (e) => { if (e.target === m) closeModals(); });
-      });
-
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
-    }
-
-    function safeUrl(url) {
-      if (!url) return "https://virazhino.ir";
-      try {
-        const parsed = new URL(url, "https://virazhino.ir");
-        return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "https://virazhino.ir";
-      } catch { return "https://virazhino.ir"; }
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
-
-    init();
-  </script>
-</body>
-</html>
+      { minRead: 1, title: "مسیرشناس",
