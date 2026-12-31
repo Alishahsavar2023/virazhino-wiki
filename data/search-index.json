@@ -1,1 +1,372 @@
-[{"id":"term-abs","c":"terms","f":"data/terms/terms-01.json","l":"beginner","t":"ترمز ABS چیست و چطور کار می‌کند؟","e":"Anti-lock Braking System","g":["ABS","ترمز","ایمنی","قفل چرخ","ترمزگیری","سنسور سرعت"]},{"id":"brake-pads-guide","c":"terms","f":"data/terms/terms-01.json","l":"beginner","t":"راهنمای کامل لنت ترمز موتور: انواع و زمان تعویض","e":"Motorcycle Brake Pads Guide","g":["لنت ترمز","ترمز","مصرفی","دیسک ترمز","سرویس"]},{"id":"term-torque","c":"terms","f":"data/terms/terms-01.json","l":"beginner","t":"گشتاور (Torque) به زبان ساده چیست؟","e":"Torque (Nm)","g":["گشتاور","شتاب","موتور","نیوتن متر","سربالایی","قدرت"]},{"id":"term-horsepower","c":"terms","f":"data/terms/terms-01.json","l":"beginner","t":"اسب‌بخار (HP) چیست و چه فرقی با گشتاور دارد؟","e":"Horsepower (HP)","g":["اسب بخار","HP","سرعت نهایی","توان موتور","RPM"]}]
+[
+  {
+    "id": "term-abs",
+    "t": "سیستم ترمز ضدقفل (ABS)",
+    "e": "Anti-lock Braking System",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "beginner",
+    "f": "data/terms.json",
+    "g": [
+      "ایمنی",
+      "ترمز",
+      "ABS",
+      "کنترل"
+    ]
+  },
+  {
+    "id": "brake-pads-guide",
+    "t": "راهنمای کامل لنت ترمز موتور: انواع و زمان تعویض",
+    "e": "Motorcycle Brake Pads Guide",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "beginner",
+    "f": "data/terms/terms-01.json",
+    "g": [
+      "لنت ترمز",
+      "ترمز",
+      "مصرفی",
+      "دیسک ترمز",
+      "سرویس"
+    ]
+  },
+  {
+    "id": "term-torque",
+    "t": "گشتاور (Torque)",
+    "e": "Torque",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "beginner",
+    "f": "data/terms.json",
+    "g": [
+      "موتور",
+      "شتاب",
+      "نیرو",
+      "نیوتن‌متر"
+    ]
+  },
+  {
+    "id": "term-horsepower",
+    "t": "اسب‌بخار (HP) چیست و چه فرقی با گشتاور دارد؟",
+    "e": "Horsepower (HP)",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "beginner",
+    "f": "data/terms/terms-01.json",
+    "g": [
+      "اسب بخار",
+      "HP",
+      "سرعت نهایی",
+      "توان موتور",
+      "RPM"
+    ]
+  },
+  {
+    "id": "brake-fluid-dot-guide",
+    "t": "تفاوت روغن ترمز DOT 4 و DOT 5.1 و زمان تعویض آن",
+    "e": "Motorcycle Brake Fluid DOT 4 vs DOT 5.1",
+    "c": "سیستم ترمز، لنت و دیسک",
+    "l": "intermediate",
+    "f": "data/brake-system/brake-system-01.json",
+    "g": [
+      "روغن ترمز",
+      "DOT 4",
+      "DOT 5.1",
+      "سیستم ترمز",
+      "سرویس"
+    ]
+  },
+  {
+    "id": "brake-disc-warp-guide",
+    "t": "تاب برداشتن دیسک ترمز موتور: علت‌ها و راه تشخیص",
+    "e": "Motorcycle Brake Disc Warping & Inspection",
+    "c": "سیستم ترمز، لنت و دیسک",
+    "l": "intermediate",
+    "f": "data/brake-system/brake-system-01.json",
+    "g": [
+      "دیسک ترمز",
+      "لرزش ترمز",
+      "کالیپر",
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "cbs-vs-abs-brakes",
+    "t": "ترمز ترکیبی CBS چیست و چه فرقی با ABS دارد؟",
+    "e": "CBS vs ABS Motorcycle Braking Systems",
+    "c": "سیستم ترمز، لنت و دیسک",
+    "l": "beginner",
+    "f": "data/brake-system/brake-system-01.json",
+    "g": [
+      "CBS",
+      "ABS",
+      "ترمز ترکیبی",
+      "مقایسه"
+    ]
+  },
+  {
+    "id": "brake-bleeding-basics",
+    "t": "هواگیری سیستم ترمز موتور: نشانه‌ها و اصول ایمنی",
+    "e": "Motorcycle Brake Bleeding Fundamentals",
+    "c": "سیستم ترمز، لنت و دیسک",
+    "l": "pro",
+    "f": "data/brake-system/brake-system-01.json",
+    "g": [
+      "هواگیری ترمز",
+      "پمپ ترمز",
+      "تعمیرات",
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "brand-honda",
+    "t": "هوندا (Honda)",
+    "e": "Honda Motor Co.",
+    "c": "brands-moto",
+    "l": "beginner",
+    "f": "data/brands-moto.json",
+    "g": [
+      "هوندا",
+      "ژاپن",
+      "دوام",
+      "CB",
+      "CBR"
+    ]
+  },
+  {
+    "id": "brand-yamaha",
+    "t": "یاماها (Yamaha)",
+    "e": "Yamaha Motor Co.",
+    "c": "brands-moto",
+    "l": "beginner",
+    "f": "data/brands-moto.json",
+    "g": [
+      "یاماها",
+      "ژاپن",
+      "MT",
+      "R1",
+      "اسپرت"
+    ]
+  },
+  {
+    "id": "brand-bmw",
+    "t": "بی‌ام‌و موتوراد (BMW Motorrad)",
+    "e": "BMW Motorrad",
+    "c": "brands-moto",
+    "l": "intermediate",
+    "f": "data/brands-moto.json",
+    "g": [
+      "BMW",
+      "آلمان",
+      "GS",
+      "تورینگ",
+      "ادونچر"
+    ]
+  },
+  {
+    "id": "parts-ngk",
+    "t": "ان جی کی (NGK)",
+    "e": "NGK Spark Plugs",
+    "c": "brands-parts",
+    "l": "beginner",
+    "f": "data/brands-parts.json",
+    "g": [
+      "شمع",
+      "احتراق",
+      "NGK",
+      "مصرفی"
+    ]
+  },
+  {
+    "id": "parts-did",
+    "t": "دی آی دی (D.I.D)",
+    "e": "D.I.D Chains",
+    "c": "brands-parts",
+    "l": "intermediate",
+    "f": "data/brands-parts.json",
+    "g": [
+      "زنجیر",
+      "DID",
+      "انتقال نیرو",
+      "مصرفی"
+    ]
+  },
+  {
+    "id": "parts-brembo",
+    "t": "برمبو (Brembo)",
+    "e": "Brembo Brakes",
+    "c": "brands-parts",
+    "l": "pro",
+    "f": "data/brands-parts.json",
+    "g": [
+      "ترمز",
+      "کالیپر",
+      "Brembo",
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "fake-brake-pads",
+    "t": "تشخیص لنت ترمز اصل از فیک",
+    "e": "Fake vs Original Brake Pads",
+    "c": "fake-guide",
+    "l": "intermediate",
+    "f": "data/fake-guide.json",
+    "g": [
+      "لنت ترمز",
+      "اصالت",
+      "ایمنی",
+      "فیک"
+    ]
+  },
+  {
+    "id": "fake-engine-oil",
+    "t": "تشخیص روغن موتور اصل از تقلبی",
+    "e": "Fake vs Genuine Engine Oil",
+    "c": "fake-guide",
+    "l": "beginner",
+    "f": "data/fake-guide.json",
+    "g": [
+      "روغن موتور",
+      "تقلبی",
+      "اصالت",
+      "نگهداری"
+    ]
+  },
+  {
+    "id": "gear-helmet-standards",
+    "t": "کلاه ایمنی و استانداردها (ECE / DOT)",
+    "e": "Helmet Safety Standards",
+    "c": "تجهیزات ایمنی، بارانی و زمستانی",
+    "l": "beginner",
+    "f": "data/gear-safety.json",
+    "g": [
+      "کلاه ایمنی",
+      "ایمنی",
+      "ECE",
+      "DOT"
+    ]
+  },
+  {
+    "id": "gear-gloves-jacket",
+    "t": "دستکش و کاپشن موتورسواری",
+    "e": "Riding Gloves & Jacket",
+    "c": "تجهیزات ایمنی، بارانی و زمستانی",
+    "l": "beginner",
+    "f": "data/gear-safety.json",
+    "g": [
+      "دستکش",
+      "کاپشن",
+      "پروتکتور",
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "gear-boots-kneeguards",
+    "t": "زانوبند و بوت موتورسواری",
+    "e": "Knee Guards & Riding Boots",
+    "c": "تجهیزات ایمنی، بارانی و زمستانی",
+    "l": "intermediate",
+    "f": "data/gear-safety.json",
+    "g": [
+      "زانوبند",
+      "بوت",
+      "ایمنی",
+      "مفاصل"
+    ]
+  },
+  {
+    "id": "maint-oil-change",
+    "t": "تعویض به‌موقع روغن موتور",
+    "e": "Engine Oil Change",
+    "c": "سرویس، عیب‌یابی و تطبیق قطعه",
+    "l": "beginner",
+    "f": "data/maintenance.json",
+    "g": [
+      "روغن",
+      "سرویس",
+      "موتور",
+      "استهلاک"
+    ]
+  },
+  {
+    "id": "maint-tire-pressure",
+    "t": "تنظیم باد لاستیک موتور",
+    "e": "Tire Pressure Check",
+    "c": "سرویس، عیب‌یابی و تطبیق قطعه",
+    "l": "beginner",
+    "f": "data/maintenance.json",
+    "g": [
+      "لاستیک",
+      "باد",
+      "ایمنی",
+      "تعادل"
+    ]
+  },
+  {
+    "id": "mech-four-stroke",
+    "t": "چرخه چهارزمانه موتور",
+    "e": "Four-Stroke Engine Cycle",
+    "c": "مکانیک پایه و اصول موتور",
+    "l": "beginner",
+    "f": "data/mechanics.json",
+    "g": [
+      "موتور",
+      "پیستون",
+      "سوپاپ",
+      "احتراق"
+    ]
+  },
+  {
+    "id": "mech-chain-drive",
+    "t": "زنجیر و خورشیدی",
+    "e": "Chain & Sprockets",
+    "c": "مکانیک پایه و اصول موتور",
+    "l": "beginner",
+    "f": "data/mechanics.json",
+    "g": [
+      "زنجیر",
+      "خورشیدی",
+      "انتقال نیرو",
+      "سرویس"
+    ]
+  },
+  {
+    "id": "term-rpm",
+    "t": "دور موتور (RPM)",
+    "e": "Revolutions Per Minute",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "beginner",
+    "f": "data/terms.json",
+    "g": [
+      "کیلومترشمار",
+      "موتور",
+      "دنده",
+      "ردلاین"
+    ]
+  },
+  {
+    "id": "trivia-first-moto",
+    "t": "اولین موتورسیکلت تاریخ چه شکلی بود؟",
+    "e": "First Motorcycle History",
+    "c": "دانستنی‌های جالب و تاریخچه",
+    "l": "beginner",
+    "f": "data/trivia.json",
+    "g": [
+      "تاریخچه",
+      "دانستنی",
+      "موتور",
+      "اختراع"
+    ]
+  },
+  {
+    "id": "trivia-cc-meaning",
+    "t": "سی‌سی (CC) دقیقاً یعنی چه؟",
+    "e": "Cubic Centimeter (CC)",
+    "c": "دانستنی‌های جالب و تاریخچه",
+    "l": "beginner",
+    "f": "data/trivia.json",
+    "g": [
+      "CC",
+      "حجم موتور",
+      "دانستنی",
+      "مشخصات"
+    ]
+  }
+]
