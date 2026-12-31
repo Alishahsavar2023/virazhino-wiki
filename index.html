@@ -3,45 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دانشنامه جامع موتورسواری ویراژینو | ViraZhino Wiki</title>
+  <title>دانشنامه موتورسواری ویراژینو | ViraZhino Wiki</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050810;
-      --bg-deep: #020408;
-      --surface: #0d1626;
+      --bg: #070c16;
+      --surface: #111c30;
       --surface-top: #182742;
-      --surface-low: #0a111f;
-      --text: #f3f8ff;
-      --muted: #b6c8e0;
-      --dim: #7f97b8;
+      --surface-low: #0b1322;
+      --text: #ffffff;
+      --muted: #d6e4f5;
+      --dim: #9db4d0;
       --blue: #00d4ff;
-      --blue-dark: #007ea8;
       --red: #ff2a55;
-      --red-dark: #a60c30;
       --gold: #ffcf56;
       --ok: #2df09f;
       --accent-1: var(--blue);
       --accent-2: var(--red);
-      --border: rgba(0, 212, 255, 0.28);
-      --radius: 18px;
+      --border: rgba(0, 212, 255, 0.34);
+      --radius: 20px;
     }
 
     body[data-theme="cyan"] {
       --accent-1: #00e5ff;
       --accent-2: #3b82f6;
-      --border: rgba(0, 229, 255, 0.34);
+      --border: rgba(0, 229, 255, 0.4);
     }
 
     body[data-theme="crimson"] {
       --accent-1: #ff2a55;
       --accent-2: #ff7a18;
-      --border: rgba(255, 42, 85, 0.34);
+      --border: rgba(255, 42, 85, 0.4);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      text-align: center;
+    }
 
     html { scroll-behavior: smooth; }
 
@@ -49,124 +49,62 @@
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
-      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-      font-weight: 500;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
       color: var(--text);
       background:
-        radial-gradient(circle at 12% 4%, color-mix(in srgb, var(--accent-1) 20%, transparent), transparent 36%),
-        radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--accent-2) 19%, transparent), transparent 34%),
-        radial-gradient(circle at 50% 100%, rgba(0, 120, 255, 0.14), transparent 44%),
-        linear-gradient(180deg, #070c17 0%, var(--bg) 52%, var(--bg-deep) 100%);
+        radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--accent-1) 18%, transparent), transparent 36%),
+        radial-gradient(circle at 85% 5%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 34%),
+        linear-gradient(180deg, #091020 0%, var(--bg) 100%);
       -webkit-font-smoothing: antialiased;
     }
 
-    /* پس‌زمینه گرید سه‌بعدی عمق‌دار */
-    .bg-stage {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
+    a {
+      color: var(--accent-1);
+      text-decoration: none;
+      font-weight: 700;
     }
-
-    .grid-floor {
-      position: absolute;
-      left: -25%;
-      right: -25%;
-      bottom: -36%;
-      height: 78vh;
-      background-image:
-        linear-gradient(to right, rgba(0, 212, 255, 0.11) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 42, 85, 0.09) 1px, transparent 1px);
-      background-size: 56px 56px;
-      transform: perspective(680px) rotateX(68deg);
-      transform-origin: center bottom;
-      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 88%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 88%);
-      opacity: 0.65;
-    }
-
-    .carbon-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.09;
-      background-image:
-        linear-gradient(45deg, rgba(255,255,255,0.22) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(255,255,255,0.22) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.18) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.18) 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-    }
-
-    a { color: var(--accent-1); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* تایپوگرافی سه‌بعدی برجسته و خوانا */
-    .txt-3d {
+    /* تایپوگرافی خوانا و شفاف با عمق ملایم */
+    .title-3d {
       font-weight: 900;
-      letter-spacing: -0.01em;
       color: #ffffff;
-      text-shadow:
-        0 1px 0 #c9d9ee,
-        0 2px 0 #8ea6c7,
-        0 3px 0 #4d6487,
-        0 4px 0 #263651,
-        0 7px 14px rgba(0, 0, 0, 0.72),
-        0 0 18px color-mix(in srgb, var(--accent-1) 36%, transparent);
-    }
-
-    .txt-3d-sm {
-      font-weight: 900;
-      color: #f8fbff;
-      text-shadow:
-        0 1px 0 #9bb4d4,
-        0 2px 0 #3f5578,
-        0 4px 10px rgba(0, 0, 0, 0.68);
-    }
-
-    .txt-3d-blue {
-      font-weight: 900;
-      color: #d6f7ff;
-      text-shadow:
-        0 1px 0 #6be3ff,
-        0 2px 0 #0098be,
-        0 3px 0 #005875,
-        0 6px 16px rgba(0, 212, 255, 0.42);
+      text-shadow: 0 3px 0 #1f3354, 0 6px 14px rgba(0, 0, 0, 0.55);
     }
 
     .wrap {
-      max-width: 1240px;
+      width: 100%;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 16px;
     }
 
-    /* هدر شیشه‌ای سه‌بعدی */
+    /* هدر */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: linear-gradient(180deg, rgba(10, 17, 31, 0.94), rgba(6, 10, 20, 0.86));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 14, 26, 0.94);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255,255,255,0.06) inset;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
     }
 
-    .topbar {
+    .header-inner {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      gap: 12px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
     }
@@ -178,579 +116,420 @@
       display: grid;
       place-items: center;
       font-size: 1.35rem;
-      background: linear-gradient(145deg, color-mix(in srgb, var(--accent-1) 34%, #14243d), color-mix(in srgb, var(--accent-2) 28%, #0a1222));
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        0 5px 0 #050a14,
-        0 10px 22px rgba(0, 0, 0, 0.65),
-        0 0 18px color-mix(in srgb, var(--accent-1) 45%, transparent),
-        inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent-1) 30%, #162846), color-mix(in srgb, var(--accent-2) 25%, #0d1629));
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 0 #040812, 0 8px 18px rgba(0, 0, 0, 0.55);
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
+    .brand-title {
+      font-size: 1.3rem;
+      line-height: 1.3;
     }
-
-    .brand-title { font-size: 1.18rem; }
 
     .brand-sub {
-      font-size: 0.72rem;
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
       color: var(--accent-1);
-      font-weight: 700;
-      direction: ltr;
-      text-align: right;
       letter-spacing: 0.08em;
+      direction: ltr;
     }
 
     .controls {
+      width: 100%;
+      max-width: 920px;
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      justify-content: center;
       align-items: center;
-      flex: 1 1 460px;
-      justify-content: flex-end;
+      gap: 10px;
     }
 
-    /* ورودی‌های گود سه‌بعدی */
     input[type="search"],
     input[type="text"],
     select,
     textarea {
       font-family: inherit;
+      font-size: 0.96rem;
       font-weight: 600;
-      color: var(--text);
-      background: linear-gradient(180deg, #070d18, #0e192b);
-      border: 1px solid rgba(0, 212, 255, 0.32);
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 0.92rem;
+      color: #ffffff;
+      background: #0a1222;
+      border: 1px solid rgba(0, 212, 255, 0.38);
+      border-radius: 13px;
+      padding: 11px 14px;
       outline: none;
-      box-shadow:
-        inset 0 3px 8px rgba(0, 0, 0, 0.72),
-        0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     input[type="search"] {
-      flex: 1 1 240px;
-      min-width: 190px;
+      flex: 1 1 280px;
+      max-width: 420px;
     }
 
-    input::placeholder, textarea::placeholder { color: #7e96b6; font-weight: 500; }
+    input::placeholder,
+    textarea::placeholder {
+      color: #8fa8c8;
+      font-weight: 500;
+    }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       border-color: var(--accent-1);
-      box-shadow:
-        inset 0 3px 8px rgba(0, 0, 0, 0.7),
-        0 0 0 3px color-mix(in srgb, var(--accent-1) 24%, transparent),
-        0 0 16px color-mix(in srgb, var(--accent-1) 22%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-1) 24%, transparent);
     }
 
     select option {
       background: #0d1626;
-      color: #f3f8ff;
+      color: #ffffff;
     }
 
-    /* دکمه‌های برجسته فیزیکی سه‌بعدی */
+    /* دکمه‌های سه‌بعدی برجسته و خوانا */
     button {
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.88rem;
-      color: var(--text);
+      font-size: 0.92rem;
+      color: #ffffff;
       cursor: pointer;
-      border-radius: 12px;
-      padding: 10px 14px;
-      background: linear-gradient(180deg, #1d3152 0%, #111f37 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow:
-        0 4px 0 #070d18,
-        0 8px 16px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.18s ease, filter 0.18s ease;
+      border-radius: 13px;
+      padding: 10px 16px;
+      background: linear-gradient(180deg, #1d3254 0%, #111f36 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 0 #060b14, 0 8px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.18s ease;
     }
 
     button:hover {
       border-color: var(--accent-1);
       transform: translateY(-2px);
-      box-shadow:
-        0 6px 0 #070d18,
-        0 12px 22px rgba(0, 0, 0, 0.55),
-        0 0 14px color-mix(in srgb, var(--accent-1) 30%, transparent),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: 0 6px 0 #060b14, 0 12px 20px rgba(0, 0, 0, 0.55);
     }
 
     button:active {
       transform: translateY(3px);
-      box-shadow:
-        0 1px 0 #070d18,
-        0 3px 6px rgba(0, 0, 0, 0.4),
-        inset 0 2px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 1px 0 #060b14;
     }
 
     button.primary {
-      background: linear-gradient(135deg, var(--accent-1) 0%, #0077b6 52%, var(--accent-2) 100%);
-      border-color: rgba(255, 255, 255, 0.36);
-      color: #ffffff;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
-      box-shadow:
-        0 4px 0 #26071a,
-        0 10px 22px color-mix(in srgb, var(--accent-2) 28%, rgba(0, 0, 0, 0.5)),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    button.primary:hover {
-      filter: brightness(1.08);
-      box-shadow:
-        0 6px 0 #26071a,
-        0 14px 26px color-mix(in srgb, var(--accent-1) 35%, rgba(0, 0, 0, 0.55)),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
-
-    button.primary:active {
-      box-shadow:
-        0 1px 0 #26071a,
-        0 4px 10px rgba(0, 0, 0, 0.45),
-        inset 0 2px 5px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(135deg, var(--accent-1) 0%, #0077b6 55%, var(--accent-2) 100%);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 0 #1f0615, 0 8px 18px rgba(0, 0, 0, 0.5);
     }
 
     button.danger {
-      background: linear-gradient(180deg, #5d1425 0%, #3a0b16 100%);
-      border-color: rgba(255, 42, 85, 0.5);
+      background: linear-gradient(180deg, #641628 0%, #3d0c18 100%);
+      border-color: rgba(255, 42, 85, 0.55);
     }
 
     button.is-active {
-      background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 36%, #1f2b42), #2c210e);
-      border-color: rgba(255, 207, 86, 0.72);
-      color: #fff3c7;
+      background: linear-gradient(180deg, #5c430d, #362707);
+      border-color: var(--gold);
+      color: #fff2c2;
     }
 
     .profile-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 6px 12px 6px 14px;
     }
 
     .mini-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
       display: grid;
       place-items: center;
-      font-size: 1rem;
       overflow: hidden;
       background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .mini-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
-    /* نوار دسته‌بندی بدون اسکرول‌بار زشت پیش‌فرض */
-    .cats-shell {
-      position: relative;
-      margin-top: 12px;
-      padding-bottom: 4px;
-    }
-
+    /* نوار دسته‌بندی وسط‌چین */
     .cats {
+      width: 100%;
       display: flex;
-      gap: 9px;
-      overflow-x: auto;
-      padding: 4px 2px 8px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(0, 212, 255, 0.45) transparent;
-    }
-
-    .cats::-webkit-scrollbar { height: 5px; }
-    .cats::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 99px; }
-    .cats::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-      border-radius: 99px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 4px;
     }
 
     .chip {
-      white-space: nowrap;
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--muted);
-      background: linear-gradient(180deg, #16243b, #0c1424);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 3px 0 #050a14, inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .chip:hover {
-      color: #ffffff;
-      border-color: var(--accent-1);
+      background: linear-gradient(180deg, #16243b, #0d1526);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 3px 0 #050a14;
     }
 
     .chip.active {
       color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-1) 44%, #10243d), color-mix(in srgb, var(--accent-2) 28%, #101d35));
       border-color: var(--accent-1);
-      box-shadow:
-        0 3px 0 #042538,
-        0 0 16px color-mix(in srgb, var(--accent-1) 36%, transparent),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-1) 42%, #10243d), color-mix(in srgb, var(--accent-2) 28%, #101d35));
+      box-shadow: 0 3px 0 #042538, 0 0 14px color-mix(in srgb, var(--accent-1) 30%, transparent);
     }
 
-    /* بنر سه‌بعدی بالای محتوا و کارت خلاصه پروفایل */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 16px;
-      margin: 18px 0 16px;
-      perspective: 1200px;
-    }
-
-    .hero-panel,
-    .rider-panel {
-      position: relative;
-      border-radius: 22px;
-      padding: 20px 22px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: linear-gradient(145deg, rgba(24, 39, 66, 0.94), rgba(10, 17, 31, 0.96));
-      box-shadow:
-        0 10px 0 rgba(3, 6, 14, 0.92),
-        0 24px 48px rgba(0, 0, 0, 0.62),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(120deg, color-mix(in srgb, var(--accent-1) 18%, transparent), transparent 42%),
-        radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 45%);
-    }
-
-    .hero-panel h1 {
-      position: relative;
-      margin: 0 0 8px;
-      font-size: clamp(1.38rem, 2.7vw, 2.1rem);
-      line-height: 1.35;
-    }
-
-    .hero-panel p {
-      position: relative;
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.78;
-      max-width: 640px;
-    }
-
-    .hero-stats {
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      background: rgba(5, 10, 20, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
-    }
-
-    .dot-live {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 10px var(--ok);
-    }
-
-    .rider-panel {
+    /* بخش معرفی و کارت پروفایل */
+    .hero-box {
+      margin: 20px auto 16px;
+      padding: 24px 20px;
+      max-width: 980px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: linear-gradient(155deg, rgba(24, 39, 66, 0.96), rgba(10, 17, 31, 0.96));
+      box-shadow: 0 10px 0 #040812, 0 22px 42px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      border-color: color-mix(in srgb, var(--accent-1) 42%, rgba(255, 255, 255, 0.16));
     }
 
-    .rider-head {
+    .hero-box h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
+      line-height: 1.45;
+    }
+
+    .hero-box p {
+      margin: 0;
+      max-width: 680px;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .rider-strip {
+      width: 100%;
+      max-width: 680px;
+      margin-top: 6px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(5, 10, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 13px;
+      gap: 10px;
     }
 
     .rider-avatar {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       border-radius: 18px;
       display: grid;
       place-items: center;
       font-size: 2rem;
       overflow: hidden;
-      flex-shrink: 0;
-      background: linear-gradient(145deg, color-mix(in srgb, var(--accent-1) 30%, #142642), color-mix(in srgb, var(--accent-2) 28%, #0e1629));
-      border: 2px solid rgba(255, 255, 255, 0.34);
-      box-shadow:
-        0 6px 0 #050a14,
-        0 0 20px color-mix(in srgb, var(--accent-1) 32%, transparent),
-        inset 0 2px 6px rgba(255, 255, 255, 0.28);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent-1) 28%, #152845), color-mix(in srgb, var(--accent-2) 24%, #0f182c));
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 5px 0 #040812;
     }
 
     .rider-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
-    .rider-meta h3 { margin: 0; font-size: 1.08rem; }
-    .rider-bike { font-size: 0.84rem; color: var(--accent-1); font-weight: 700; margin-top: 2px; }
     .rider-rank {
       display: inline-block;
-      margin-top: 5px;
-      padding: 2px 9px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      color: #ffe8a3;
-      background: rgba(255, 207, 86, 0.14);
+      color: #ffe9a8;
+      background: rgba(255, 207, 86, 0.15);
       border: 1px solid rgba(255, 207, 86, 0.45);
     }
 
     .xp-wrap {
-      background: #060b14;
-      border-radius: 999px;
+      width: 100%;
+      max-width: 420px;
       height: 11px;
+      border-radius: 999px;
+      background: #060b14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
     }
 
     .xp-bar {
       height: 100%;
-      width: 0%;
+      width: 6%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-      box-shadow: 0 0 12px var(--accent-1);
-      transition: width 0.4s ease;
-    }
-
-    .rider-metrics {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 700;
+      transition: width 0.35s ease;
     }
 
     .meta-bar {
+      margin: 12px auto 16px;
+      max-width: 980px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(14, 23, 40, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin: 10px 0 14px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(11, 18, 32, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 700;
+      gap: 14px;
     }
 
-    /* شبکه کارت‌های سه‌بعدی */
+    /* شبکه کارت‌ها */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      justify-content: center;
       gap: 18px;
-      perspective: 1200px;
       padding-bottom: 36px;
     }
 
     .card {
-      position: relative;
       border-radius: var(--radius);
-      padding: 18px 18px 16px;
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      background:
-        linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, transparent 32%),
-        linear-gradient(180deg, var(--surface-top) 0%, var(--surface) 60%, var(--surface-low) 100%);
-      border: 1px solid rgba(0, 212, 255, 0.28);
-      box-shadow:
-        0 8px 0 #040811,
-        0 18px 34px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius);
-      pointer-events: none;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14), transparent 34%, transparent 72%, rgba(255, 42, 85, 0.1));
-      opacity: 0.72;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, var(--surface-top) 0%, var(--surface) 60%, var(--surface-low) 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 0 #040812, 0 18px 34px rgba(0, 0, 0, 0.55);
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .card:hover {
+      transform: translateY(-4px);
       border-color: var(--accent-1);
-      box-shadow:
-        0 12px 0 #040811,
-        0 26px 46px rgba(0, 0, 0, 0.68),
-        0 0 24px color-mix(in srgb, var(--accent-1) 24%, transparent),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     .card.is-read {
-      border-color: rgba(45, 240, 159, 0.42);
+      border-color: rgba(45, 240, 159, 0.55);
     }
 
-    .card-top {
+    .badges-row {
       display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .badges-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
     }
 
     .level {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 42, 85, 0.62);
-      color: #ffccd7;
-      background: linear-gradient(180deg, rgba(255, 42, 85, 0.34), rgba(140, 12, 42, 0.36));
-      box-shadow: 0 3px 0 rgba(40, 5, 16, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      white-space: nowrap;
+      border: 1px solid rgba(255, 42, 85, 0.65);
+      color: #ffd6df;
+      background: rgba(255, 42, 85, 0.24);
     }
 
     .level.intermediate {
-      border-color: rgba(255, 207, 86, 0.6);
-      color: #ffebb0;
-      background: linear-gradient(180deg, rgba(255, 207, 86, 0.28), rgba(128, 86, 8, 0.35));
+      border-color: rgba(255, 207, 86, 0.65);
+      color: #fff0c2;
+      background: rgba(255, 207, 86, 0.2);
     }
 
     .level.pro {
-      border-color: rgba(0, 212, 255, 0.65);
-      color: #c8f5ff;
-      background: linear-gradient(180deg, rgba(0, 212, 255, 0.28), rgba(0, 86, 125, 0.4));
+      border-color: rgba(0, 212, 255, 0.7);
+      color: #d4f7ff;
+      background: rgba(0, 212, 255, 0.2);
     }
 
     .read-pill {
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      color: #c5ffea;
-      background: rgba(45, 240, 159, 0.16);
-      border: 1px solid rgba(45, 240, 159, 0.5);
-      padding: 2px 8px;
+      color: #d1ffed;
+      background: rgba(45, 240, 159, 0.2);
+      border: 1px solid rgba(45, 240, 159, 0.55);
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
     .cat-tag {
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       color: var(--dim);
       font-weight: 700;
     }
 
     .title {
       margin: 0;
-      font-size: 1.15rem;
-      line-height: 1.42;
+      font-size: 1.25rem;
+      line-height: 1.45;
       font-weight: 900;
+      color: #ffffff;
     }
 
     .en {
-      font-size: 0.82rem;
-      font-weight: 800;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--accent-1);
       direction: ltr;
-      text-align: left;
-      text-shadow: 0 2px 8px color-mix(in srgb, var(--accent-1) 36%, transparent);
     }
 
     .summary {
       margin: 0;
-      color: #dbe8f8;
-      font-size: 0.93rem;
-      line-height: 1.78;
+      color: #e6f0fc;
+      font-size: 0.98rem;
+      line-height: 1.85;
       font-weight: 500;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 6px;
     }
 
     .tag {
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: #cfe0f5;
-      background: rgba(4, 10, 20, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 3px 9px;
+      color: #d4e4f7;
+      background: rgba(5, 10, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 10px;
       border-radius: 9px;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
     }
 
     .card-actions {
+      width: 100%;
       margin-top: auto;
-      display: flex;
-      gap: 9px;
-      justify-content: space-between;
-      align-items: center;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: center;
+      gap: 10px;
     }
 
     .card-actions button {
       flex: 1;
-      padding: 9px 10px;
-      font-size: 0.84rem;
+      padding: 10px;
     }
 
-    /* مودال سه‌بعدی */
+    /* مودال‌ها */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 5, 12, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(2, 6, 14, 0.84);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 60;
     }
 
@@ -758,35 +537,31 @@
 
     .modal {
       width: 100%;
-      max-width: 780px;
+      max-width: 720px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 22px;
-      padding: 24px;
-      background: linear-gradient(155deg, #162540 0%, #0b1324 55%, #070d18 100%);
+      padding: 22px 18px;
+      background: linear-gradient(160deg, #162642 0%, #0b1324 100%);
       border: 1px solid var(--accent-1);
-      box-shadow:
-        0 12px 0 #02050c,
-        0 30px 70px rgba(0, 0, 0, 0.78),
-        0 0 40px color-mix(in srgb, var(--accent-1) 24%, transparent),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 0 #02050c, 0 28px 60px rgba(0, 0, 0, 0.78);
     }
 
     .modal h2 {
       margin: 0 0 6px;
       font-size: 1.4rem;
-      line-height: 1.38;
+      line-height: 1.45;
     }
 
     .box {
-      background: linear-gradient(180deg, rgba(6, 12, 24, 0.72), rgba(12, 20, 36, 0.65));
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 14px;
+      background: rgba(6, 12, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 15px;
       padding: 14px 16px;
       margin: 12px 0;
-      line-height: 1.85;
-      color: #e4eefc;
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+      font-size: 0.98rem;
+      line-height: 1.9;
+      color: #edf4ff;
     }
 
     .box-title {
@@ -794,20 +569,23 @@
       margin-bottom: 6px;
       color: var(--accent-1);
       font-weight: 900;
-      font-size: 0.96rem;
+      font-size: 1rem;
     }
 
     .box ul {
+      list-style: none;
+      padding: 0;
       margin: 6px 0 0;
-      padding-right: 20px;
     }
+
+    .box li { margin: 6px 0; }
 
     .modal-footer {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
+      gap: 10px;
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -822,9 +600,9 @@
     .field label {
       display: block;
       margin-bottom: 6px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      color: #d6e6fb;
+      color: #e6f0ff;
     }
 
     .field input,
@@ -836,9 +614,9 @@
     .avatar-picker {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
-      align-items: center;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .avatar-opt {
@@ -848,35 +626,25 @@
       font-size: 1.35rem;
       display: grid;
       place-items: center;
-      border-radius: 13px;
     }
 
     .avatar-opt.selected {
       border-color: var(--accent-1);
       background: linear-gradient(135deg, color-mix(in srgb, var(--accent-1) 42%, #132540), color-mix(in srgb, var(--accent-2) 28%, #0e182b));
-      box-shadow: 0 3px 0 #042538, 0 0 14px color-mix(in srgb, var(--accent-1) 44%, transparent);
-    }
-
-    .avatar-preview-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
     }
 
     .profile-stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 10px 0 4px;
+      margin: 12px 0;
     }
 
     .mini-stat {
-      text-align: center;
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-radius: 13px;
       background: rgba(5, 10, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .mini-stat strong {
@@ -887,41 +655,28 @@
     }
 
     .mini-stat span {
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-weight: 700;
     }
 
-    .recent-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .recent-chip {
-      font-size: 0.79rem;
-      padding: 6px 10px;
-    }
-
     .storage-note {
-      font-size: 0.8rem;
-      color: #ffd98a;
-      background: rgba(255, 207, 86, 0.1);
+      font-size: 0.85rem;
+      color: #ffe3a3;
+      background: rgba(255, 207, 86, 0.12);
       border: 1px solid rgba(255, 207, 86, 0.35);
-      border-radius: 11px;
-      padding: 9px 12px;
-      line-height: 1.65;
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.75;
       margin-top: 10px;
     }
 
     .empty {
       grid-column: 1 / -1;
-      text-align: center;
-      padding: 46px 18px;
-      border: 1px dashed rgba(0, 212, 255, 0.36);
-      border-radius: 20px;
-      background: rgba(11, 18, 32, 0.65);
+      padding: 40px 16px;
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      background: rgba(11, 18, 32, 0.75);
       color: var(--muted);
       font-weight: 700;
     }
@@ -935,13 +690,13 @@
       padding: 11px 18px;
       border-radius: 14px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #ffffff;
-      background: linear-gradient(135deg, #0b2438, #1c1028);
+      background: #0d2238;
       border: 1px solid var(--accent-1);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7), 0 0 18px color-mix(in srgb, var(--accent-1) 35%, transparent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
       opacity: 0;
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      transition: transform 0.22s ease, opacity 0.22s ease;
       pointer-events: none;
     }
 
@@ -951,114 +706,85 @@
     }
 
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 18px 16px 28px;
-      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px 16px 32px;
       color: var(--dim);
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 640px) {
+    /* بهینه‌سازی اختصاصی برای گوشی عمودی (9:16) */
+    @media (max-width: 680px) {
+      .wrap { padding: 12px; }
+      .brand-title { font-size: 1.15rem; }
+      .controls { gap: 8px; }
+      input[type="search"] { flex: 1 1 100%; max-width: 100%; }
+      .controls select, .controls button { flex: 1 1 45%; font-size: 0.86rem; padding: 10px 8px; }
+      .cats { gap: 6px; }
+      .chip { font-size: 0.8rem; padding: 7px 11px; }
+      .hero-box { padding: 18px 14px; }
+      .grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
-      .profile-stats-row { grid-template-columns: repeat(3, 1fr); }
-      .controls { justify-content: stretch; }
-      .controls select, .controls button { flex: 1 1 auto; }
-      .modal { padding: 16px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .card, button, .xp-bar, .toast { transition: none; }
+      .card-actions { flex-direction: column; }
     }
   </style>
 </head>
 <body data-theme="dual">
-  <div class="bg-stage" aria-hidden="true">
-    <div class="grid-floor"></div>
-  </div>
-  <div class="carbon-overlay" aria-hidden="true"></div>
-
   <header>
-    <div class="wrap">
-      <div class="topbar">
-        <div class="brand" id="brandHome" title="بازگشت به همه دسته‌ها">
-          <div class="brand-orb">🏍️</div>
-          <div class="brand-text">
-            <span class="brand-title txt-3d">دانشنامه ویراژینو</span>
-            <span class="brand-sub">VIRAZHINO WIKI • 3D</span>
-          </div>
-        </div>
-
-        <div class="controls">
-          <input id="searchInput" type="search" placeholder="جست‌وجوی لحظه‌ای در عنوان، متن، تگ و FAQ..." />
-          <select id="levelFilter" aria-label="فیلتر سطح">
-            <option value="all">همه سطوح</option>
-            <option value="beginner">مبتدی</option>
-            <option value="intermediate">متوسط</option>
-            <option value="pro">حرفه‌ای</option>
-          </select>
-          <button id="favBtn" type="button">★ علاقه‌مندی (0)</button>
-          <button id="profileBtn" class="primary profile-btn" type="button">
-            <span class="mini-avatar" id="headerAvatar">🏍️</span>
-            <span id="headerProfileLabel">پروفایل من</span>
-          </button>
+    <div class="wrap header-inner">
+      <div class="brand" id="brandHome" title="نمایش همه دسته‌ها">
+        <div class="brand-orb">🏍️</div>
+        <div>
+          <span class="brand-title title-3d">دانشنامه ویراژینو</span>
+          <span class="brand-sub">VIRAZHINO WIKI</span>
         </div>
       </div>
 
-      <div class="cats-shell">
-        <div id="categoryChips" class="cats"></div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="هر چی می‌خوای اینجا جست‌وجو کن..." />
+        <select id="levelFilter" aria-label="سطح مطلب">
+          <option value="all">همه سطوح</option>
+          <option value="beginner">مبتدی</option>
+          <option value="intermediate">متوسط</option>
+          <option value="pro">حرفه‌ای</option>
+        </select>
+        <button id="favBtn" type="button">★ علاقه‌مندی (0)</button>
+        <button id="profileBtn" class="primary profile-btn" type="button">
+          <span class="mini-avatar" id="headerAvatar">🏍️</span>
+          <span id="headerProfileLabel">پروفایل من</span>
+        </button>
       </div>
+
+      <div id="categoryChips" class="cats"></div>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero-grid">
-      <div class="hero-panel">
-        <h1 class="txt-3d">مرجع سه‌بعدی و جامع موتورسواری ویراژینو</h1>
-        <p>اصطلاحات فنی، مکانیک، تشخیص قطعه اصل از فیک، سرویس و تجهیزات ایمنی را سریع و شفاف یاد بگیر، مدخل‌های محبوبت را ذخیره کن و امتیاز موتورسواریت را بالا ببر.</p>
-        <div class="hero-stats">
-          <span class="stat-pill"><span class="dot-live"></span> ذخیره خودکار روی مرورگر</span>
-          <span class="stat-pill" id="heroLoadedStat">بارگذاری ماژولار و سریع</span>
-          <a class="stat-pill" href="https://virazhino.ir" target="_blank" rel="noopener">🛒 فروشگاه virazhino.ir</a>
-        </div>
-      </div>
+    <section class="hero-box">
+      <h1 class="title-3d">یادگیری ساده و کامل موتورسواری</h1>
+      <p>اصطلاحات فنی، مکانیک، نگهداری و تشخیص قطعه اصل را خیلی ساده یاد بگیر و هر مطلبی را دوست داشتی برای خودت ذخیره کن.</p>
 
-      <div class="rider-panel" id="riderCard">
-        <div class="rider-head">
-          <div class="rider-avatar" id="heroAvatar">🏍️</div>
-          <div class="rider-meta">
-            <h3 class="txt-3d-sm" id="heroName">موتورسوار مهمان</h3>
-            <div class="rider-bike" id="heroBike">پروفایلت را بساز و ذخیره کن</div>
-            <span class="rider-rank" id="heroRank">رتبه: تازه‌وارد • سطح ۱</span>
-          </div>
-        </div>
-        <div>
-          <div class="rider-metrics">
-            <span id="heroXpText">0 XP</span>
-            <span id="heroCountsText">0 خوانده • 0 نشان‌شده</span>
-          </div>
-          <div class="xp-wrap" style="margin-top:6px;">
-            <div class="xp-bar" id="heroXpBar"></div>
-          </div>
-        </div>
-        <button type="button" class="primary" id="heroEditProfileBtn" style="width:100%;">ساخت / ویرایش پروفایل من</button>
+      <div class="rider-strip">
+        <div class="rider-avatar" id="heroAvatar">🏍️</div>
+        <div class="title-3d" id="heroName" style="font-size:1.15rem;">موتورسوار مهمان</div>
+        <div id="heroBike" style="font-size:0.9rem;color:var(--accent-1);font-weight:700;">پروفایلت را بساز تا اطلاعاتت ذخیره شود</div>
+        <span class="rider-rank" id="heroRank">رتبه: تازه‌وارد • سطح ۱</span>
+        <div class="xp-wrap"><div class="xp-bar" id="heroXpBar"></div></div>
+        <div id="heroCountsText" style="font-size:0.86rem;color:var(--muted);font-weight:700;">0 XP • 0 خوانده • 0 ذخیره</div>
+        <button type="button" class="primary" id="heroEditProfileBtn">ساخت / ویرایش پروفایل</button>
       </div>
     </section>
 
     <div class="meta-bar">
-      <div id="statusText">در حال بارگذاری دانشنامه...</div>
-      <div id="shopHint"><a href="https://virazhino.ir" target="_blank" rel="noopener">مشاهده قطعات و تجهیزات در ویراژینو ←</a></div>
+      <div id="statusText">در حال بارگذاری...</div>
+      <a href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه ویراژینو (virazhino.ir)</a>
     </div>
 
     <div id="cardsGrid" class="grid"></div>
   </main>
 
   <footer>
-    ساخته‌شده برای جامعه موتورسواران ویراژینو • <a href="https://virazhino.ir" target="_blank" rel="noopener">virazhino.ir</a>
+    جامعه موتورسواران ویراژینو • <a href="https://virazhino.ir" target="_blank" rel="noopener">virazhino.ir</a>
   </footer>
 
   <!-- مودال مطالعه کامل -->
@@ -1066,35 +792,33 @@
     <div class="modal" id="detailContent"></div>
   </div>
 
-  <!-- مودال پروفایل حرفه‌ای -->
+  <!-- مودال پروفایل -->
   <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <h2 class="txt-3d">پروفایل موتورسوار من</h2>
+      <h2 class="title-3d">پروفایل من</h2>
       <div class="profile-stats-row">
         <div class="mini-stat"><strong id="statRead">0</strong><span>خوانده‌شده</span></div>
-        <div class="mini-stat"><strong id="statFav">0</strong><span>علاقه‌مندی</span></div>
-        <div class="mini-stat"><strong id="statXp">0</strong><span>امتیاز XP</span></div>
+        <div class="mini-stat"><strong id="statFav">0</strong><span>ذخیره‌شده</span></div>
+        <div class="mini-stat"><strong id="statXp">0</strong><span>امتیاز</span></div>
       </div>
 
       <div class="box">
-        <span class="box-title">آواتار و ظاهر پروفایل</span>
-        <div class="avatar-preview-box">
+        <span class="box-title">انتخاب عکس یا آیکون پروفایل</span>
+        <div style="display:flex;justify-content:center;margin-bottom:10px;">
           <div class="rider-avatar" id="modalAvatarPreview">🏍️</div>
-          <div style="flex:1;min-width:200px;">
-            <div class="avatar-picker" id="avatarPicker"></div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-              <label style="display:inline-flex;align-items:center;cursor:pointer;margin:0;">
-                <input id="avatarUpload" type="file" accept="image/*" style="display:none;" />
-                <span style="padding:7px 11px;border-radius:10px;background:#1a2c4b;border:1px solid rgba(0,212,255,0.45);font-size:0.8rem;font-weight:800;">آپلود عکس دلخواه</span>
-              </label>
-              <button type="button" id="removeAvatarPhotoBtn" style="padding:7px 10px;font-size:0.78rem;display:none;">حذف عکس</button>
-            </div>
-          </div>
+        </div>
+        <div class="avatar-picker" id="avatarPicker"></div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;">
+          <label style="cursor:pointer;margin:0;">
+            <input id="avatarUpload" type="file" accept="image/*" style="display:none;" />
+            <span style="display:inline-block;padding:8px 14px;border-radius:11px;background:#1a2d4e;border:1px solid rgba(0,212,255,0.45);font-size:0.86rem;font-weight:800;">آپلود عکس</span>
+          </label>
+          <button type="button" id="removeAvatarPhotoBtn" style="padding:8px 12px;font-size:0.84rem;display:none;">حذف عکس</button>
         </div>
       </div>
 
       <div class="box">
-        <span class="box-title">مشخصات موتورسوار</span>
+        <span class="box-title">اطلاعات شما</span>
         <div class="form-grid">
           <div class="field">
             <label for="riderName">نام یا لقب</label>
@@ -1105,22 +829,22 @@
             <input id="riderCity" type="text" placeholder="مثلاً: تهران" maxlength="40" />
           </div>
           <div class="field">
-            <label for="riderBike">موتور فعلی / مورد علاقه</label>
-            <input id="riderBike" type="text" placeholder="مثلاً: یاماها MT-03 / آپاچی 200" maxlength="60" />
+            <label for="riderBike">موتور فعلی یا مورد علاقه</label>
+            <input id="riderBike" type="text" placeholder="مثلاً: آپاچی 200" maxlength="60" />
           </div>
           <div class="field">
             <label for="riderStyle">سبک سواری</label>
             <select id="riderStyle">
-              <option value="street">شهری و روزمره</option>
+              <option value="street">شهری</option>
               <option value="sport">اسپرت و ریس</option>
               <option value="scooter">اسکوتر</option>
-              <option value="offroad">آفرود و تریل</option>
-              <option value="touring">سفر و تورینگ</option>
-              <option value="learner">تازه‌کار و در حال یادگیری</option>
+              <option value="offroad">آفرود</option>
+              <option value="touring">سفر</option>
+              <option value="learner">تازه‌کار</option>
             </select>
           </div>
           <div class="field">
-            <label for="riderExp">سابقه موتورسواری</label>
+            <label for="riderExp">سابقه سواری</label>
             <select id="riderExp">
               <option value="less1">کمتر از ۱ سال</option>
               <option value="1to3">۱ تا ۳ سال</option>
@@ -1129,37 +853,37 @@
             </select>
           </div>
           <div class="field">
-            <label for="riderTheme">رنگ تم نئونی</label>
+            <label for="riderTheme">رنگ دلخواه صفحه</label>
             <select id="riderTheme">
               <option value="dual">آبی و قرمز ویراژینو</option>
-              <option value="cyan">آبی نئونی یخی</option>
-              <option value="crimson">قرمز نئونی آتشین</option>
+              <option value="cyan">آبی روشن</option>
+              <option value="crimson">قرمز روشن</option>
             </select>
           </div>
         </div>
         <div class="field" style="margin-top:12px;">
-          <label for="riderBio">شعار یا معرفی کوتاه</label>
-          <textarea id="riderBio" rows="2" maxlength="160" placeholder="مثلاً: عاشق سفر با موتور و یادگیری مکانیک پایه"></textarea>
+          <label for="riderBio">معرفی کوتاه</label>
+          <textarea id="riderBio" rows="2" maxlength="160" placeholder="یک جمله درباره خودت بنویس"></textarea>
         </div>
       </div>
 
       <div class="box" id="recentBox" style="display:none;">
         <span class="box-title">آخرین مطالب دیده‌شده</span>
-        <div id="recentList" class="recent-list"></div>
+        <div id="recentList" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;"></div>
       </div>
 
       <div class="box">
-        <span class="box-title">پشتیبان‌گیری و بازیابی (برای انتقال بین دستگاه‌ها)</span>
-        <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
-          <button type="button" id="exportBackupBtn">دانلود بکاپ (JSON)</button>
-          <label style="display:inline-flex;align-items:center;cursor:pointer;margin:0;">
+        <span class="box-title">بکاپ پروفایل</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+          <button type="button" id="exportBackupBtn">دانلود بکاپ</button>
+          <label style="cursor:pointer;margin:0;">
             <input id="importBackupInput" type="file" accept="application/json,.json" style="display:none;" />
-            <span style="padding:10px 13px;border-radius:12px;background:#162844;border:1px solid rgba(255,255,255,0.2);font-size:0.84rem;font-weight:800;box-shadow:0 4px 0 #070d18;">بازیابی بکاپ</span>
+            <span style="display:inline-block;padding:10px 14px;border-radius:13px;background:#162844;border:1px solid rgba(255,255,255,0.22);font-size:0.88rem;font-weight:800;">بازیابی بکاپ</span>
           </label>
           <button type="button" class="danger" id="resetProfileBtn">پاک کردن پروفایل</button>
         </div>
         <div class="storage-note">
-          پروفایل، علاقه‌مندی‌ها و امتیاز شما روی همین مرورگر (<strong>LocalStorage</strong>) به‌صورت دائمی ذخیره می‌شود. در حالت <strong>Incognito / ناشناس</strong>، با بستن پنجره مرورگر این حافظه پاک می‌شود؛ پس برای نگهداری همیشگی از تب عادی مرورگر یا دکمه «دانلود بکاپ» استفاده کن.
+          اطلاعات شما فقط روی همین مرورگر ذخیره می‌شود. برای اینکه پاک نشود، سایت را در <strong>تب عادی مرورگر</strong> (نه حالت ناشناس) باز کن.
         </div>
       </div>
 
@@ -1197,16 +921,8 @@
     ];
 
     const DEFAULT_PROFILE = {
-      name: "",
-      city: "",
-      bike: "",
-      style: "street",
-      exp: "less1",
-      bio: "",
-      avatarEmoji: "🏍️",
-      avatarData: "",
-      theme: "dual",
-      updatedAt: ""
+      name: "", city: "", bike: "", style: "street", exp: "less1",
+      bio: "", avatarEmoji: "🏍️", avatarData: "", theme: "dual", updatedAt: ""
     };
 
     const state = {
@@ -1233,9 +949,7 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
+      } catch { return fallback; }
     }
 
     function saveJson(key, value) {
@@ -1243,7 +957,7 @@
         localStorage.setItem(key, JSON.stringify(value));
         return true;
       } catch {
-        showToast("حافظه مرورگر پر است؛ عکس کوچکتر یا بکاپ را امتحان کن.");
+        showToast("حافظه مرورگر پر است.");
         return false;
       }
     }
@@ -1253,7 +967,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     function normalizeFa(text) {
@@ -1267,8 +981,7 @@
     }
 
     function applyTheme(theme) {
-      const safeTheme = ["dual", "cyan", "crimson"].includes(theme) ? theme : "dual";
-      document.body.dataset.theme = safeTheme;
+      document.body.dataset.theme = ["dual", "cyan", "crimson"].includes(theme) ? theme : "dual";
     }
 
     function getRankInfo() {
@@ -1299,21 +1012,17 @@
       const { readCount, favCount, xp, rank, pct } = getRankInfo();
       const displayName = state.profile.name.trim() || "موتورسوار مهمان";
       const subParts = [state.profile.bike.trim(), state.profile.city.trim()].filter(Boolean);
-      const bikeLine = subParts.length ? subParts.join(" • ") : "پروفایلت را بساز و ذخیره کن";
 
       document.getElementById("headerProfileLabel").textContent = state.profile.name.trim() || "پروفایل من";
       renderAvatarContent(document.getElementById("headerAvatar"), state.profile.avatarEmoji, state.profile.avatarData);
       renderAvatarContent(document.getElementById("heroAvatar"), state.profile.avatarEmoji, state.profile.avatarData);
 
       document.getElementById("heroName").textContent = displayName;
-      document.getElementById("heroBike").textContent = bikeLine;
+      document.getElementById("heroBike").textContent = subParts.length ? subParts.join(" • ") : "پروفایلت را بساز تا اطلاعاتت ذخیره شود";
       document.getElementById("heroRank").textContent = `رتبه: ${rank.title} • سطح ${rank.lvl}`;
-      document.getElementById("heroXpText").textContent = `${xp} XP`;
-      document.getElementById("heroCountsText").textContent = `${readCount} خوانده • ${favCount} علاقه‌مندی`;
-      document.getElementById("heroXpBar").style.width = `${Math.max(4, pct)}%`;
-      document.getElementById("heroEditProfileBtn").textContent = state.profile.name.trim()
-        ? "ویرایش پروفایل و بکاپ"
-        : "ساخت و ذخیره پروفایل من";
+      document.getElementById("heroCountsText").textContent = `${xp} XP • ${readCount} خوانده • ${favCount} ذخیره`;
+      document.getElementById("heroXpBar").style.width = `${Math.max(6, pct)}%`;
+      document.getElementById("heroEditProfileBtn").textContent = state.profile.name.trim() ? "ویرایش پروفایل" : "ساخت پروفایل";
 
       document.getElementById("statRead").textContent = readCount;
       document.getElementById("statFav").textContent = favCount;
@@ -1335,9 +1044,8 @@
         await ensureCategoryLoaded(state.categories[0]?.id || "all");
         renderCards();
       } catch {
-        document.getElementById("statusText").textContent = "خطا در خواندن data/manifest.json";
-        document.getElementById("cardsGrid").innerHTML =
-          '<div class="empty">فایل <b>data/manifest.json</b> پیدا نشد یا ساختار آن نامعتبر است.</div>';
+        document.getElementById("statusText").textContent = "خطا در خواندن فایل اطلاعات";
+        document.getElementById("cardsGrid").innerHTML = '<div class="empty">فایل data/manifest.json پیدا نشد.</div>';
       }
     }
 
@@ -1351,25 +1059,15 @@
     }
 
     async function ensureCategoryLoaded(catId) {
-      const targets = catId === "all"
-        ? state.categories
-        : state.categories.filter(c => c.id === catId);
-
+      const targets = catId === "all" ? state.categories : state.categories.filter(c => c.id === catId);
       for (const cat of targets) {
         if (state.loadedFiles.has(cat.id)) continue;
         try {
           const res = await fetch(cat.file, { cache: "no-store" });
-          if (!res.ok) {
-            state.itemsByCat[cat.id] = [];
-            state.loadedFiles.add(cat.id);
-            continue;
-          }
+          if (!res.ok) { state.itemsByCat[cat.id] = []; state.loadedFiles.add(cat.id); continue; }
           const data = await res.json();
           const list = Array.isArray(data) ? data : (data.items || []);
-          state.itemsByCat[cat.id] = list.map(item => ({
-            ...item,
-            category: item.category || cat.id
-          }));
+          state.itemsByCat[cat.id] = list.map(item => ({ ...item, category: item.category || cat.id }));
           state.loadedFiles.add(cat.id);
         } catch {
           state.itemsByCat[cat.id] = [];
@@ -1378,46 +1076,31 @@
       }
     }
 
-    function getAllLoadedItems() {
-      return Object.values(state.itemsByCat).flat();
-    }
-
-    function getCategoryTitle(catId) {
-      return state.categories.find(c => c.id === catId)?.title || catId;
-    }
+    function getAllLoadedItems() { return Object.values(state.itemsByCat).flat(); }
+    function getCategoryTitle(catId) { return state.categories.find(c => c.id === catId)?.title || catId; }
 
     function matchesQuery(item, q) {
       const needle = normalizeFa(q);
       if (!needle) return true;
-      const faqText = Array.isArray(item.faq)
-        ? item.faq.map(f => `${f.q || ""} ${f.a || ""}`).join(" ")
-        : "";
+      const faqText = Array.isArray(item.faq) ? item.faq.map(f => `${f.q || ""} ${f.a || ""}`).join(" ") : "";
       const tagsText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
       const tipsText = Array.isArray(item.tips) ? item.tips.join(" ") : (item.tips || "");
       const exampleText = Array.isArray(item.example) ? item.example.join(" ") : (item.example || "");
-      const hay = normalizeFa([
-        item.title, item.en, item.summary, item.fullText, exampleText, tipsText, tagsText, faqText
-      ].filter(Boolean).join(" "));
-      return hay.includes(needle);
+      return normalizeFa([item.title, item.en, item.summary, item.fullText, exampleText, tipsText, tagsText, faqText].filter(Boolean).join(" ")).includes(needle);
     }
 
     function renderCards() {
-      const baseItems = state.activeCat === "all"
-        ? getAllLoadedItems()
-        : (state.itemsByCat[state.activeCat] || []);
-
+      const baseItems = state.activeCat === "all" ? getAllLoadedItems() : (state.itemsByCat[state.activeCat] || []);
       const items = baseItems
         .filter(item => state.level === "all" || item.level === state.level)
         .filter(item => !state.onlyFavs || state.favs.includes(item.id))
         .filter(item => matchesQuery(item, state.query));
 
+      document.getElementById("statusText").textContent = `${items.length} مطلب آماده نمایش`;
       const grid = document.getElementById("cardsGrid");
-      const status = document.getElementById("statusText");
-      status.textContent = `${items.length} مدخل نمایش داده شد (${state.loadedFiles.size} از ${state.categories.length} دسته لود شده)`;
-      document.getElementById("heroLoadedStat").textContent = `${state.loadedFiles.size}/${state.categories.length} دسته فعال`;
 
       if (!items.length) {
-        grid.innerHTML = `<div class="empty">هنوز مدخلی در این بخش ثبت نشده یا با جست‌وجو/فیلتر فعلی همخوانی ندارد.</div>`;
+        grid.innerHTML = `<div class="empty">هنوز مطلبی در این بخش نیست.</div>`;
         return;
       }
 
@@ -1428,17 +1111,13 @@
         const levelText = LEVEL_LABELS[item.level] || item.level || "عمومی";
         const tags = (item.tags || []).slice(0, 4).map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("");
         return `
-          <article class="card ${isRead ? "is-read" : ""}" data-card>
-            <div class="card-top">
-              <div>
-                <div class="cat-tag">${escapeHtml(getCategoryTitle(item.category))}</div>
-                <h3 class="title txt-3d-sm">${escapeHtml(item.title || "بدون عنوان")}</h3>
-              </div>
-              <div class="badges-col">
-                <span class="level ${levelKey}">${escapeHtml(levelText)}</span>
-                ${isRead ? `<span class="read-pill">✓ خوانده‌شده</span>` : ""}
-              </div>
+          <article class="card ${isRead ? "is-read" : ""}">
+            <div class="badges-row">
+              <span class="level ${levelKey}">${escapeHtml(levelText)}</span>
+              ${isRead ? `<span class="read-pill">✓ خوانده‌شده</span>` : ""}
             </div>
+            <div class="cat-tag">${escapeHtml(getCategoryTitle(item.category))}</div>
+            <h3 class="title">${escapeHtml(item.title || "بدون عنوان")}</h3>
             ${item.en ? `<div class="en">${escapeHtml(item.en)}</div>` : ""}
             <p class="summary">${escapeHtml(item.summary || "")}</p>
             <div class="tags">${tags}</div>
@@ -1453,13 +1132,8 @@
 
     window.toggleFav = function(id) {
       const idx = state.favs.indexOf(id);
-      if (idx >= 0) {
-        state.favs.splice(idx, 1);
-        showToast("از علاقه‌مندی‌ها حذف شد");
-      } else {
-        state.favs.push(id);
-        showToast("به علاقه‌مندی‌ها اضافه شد ★");
-      }
+      if (idx >= 0) { state.favs.splice(idx, 1); showToast("از علاقه‌مندی‌ها حذف شد"); }
+      else { state.favs.push(id); showToast("ذخیره شد ★"); }
       saveJson(STORAGE_KEYS.favs, state.favs);
       updateProfileUI();
       renderCards();
@@ -1467,13 +1141,8 @@
 
     window.toggleRead = function(id) {
       const idx = state.progress.readIds.indexOf(id);
-      if (idx >= 0) {
-        state.progress.readIds.splice(idx, 1);
-        showToast("نشان مطالعه‌شده برداشته شد");
-      } else {
-        state.progress.readIds.push(id);
-        showToast("آفرین! +50 XP بابت مطالعه ثبت شد");
-      }
+      if (idx >= 0) { state.progress.readIds.splice(idx, 1); showToast("نشان مطالعه برداشته شد"); }
+      else { state.progress.readIds.push(id); showToast("عالی! +50 امتیاز گرفتی"); }
       saveJson(STORAGE_KEYS.progress, state.progress);
       updateProfileUI();
       renderCards();
@@ -1481,9 +1150,7 @@
     };
 
     function formatFieldContent(val) {
-      if (Array.isArray(val)) {
-        return `<ul>${val.map(v => `<li>${escapeHtml(v)}</li>`).join("")}</ul>`;
-      }
+      if (Array.isArray(val)) return `<ul>${val.map(v => `<li>${escapeHtml(v)}</li>`).join("")}</ul>`;
       return escapeHtml(val || "");
     }
 
@@ -1499,32 +1166,27 @@
       const isRead = state.progress.readIds.includes(id);
       const isFav = state.favs.includes(id);
       const faqHtml = Array.isArray(item.faq) && item.faq.length
-        ? `<div class="box"><span class="box-title">سوالات متداول:</span>${item.faq.map(f =>
-            `<p style="margin:8px 0;"><b>س:</b> ${escapeHtml(f.q)}<br/><b>ج:</b> ${escapeHtml(f.a)}</p>`
+        ? `<div class="box"><span class="box-title">سوالات پرتکرار</span>${item.faq.map(f =>
+            `<p style="margin:10px 0;"><b>${escapeHtml(f.q)}</b><br/>${escapeHtml(f.a)}</p>`
           ).join("")}</div>`
         : "";
-      const shopUrl = safeUrl(item.shopLink);
 
       document.getElementById("detailContent").innerHTML = `
-        <h2 class="txt-3d">${escapeHtml(item.title || "")}</h2>
+        <h2 class="title-3d">${escapeHtml(item.title || "")}</h2>
         ${item.en ? `<div class="en" style="margin-bottom:10px;">${escapeHtml(item.en)}</div>` : ""}
         <div class="box">${escapeHtml(item.fullText || item.summary || "")}</div>
-        ${item.example ? `<div class="box"><span class="box-title">سناریوی واقعی:</span>${formatFieldContent(item.example)}</div>` : ""}
-        ${item.tips ? `<div class="box"><span class="box-title">نکات کلیدی:</span>${formatFieldContent(item.tips)}</div>` : ""}
+        ${item.example ? `<div class="box"><span class="box-title">مثال ساده</span>${formatFieldContent(item.example)}</div>` : ""}
+        ${item.tips ? `<div class="box"><span class="box-title">نکته مهم</span>${formatFieldContent(item.tips)}</div>` : ""}
         ${faqHtml}
         <div class="modal-footer">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" class="${isRead ? "is-active" : "primary"}" onclick="toggleRead('${escapeAttr(item.id)}')">
-              ${isRead ? "✓ خوانده‌شده (لغو)" : "✓ علامت‌گذاری خوانده‌شده (+50 XP)"}
-            </button>
-            <button type="button" class="${isFav ? "is-active" : ""}" onclick="toggleFav('${escapeAttr(item.id)}'); openDetail('${escapeAttr(item.id)}', true);">
-              ${isFav ? "★ نشان‌شده" : "☆ افزودن به علاقه‌مندی"}
-            </button>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <a href="${escapeAttr(shopUrl)}" target="_blank" rel="noopener" style="font-weight:800;">مشاهده در ویراژینو ←</a>
-            <button type="button" onclick="closeModals()">بستن</button>
-          </div>
+          <button type="button" class="${isRead ? "is-active" : "primary"}" onclick="toggleRead('${escapeAttr(item.id)}')">
+            ${isRead ? "✓ خوانده‌شده" : "خواندم (+50 امتیاز)"}
+          </button>
+          <button type="button" class="${isFav ? "is-active" : ""}" onclick="toggleFav('${escapeAttr(item.id)}'); openDetail('${escapeAttr(item.id)}', true);">
+            ${isFav ? "★ ذخیره شده" : "☆ ذخیره"}
+          </button>
+          <a href="${escapeAttr(safeUrl(item.shopLink))}" target="_blank" rel="noopener">فروشگاه ویراژینو</a>
+          <button type="button" onclick="closeModals()">بستن</button>
         </div>
       `;
       document.getElementById("detailModal").classList.add("open");
@@ -1542,7 +1204,6 @@
     function openProfileModal() {
       state.draftAvatarEmoji = state.profile.avatarEmoji || "🏍️";
       state.draftAvatarData = state.profile.avatarData || "";
-
       document.getElementById("riderName").value = state.profile.name || "";
       document.getElementById("riderCity").value = state.profile.city || "";
       document.getElementById("riderBike").value = state.profile.bike || "";
@@ -1550,7 +1211,6 @@
       document.getElementById("riderExp").value = state.profile.exp || "less1";
       document.getElementById("riderTheme").value = state.profile.theme || "dual";
       document.getElementById("riderBio").value = state.profile.bio || "";
-
       renderAvatarPicker();
       renderRecentItems();
       updateProfileUI();
@@ -1561,17 +1221,11 @@
       const recentBox = document.getElementById("recentBox");
       const listEl = document.getElementById("recentList");
       const loaded = getAllLoadedItems();
-      const found = state.progress.recent
-        .map(id => loaded.find(x => x.id === id))
-        .filter(Boolean);
-
-      if (!found.length) {
-        recentBox.style.display = "none";
-        return;
-      }
+      const found = state.progress.recent.map(id => loaded.find(x => x.id === id)).filter(Boolean);
+      if (!found.length) { recentBox.style.display = "none"; return; }
       recentBox.style.display = "block";
       listEl.innerHTML = found.map(item =>
-        `<button type="button" class="recent-chip" onclick="closeModals(); openDetail('${escapeAttr(item.id)}', true);">${escapeHtml(item.title)}</button>`
+        `<button type="button" style="font-size:0.84rem;padding:7px 12px;" onclick="closeModals(); openDetail('${escapeAttr(item.id)}', true);">${escapeHtml(item.title)}</button>`
       ).join("");
     }
 
@@ -1591,7 +1245,7 @@
       if (saveJson(STORAGE_KEYS.profile, state.profile)) {
         updateProfileUI();
         closeModals();
-        showToast("پروفایل با موفقیت ذخیره شد!");
+        showToast("پروفایل ذخیره شد!");
       }
     };
 
@@ -1600,10 +1254,7 @@
     };
 
     function handleAvatarUpload(file) {
-      if (!file || !file.type.startsWith("image/")) {
-        showToast("لطفاً یک فایل تصویری معتبر انتخاب کن.");
-        return;
-      }
+      if (!file || !file.type.startsWith("image/")) { showToast("یک عکس معتبر انتخاب کن."); return; }
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -1614,12 +1265,10 @@
           canvas.height = size;
           const ctx = canvas.getContext("2d");
           const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
           state.draftAvatarData = canvas.toDataURL("image/jpeg", 0.78);
           renderAvatarPicker();
-          showToast("عکس آواتار آماده ذخیره است");
+          showToast("عکس آماده ذخیره است");
         };
         img.src = reader.result;
       };
@@ -1670,16 +1319,14 @@
           }
           openProfileModal();
           renderCards();
-          showToast("پروفایل و پیشرفت با موفقیت بازیابی شد!");
-        } catch {
-          showToast("فایل بکاپ نامعتبر است.");
-        }
+          showToast("پروفایل بازیابی شد!");
+        } catch { showToast("فایل بکاپ نامعتبر است."); }
       };
       reader.readAsText(file);
     }
 
     function resetProfile() {
-      if (!confirm("مطمئنی می‌خواهی پروفایل، علاقه‌مندی‌ها و امتیاز ذخیره شده را پاک کنی؟")) return;
+      if (!confirm("پروفایل و امتیازها پاک شوند؟")) return;
       state.profile = { ...DEFAULT_PROFILE };
       state.favs = [];
       state.progress = { readIds: [], recent: [] };
@@ -1692,27 +1339,6 @@
       renderCards();
       closeModals();
       showToast("پروفایل پاک شد");
-    }
-
-    function bindCardTilt() {
-      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const grid = document.getElementById("cardsGrid");
-      grid.addEventListener("pointermove", (e) => {
-        const card = e.target.closest("[data-card]");
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        const rx = (0.5 - py) * 7;
-        const ry = (px - 0.5) * 7;
-        card.style.transform = `translateY(-5px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      });
-      grid.addEventListener("pointerout", (e) => {
-        const card = e.target.closest("[data-card]");
-        if (!card || card.contains(e.relatedTarget)) return;
-        card.style.transform = "";
-      });
     }
 
     function bindEvents() {
@@ -1776,10 +1402,7 @@
         renderAvatarPicker();
       });
 
-      document.getElementById("riderTheme").addEventListener("change", (e) => {
-        applyTheme(e.target.value);
-      });
-
+      document.getElementById("riderTheme").addEventListener("change", (e) => applyTheme(e.target.value));
       document.getElementById("exportBackupBtn").addEventListener("click", exportBackup);
       document.getElementById("importBackupInput").addEventListener("change", (e) => {
         importBackup(e.target.files?.[0]);
@@ -1788,28 +1411,18 @@
       document.getElementById("resetProfileBtn").addEventListener("click", resetProfile);
 
       document.querySelectorAll(".modal-backdrop").forEach(m => {
-        m.addEventListener("click", (e) => {
-          if (e.target === m) closeModals();
-        });
+        m.addEventListener("click", (e) => { if (e.target === m) closeModals(); });
       });
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeModals();
-      });
-
-      bindCardTilt();
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
     }
 
     function safeUrl(url) {
       if (!url) return "https://virazhino.ir";
       try {
         const parsed = new URL(url, "https://virazhino.ir");
-        return parsed.protocol === "https:" || parsed.protocol === "http:"
-          ? parsed.href
-          : "https://virazhino.ir";
-      } catch {
-        return "https://virazhino.ir";
-      }
+        return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "https://virazhino.ir";
+      } catch { return "https://virazhino.ir"; }
     }
 
     function escapeHtml(str) {
@@ -1820,9 +1433,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
 
     init();
   </script>
