@@ -37,40 +37,201 @@
     "shopLink"
   ],
   "groups": [
-    { "id": "knowledge", "title": "دانش، تاریخچه و قوانین" },
-    { "id": "service", "title": "سرویس، مصرفی‌ها و نگهداری" },
-    { "id": "systems", "title": "سیستم‌های فنی و قطعات" },
-    { "id": "safety-sec", "title": "ایمنی و امنیت" },
-    { "id": "lifestyle", "title": "مهارت و سبک زندگی" }
+    {
+      "id": "knowledge",
+      "title": "دانش، تاریخچه و قوانین"
+    },
+    {
+      "id": "service",
+      "title": "سرویس، مصرفی‌ها و نگهداری"
+    },
+    {
+      "id": "systems",
+      "title": "سیستم‌های فنی و قطعات"
+    },
+    {
+      "id": "safety-sec",
+      "title": "ایمنی و امنیت"
+    },
+    {
+      "id": "lifestyle",
+      "title": "مهارت و سبک زندگی"
+    }
   ],
   "categories": [
-    { "id": "terms", "group": "knowledge", "title": "اصطلاحات و واژگان فنی", "dir": "data/terms", "shopLink": "https://virazhino.ir" },
-    { "id": "search-trends-faq", "group": "knowledge", "title": "سوالات پرسرچ (SEO & PAA)", "dir": "data/search-trends-faq", "shopLink": "https://virazhino.ir" },
-    { "id": "mechanics", "group": "knowledge", "title": "مکانیک پایه و اصول موتور", "dir": "data/mechanics", "shopLink": "https://virazhino.ir" },
-    { "id": "trivia", "group": "knowledge", "title": "دانستنی‌های جالب و تاریخچه", "dir": "data/trivia", "shopLink": "https://virazhino.ir" },
-    { "id": "brands-models-world", "group": "knowledge", "title": "شرکت‌های موتورسازی و مدل‌های جهان", "dir": "data/brands-models-world", "shopLink": "https://virazhino.ir" },
-    { "id": "laws-buying-guide", "group": "knowledge", "title": "قوانین و راهنمای خرید/کارشناسی", "dir": "data/laws-buying-guide", "shopLink": "https://virazhino.ir" },
-
-    { "id": "maintenance", "group": "service", "title": "سرویس، عیب‌یابی و تطبیق قطعه", "dir": "data/maintenance", "shopLink": "https://virazhino.ir" },
-    { "id": "fluids-spark-octane", "group": "service", "title": "روغن، سوخت، اکتان و شمع", "dir": "data/fluids-spark-octane", "shopLink": "https://virazhino.ir" },
-    { "id": "intake-exhaust-filters", "group": "service", "title": "فیلترها، هواکش و اگزوز", "dir": "data/intake-exhaust-filters", "shopLink": "https://virazhino.ir" },
-    { "id": "detailing-garage-tools", "group": "service", "title": "دیتیلینگ و ابزارآلات گاراژ", "dir": "data/detailing-garage-tools", "shopLink": "https://virazhino.ir" },
-
-    { "id": "brake-system", "group": "systems", "title": "سیستم ترمز، لنت و دیسک", "dir": "data/brake-system", "shopLink": "https://virazhino.ir" },
-    { "id": "drive-train", "group": "systems", "title": "انتقال قدرت، زنجیر و کلاچ", "dir": "data/drive-train", "shopLink": "https://virazhino.ir" },
-    { "id": "chassis-tires-suspension", "group": "systems", "title": "تعلیق، فرمان، تایر و رینگ", "dir": "data/chassis-tires-suspension", "shopLink": "https://virazhino.ir" },
-    { "id": "electrical-cooling", "group": "systems", "title": "برق، ECU و سیستم خنک‌کننده", "dir": "data/electrical-cooling", "shopLink": "https://virazhino.ir" },
-    { "id": "electric-scooters", "group": "systems", "title": "موتورهای برقی و اسکوترهای جدید", "dir": "data/electric-scooters", "shopLink": "https://virazhino.ir" },
-    { "id": "parts-brands-fake-guide", "group": "systems", "title": "برندهای قطعات و تشخیص فیک", "dir": "data/parts-brands-fake-guide", "shopLink": "https://virazhino.ir" },
-    { "id": "tuning-mods", "group": "systems", "title": "تیونینگ و ارتقای اصولی", "dir": "data/tuning-mods", "shopLink": "https://virazhino.ir" },
-
-    { "id": "gear-safety", "group": "safety-sec", "title": "تجهیزات ایمنی، بارانی و زمستانی", "dir": "data/gear-safety", "shopLink": "https://virazhino.ir" },
-    { "id": "security-luggage-mounts", "group": "safety-sec", "title": "ضدسرقت، باکس، ترک‌بند و هولدر", "dir": "data/security-luggage-mounts", "shopLink": "https://virazhino.ir" },
-
-    { "id": "riding-skills", "group": "lifestyle", "title": "مهارت‌های سواری و کنترل", "dir": "data/riding-skills", "shopLink": "https://virazhino.ir" },
-    { "id": "women-riding", "group": "lifestyle", "title": "موتورسواری بانوان", "dir": "data/women-riding", "shopLink": "https://virazhino.ir" },
-    { "id": "touring-camping", "group": "lifestyle", "title": "سفر، تورینگ و کمپینگ", "dir": "data/touring-camping", "shopLink": "https://virazhino.ir" },
-    { "id": "delivery-couriers", "group": "lifestyle", "title": "راهنمای پیک موتوری و اپلیکیشن‌ها", "dir": "data/delivery-couriers", "shopLink": "https://virazhino.ir" },
-    { "id": "racing-motorsports", "group": "lifestyle", "title": "مسابقات، ورزش و پیست", "dir": "data/racing-motorsports", "shopLink": "https://virazhino.ir" }
+    {
+      "id": "terms",
+      "group": "knowledge",
+      "title": "اصطلاحات و واژگان فنی",
+      "dir": "data/terms",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "search-trends-faq",
+      "group": "knowledge",
+      "title": "سوالات پرسرچ (SEO & PAA)",
+      "dir": "data/search-trends-faq",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "mechanics",
+      "group": "knowledge",
+      "title": "مکانیک پایه و اصول موتور",
+      "dir": "data/mechanics",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "trivia",
+      "group": "knowledge",
+      "title": "دانستنی‌های جالب و تاریخچه",
+      "dir": "data/trivia",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "brands-models-world",
+      "group": "knowledge",
+      "title": "شرکت‌های موتورسازی و مدل‌های جهان",
+      "dir": "data/brands-models-world",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "laws-buying-guide",
+      "group": "knowledge",
+      "title": "قوانین و راهنمای خرید/کارشناسی",
+      "dir": "data/laws-buying-guide",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "maintenance",
+      "group": "service",
+      "title": "سرویس، عیب‌یابی و تطبیق قطعه",
+      "dir": "data/maintenance",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "fluids-spark-octane",
+      "group": "service",
+      "title": "روغن، سوخت، اکتان و شمع",
+      "dir": "data/fluids-spark-octane",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "intake-exhaust-filters",
+      "group": "service",
+      "title": "فیلترها، هواکش و اگزوز",
+      "dir": "data/intake-exhaust-filters",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "detailing-garage-tools",
+      "group": "service",
+      "title": "دیتیلینگ و ابزارآلات گاراژ",
+      "dir": "data/detailing-garage-tools",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "brake-system",
+      "group": "systems",
+      "title": "سیستم ترمز، لنت و دیسک",
+      "dir": "data/brake-system",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "drive-train",
+      "group": "systems",
+      "title": "انتقال قدرت، زنجیر و کلاچ",
+      "dir": "data/drive-train",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "chassis-tires-suspension",
+      "group": "systems",
+      "title": "تعلیق، فرمان، تایر و رینگ",
+      "dir": "data/chassis-tires-suspension",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "electrical-cooling",
+      "group": "systems",
+      "title": "برق، ECU و سیستم خنک‌کننده",
+      "dir": "data/electrical-cooling",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "electric-scooters",
+      "group": "systems",
+      "title": "موتورهای برقی و اسکوترهای جدید",
+      "dir": "data/electric-scooters",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "parts-brands-fake-guide",
+      "group": "systems",
+      "title": "برندهای قطعات و تشخیص فیک",
+      "dir": "data/parts-brands-fake-guide",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "tuning-mods",
+      "group": "systems",
+      "title": "تیونینگ و ارتقای اصولی",
+      "dir": "data/tuning-mods",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "gear-safety",
+      "group": "safety-sec",
+      "title": "تجهیزات ایمنی، بارانی و زمستانی",
+      "dir": "data/gear-safety",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "security-luggage-mounts",
+      "group": "safety-sec",
+      "title": "ضدسرقت، باکس، ترک‌بند و هولدر",
+      "dir": "data/security-luggage-mounts",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "riding-skills",
+      "group": "lifestyle",
+      "title": "مهارت‌های سواری و کنترل",
+      "dir": "data/riding-skills",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "women-riding",
+      "group": "lifestyle",
+      "title": "موتورسواری بانوان",
+      "dir": "data/women-riding",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "touring-camping",
+      "group": "lifestyle",
+      "title": "سفر، تورینگ و کمپینگ",
+      "dir": "data/touring-camping",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "delivery-couriers",
+      "group": "lifestyle",
+      "title": "راهنمای پیک موتوری و اپلیکیشن‌ها",
+      "dir": "data/delivery-couriers",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "racing-motorsports",
+      "group": "lifestyle",
+      "title": "مسابقات، ورزش و پیست",
+      "dir": "data/racing-motorsports",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "brakes",
+      "group": "systems",
+      "title": "سیستم ترمز و هیدرولیک",
+      "dir": "data/brakes"
+    }
   ]
 }
