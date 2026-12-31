@@ -1386,5 +1386,61 @@
       "تاریخچه",
       "استایل موتور"
     ]
+  },
+  {
+    "id": "term-imu-cornering-electronics",
+    "t": "IMU چیست؟ نقش واحد اندازه‌گیری اینرسی در کنترل کشش و ترمز پیچ",
+    "e": "IMU (Inertial Measurement Unit)",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "intermediate",
+    "f": "data/terms/terms-02.json",
+    "g": [
+      "IMU",
+      "واژه نامه",
+      "کنترل کشش",
+      "الکترونیک موتور"
+    ]
+  },
+  {
+    "id": "term-trail-rake-steering",
+    "t": "Rake و Trail در فرمان موتورسیکلت یعنی چه؟ (پایداری در برابر چابکی)",
+    "e": "Rake & Trail Steering Geometry",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "pro",
+    "f": "data/terms/terms-02.json",
+    "g": [
+      "Rake",
+      "Trail",
+      "هندسه فرمان",
+      "واژه نامه"
+    ]
+  },
+  {
+    "id": "term-unsprung-mass",
+    "t": "جرم غیرفنری (Unsprung Mass) چیست و چرا روی رینگ و ترمز بحث می‌شود؟",
+    "e": "Unsprung Mass Explained",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "intermediate",
+    "f": "data/terms/terms-02.json",
+    "g": [
+      "جرم غیرفنری",
+      "رینگ موتور",
+      "تعلیق",
+      "واژه نامه"
+    ]
+  },
+  {
+    "id": "term-engine-braking",
+    "t": "ترمز موتوری (Engine Braking) چیست و کِی به کمک رایدر می‌آید؟",
+    "e": "Motorcycle Engine Braking Explained",
+    "c": "اصطلاحات و واژگان فنی",
+    "l": "beginner",
+    "f": "data/terms/terms-02.json",
+    "g": [
+      "ترمز موتوری",
+      "دنده معکوس",
+      "واژه نامه",
+      "کنترل سرعت"
+    ]
   }
 ]
