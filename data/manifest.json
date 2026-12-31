@@ -1,1 +1,79 @@
-
+{
+  "site": {
+    "name": "دانشنامه جامع موتورسواری ویراژینو",
+    "brand": "ViraZhino",
+    "domain": "https://virazhino.ir",
+    "repo": "Alishahsavar2023/virazhino-wiki",
+    "pagesUrl": "https://alishahsavar2023.github.io/virazhino-wiki/",
+    "theme": {
+      "primary": "#00d4ff",
+      "accent": "#ff2a55"
+    }
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-31",
+  "schemaFields": [
+    "id",
+    "category",
+    "level",
+    "title",
+    "en",
+    "tags",
+    "summary",
+    "fullText",
+    "example",
+    "tips",
+    "faq",
+    "shopLink"
+  ],
+  "categories": [
+    {
+      "id": "terms",
+      "title": "اصطلاحات و واژگان فنی",
+      "file": "data/terms.json",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "mechanics",
+      "title": "مکانیک پایه و سیستم‌ها",
+      "file": "data/mechanics.json",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "trivia",
+      "title": "دانستنی‌های جالب و تاریخچه",
+      "file": "data/trivia.json",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "maintenance",
+      "title": "سرویس، عیب‌یابی، ایمنی و باورهای غلط",
+      "file": "data/maintenance.json",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "fake-guide",
+      "title": "تشخیص اصل از فیک",
+      "file": "data/fake-guide.json",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "brands-moto",
+      "title": "شرکت‌های موتورسازی جهان و مدل‌های شاخص",
+      "file": "data/brands-moto.json",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "brands-parts",
+      "title": "برندهای قطعات و مصرفی",
+      "file": "data/brands-parts.json",
+      "shopLink": "https://virazhino.ir"
+    },
+    {
+      "id": "gear-safety",
+      "title": "تجهیزات ایمنی و استانداردها",
+      "file": "data/gear-safety.json",
+      "shopLink": "https://virazhino.ir"
+    }
+  ]
+}
