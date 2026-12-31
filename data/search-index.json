@@ -597,5 +597,61 @@
       "دو ترک",
       "تعلیق"
     ]
+  },
+  {
+    "id": "helmet-ece-dot-fit-guide",
+    "t": "راهنمای انتخاب سایز و استاندارد کلاه کاسکت (ECE و DOT)",
+    "e": "Motorcycle Helmet Fit & ECE/DOT Standards",
+    "c": "تجهیزات ایمنی، بارانی و زمستانی",
+    "l": "beginner",
+    "f": "data/gear-safety/gear-safety-01.json",
+    "g": [
+      "کلاه کاسکت",
+      "استاندارد ECE",
+      "سایز کلاه",
+      "ایمنی رایدر"
+    ]
+  },
+  {
+    "id": "riding-jacket-armor-levels",
+    "t": "کاپشن موتورسواری و پروتکتور CE Level 1 و Level 2 چه فرقی دارند؟",
+    "e": "Motorcycle Jacket Armor CE Level 1 vs Level 2",
+    "c": "تجهیزات ایمنی، بارانی و زمستانی",
+    "l": "beginner",
+    "f": "data/gear-safety/gear-safety-01.json",
+    "g": [
+      "کاپشن موتور",
+      "پروتکتور CE",
+      "تجهیزات ایمنی",
+      "مقاومت سایشی"
+    ]
+  },
+  {
+    "id": "rain-gear-vs-waterproof-membrane",
+    "t": "تفاوت لباس ضدآب (غشایی)، بارانی یک‌تکه و دوتکه در موتورسواری",
+    "e": "Motorcycle Rain Gear vs Waterproof Membranes",
+    "c": "تجهیزات ایمنی، بارانی و زمستانی",
+    "l": "intermediate",
+    "f": "data/gear-safety/gear-safety-01.json",
+    "g": [
+      "لباس بارانی",
+      "ضدآب",
+      "موتورسواری در باران",
+      "تجهیزات"
+    ]
+  },
+  {
+    "id": "winter-riding-layers",
+    "t": "قانون لایه‌بندی زمستانی برای رایدرها: گرم ماندن بدون از دست دادن حس فرمان",
+    "e": "Winter Motorcycle Layering System",
+    "c": "تجهیزات ایمنی، بارانی و زمستانی",
+    "l": "beginner",
+    "f": "data/gear-safety/gear-safety-01.json",
+    "g": [
+      "موتورسواری زمستان",
+      "دستکش زمستانی",
+      "لایه بندی",
+      "ایمنی"
+    ]
   }
 ]
