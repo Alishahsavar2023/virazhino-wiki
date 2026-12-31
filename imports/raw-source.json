@@ -1,0 +1,11 @@
+[
+  {
+    "id": "bulk-test-brake-fade",
+    "category": "brake-system",
+    "level": "intermediate",
+    "title": "افت ترمز در سرازیری طولانی",
+    "en": "Brake Fade on Long Descents",
+    "tags": ["ترمز", "سرازیری"],
+    "fullText": "در سرازیری‌های طولانی، تکیه صرف به ترمز دیسکی باعث افزایش دمای لنت و دیسک می‌شود."
+  }
+]
