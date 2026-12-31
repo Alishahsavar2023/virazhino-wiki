@@ -426,5 +426,62 @@
       "شتاب",
       "تعمیرات"
     ]
+  },
+  {
+    "id": "battery-charging-system-basics",
+    "t": "تفاوت باتری، شارژر (رگولاتور) و کویل شارژ در عیب‌یابی استارت",
+    "e": "Motorcycle Charging System Diagnostics",
+    "c": "برق، ECU و سیستم خنک‌کننده",
+    "l": "beginner",
+    "f": "data/electrical-cooling/electrical-cooling-01.json",
+    "g": [
+      "باتری موتور",
+      "رگولاتور",
+      "کویل شارژ",
+      "عیب یابی",
+      "برق"
+    ]
+  },
+  {
+    "id": "ecu-sensors-basics",
+    "t": "نقش ECU و سنسورهای اصلی در مصرف سوخت و شتاب موتور",
+    "e": "Motorcycle ECU & Key Sensors Overview",
+    "c": "برق، ECU و سیستم خنک‌کننده",
+    "l": "intermediate",
+    "f": "data/electrical-cooling/electrical-cooling-01.json",
+    "g": [
+      "ECU",
+      "سنسور اکسیژن",
+      "انژکتور",
+      "عیب یابی"
+    ]
+  },
+  {
+    "id": "radiator-overheating-signs",
+    "t": "علائم جوش آوردن و داغ کردن موتور آب‌خنک و راه پیشگیری",
+    "e": "Motorcycle Overheating Signs & Coolant Care",
+    "c": "برق، ECU و سیستم خنک‌کننده",
+    "l": "beginner",
+    "f": "data/electrical-cooling/electrical-cooling-01.json",
+    "g": [
+      "رادیاتور",
+      "ضدیخ",
+      "فن رادیاتور",
+      "داغ کردن موتور"
+    ]
+  },
+  {
+    "id": "spark-plug-reading-guide",
+    "t": "خواندن رنگ شمع موتور: تشخیص سوخت‌رسانی و سلامت احتراق",
+    "e": "Spark Plug Reading Basics for Motorcycles",
+    "c": "برق، ECU و سیستم خنک‌کننده",
+    "l": "intermediate",
+    "f": "data/electrical-cooling/electrical-cooling-01.json",
+    "g": [
+      "شمع موتور",
+      "احتراق",
+      "مصرف سوخت",
+      "سرویس"
+    ]
   }
 ]
