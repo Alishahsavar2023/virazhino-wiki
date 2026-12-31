@@ -992,5 +992,62 @@
       "باران",
       "ایمنی برقی"
     ]
+  },
+  {
+    "id": "spot-fake-ngk-spark-plug",
+    "t": "تشخیص شمع NGK اصل از تقلبی: ۷ نشانهٔ دقیق روی بدنه و جعبه‌بندی",
+    "e": "How to Spot Fake NGK Spark Plugs",
+    "c": "برندهای قطعات و تشخیص فیک",
+    "l": "beginner",
+    "f": "data/parts-brands-fake-guide/parts-brands-fake-guide-01.json",
+    "g": [
+      "شمع NGK",
+      "تشخیص فیک",
+      "قطعات تقلبی",
+      "شمع موتور"
+    ]
+  },
+  {
+    "id": "spot-fake-did-chain",
+    "t": "تشخیص زنجیر موتور DID اصل از فیک: بررسی حک لینک و اورینگ‌ها",
+    "e": "How to Identify Genuine vs Fake DID Motorcycle Chains",
+    "c": "برندهای قطعات و تشخیص فیک",
+    "l": "intermediate",
+    "f": "data/parts-brands-fake-guide/parts-brands-fake-guide-01.json",
+    "g": [
+      "زنجیر DID",
+      "تشخیص فیک",
+      "زنجیر موتور",
+      "انتقال قدرت"
+    ]
+  },
+  {
+    "id": "spot-fake-brembo-brake-parts",
+    "t": "تشخیص لنت و کالیپر برمبو (Brembo) اصل از تقلبی",
+    "e": "Genuine vs Fake Brembo Brake Pads & Calipers",
+    "c": "برندهای قطعات و تشخیص فیک",
+    "l": "intermediate",
+    "f": "data/parts-brands-fake-guide/parts-brands-fake-guide-01.json",
+    "g": [
+      "برمبو",
+      "Brembo",
+      "تشخیص فیک",
+      "لنت ترمز",
+      "کالیپر"
+    ]
+  },
+  {
+    "id": "oem-vs-aftermarket-parts-guide",
+    "t": "تفاوت قطعات OEM (فابریک)، Genuine و Aftermarket در موتورسیکلت",
+    "e": "OEM vs Genuine vs Aftermarket Motorcycle Parts",
+    "c": "برندهای قطعات و تشخیص فیک",
+    "l": "beginner",
+    "f": "data/parts-brands-fake-guide/parts-brands-fake-guide-01.json",
+    "g": [
+      "قطعات OEM",
+      "افترمارکت",
+      "لوازم یدکی",
+      "راهنمای خرید"
+    ]
   }
 ]
