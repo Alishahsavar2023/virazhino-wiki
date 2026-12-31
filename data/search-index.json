@@ -1273,5 +1273,62 @@
       "مکانیک پیشرفته",
       "انجین"
     ]
+  },
+  {
+    "id": "world-japanese-big-four-dna",
+    "t": "DNA مهندسی ۴ غول ژاپنی: هوندا، یاماها، کاوازاکی و سوزوکی چه فرقی دارند؟",
+    "e": "Japanese Big Four Motorcycle Brands DNA",
+    "c": "شرکت‌های موتورسازی و مدل‌های جهان",
+    "l": "beginner",
+    "f": "data/brands-models-world/brands-models-world-01.json",
+    "g": [
+      "برندهای موتور",
+      "هوندا",
+      "یاماها",
+      "کاوازاکی",
+      "سوزوکی"
+    ]
+  },
+  {
+    "id": "world-adventure-vs-naked-bikes",
+    "t": "مقایسهٔ کلاس ادونچر (Adventure) و نیکد (Naked) برای شهر و سفر",
+    "e": "Adventure vs Naked Motorcycles for City & Touring",
+    "c": "شرکت‌های موتورسازی و مدل‌های جهان",
+    "l": "beginner",
+    "f": "data/brands-models-world/brands-models-world-01.json",
+    "g": [
+      "ادونچر",
+      "نیکد",
+      "کلاس موتور",
+      "راهنمای خرید"
+    ]
+  },
+  {
+    "id": "world-european-engineering-traits",
+    "t": "ویژگی‌های مهندسی موتورهای اروپایی: الکترونیک، شاسی و سرویس",
+    "e": "European Motorcycle Engineering Traits",
+    "c": "شرکت‌های موتورسازی و مدل‌های جهان",
+    "l": "intermediate",
+    "f": "data/brands-models-world/brands-models-world-01.json",
+    "g": [
+      "موتور اروپایی",
+      "BMW",
+      "الکترونیک موتور",
+      "مهندسی"
+    ]
+  },
+  {
+    "id": "world-displacement-classes-guide",
+    "t": "درک کلاس‌های حجم موتور (۱۲۵ تا ۱۰۰۰+ سی‌سی): نیاز واقعی چیست؟",
+    "e": "Motorcycle Displacement Classes Explained",
+    "c": "شرکت‌های موتورسازی و مدل‌های جهان",
+    "l": "beginner",
+    "f": "data/brands-models-world/brands-models-world-01.json",
+    "g": [
+      "حجم موتور",
+      "سی سی",
+      "کلاس موتور",
+      "راهنمای خرید"
+    ]
   }
 ]
