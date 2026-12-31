@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ورود به دانشنامه ویراژینو | Virazhino Wiki</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --panel: rgba(16, 22, 36, 0.88);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --blue: #00d4ff;
+      --red: #ff2e63;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(0, 212, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(255, 46, 99, 0.18), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(760px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(14px);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: var(--blue);
+    }
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 18px; color: #fff; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: #051018;
+      background: linear-gradient(135deg, var(--blue), #6ef3ff);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.28);
+    }
+    .btn-secondary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--red), #ff6b8b);
+      box-shadow: 0 10px 30px rgba(255, 46, 99, 0.25);
+    }
+    .btn-ghost {
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .meta {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">ویرا (آبی نئونی) × ژینو (قرمز نئونی) • درگاه رسمی</span>
+    <h1>دانشنامه جامع موتورسواری ویراژینو</h1>
+    <p>
+      مرجع فنی، عیب‌یابی، راهنمای خرید و صفحات استاتیک سئو برای رایدرها. برای ورود مستقیم به
+      گاراژ و جست‌وجوی مقالات از دکمه‌های زیر استفاده کن.
+    </p>
+    <section class="stats" aria-label="وضعیت مخزن">
+      <div class="stat">
+        <strong id="entryCount">12,214+</strong>
+        <span>مدخل ایندکس‌شده</span>
+      </div>
+      <div class="stat">
+        <strong>24</strong>
+        <span>دسته تخصصی</span>
+      </div>
+      <div class="stat">
+        <strong>Static SEO</strong>
+        <span>آمادهٔ اتصال دامنه</span>
+      </div>
+    </section>
+    <div class="actions">
+      <a class="btn btn-primary" href="./index.html">ورود به دانشنامه</a>
+      <a class="btn btn-secondary" href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه ویراژینو</a>
+      <a class="btn btn-ghost" href="./sitemap.xml">نقشه سایت (XML)</a>
+    </div>
+    <div class="meta">
+      <span>مسیر هدف: virazhino.ir/wiki/</span>
+      <a style="color:#9aa7bd" href="https://alishahsavar2023.github.io/virazhino-wiki/" target="_blank" rel="noopener">نسخهٔ مستقیم GitHub Pages</a>
+    </div>
+  </main>
+  <script>
+    fetch("./data/search-index.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d) && d.length) {
+          document.getElementById("entryCount").textContent = d.length.toLocaleString("fa-IR");
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
