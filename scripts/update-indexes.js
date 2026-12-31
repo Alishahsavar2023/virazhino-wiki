@@ -1,94 +1,195 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
-const ROOT = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'data');
-const MANIFEST_PATH = path.join(DATA_DIR, 'manifest.json');
-const INDEX_PATH = path.join(DATA_DIR, 'search-index.json');
+const root = process.cwd();
+const dataDir = path.join(root, "data");
+const outIndexPath = path.join(dataDir, "search-index.json");
+const manifestPath = path.join(dataDir, "manifest.json");
 
-function readJsonSafe(filePath, fallback) {
-  try {
-    if (!fs.existsSync(filePath)) return fallback;
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  } catch {
-    return fallback;
-  }
+function normalizeFa(input = "") {
+  return String(input)
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/\u200c|\u200f|\u200e/g, " ")
+    .replace(/[يی]/g, "ی")
+    .replace(/[كک]/g, "ک")
+    .replace(/[^\p{L}\p{N}\s./-]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-// 1. Backup existing files
-if (fs.existsSync(MANIFEST_PATH)) {
-  fs.copyFileSync(MANIFEST_PATH, `${MANIFEST_PATH}.bak`);
-}
-if (fs.existsSync(INDEX_PATH)) {
-  fs.copyFileSync(INDEX_PATH, `${INDEX_PATH}.bak`);
-}
+const SYNONYM_GROUPS = [
+  [
+    "روغن موتور",
+    "روغن",
+    "موتور",
+    "ویسکوزیته",
+    "10w40",
+    "10w-40",
+    "20w50",
+    "20w-50",
+    "jaso",
+    "ma2",
+    "ma",
+    "api",
+    "سنتتیک",
+    "نیمه سنتتیک",
+    "روانکار",
+    "تعویض روغن"
+  ],
+  ["لنت", "ترمز", "دیسکی", "کفشکی", "abs", "کالیپر", "روغن ترمز", "افت ترمز"],
+  ["شمع", "جرقه", "ایریدیوم", "کویل", "وایر", "اکتان", "احتراق"],
+  ["زنجیر", "خورشیدی", "دنده", "کیت زنجیر", "انتقال قدرت", "درایو"],
+  ["لاستیک", "تایر", "فیلتر هوا", "باطری", "باتری", "سوخت", "انژکتور", "کاربراتور"]
+];
 
-// 2. Load or initialize manifest.json
-const manifest = readJsonSafe(MANIFEST_PATH, {
-  site: {
-    name: 'دانشنامه جامع موتورسواری ویراژینو',
-    domain: 'https://virazhino.ir'
-  },
-  totalTargetItems: 24000,
-  groups: [],
-  categories: []
-});
+const NORMALIZED_GROUPS = SYNONYM_GROUPS.map((g) => g.map(normalizeFa));
 
-manifest.groups = Array.isArray(manifest.groups) ? manifest.groups : [];
-manifest.categories = Array.isArray(manifest.categories) ? manifest.categories : [];
-
-if (!manifest.groups.some(g => g.id === 'systems')) {
-  manifest.groups.push({ id: 'systems', title: 'سیستم‌های فنی و ایمنی' });
-}
-
-if (!manifest.categories.some(c => c.id === 'brakes')) {
-  manifest.categories.push({
-    id: 'brakes',
-    group: 'systems',
-    title: 'سیستم ترمز و هیدرولیک',
-    dir: 'data/brakes'
-  });
-}
-
-fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-
-// 3. Collect all shard items for search-index.json
-function collectShards(dir) {
-  const out = [];
-  if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...collectShards(full));
-    else if (entry.name.endsWith('.json') && !['manifest.json', 'search-index.json'].includes(entry.name)) {
-      out.push({ full, rel: full.slice(ROOT.length + 1).replace(/\\/g, '/') });
+function expandSynonyms(normText) {
+  const extra = new Set();
+  for (const group of NORMALIZED_GROUPS) {
+    if (group.some((term) => term && normText.includes(term))) {
+      for (const term of group) extra.add(term);
     }
   }
-  return out;
+  return Array.from(extra).join(" ");
 }
 
-const catTitleMap = new Map(manifest.categories.map(c => [c.id, c.title]));
-const existingIndex = readJsonSafe(INDEX_PATH, []);
-const byId = new Map(existingIndex.map(row => [row.id, row]));
+function walkShards(dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkShards(full, acc);
+    } else if (
+      entry.name.endsWith(".json") &&
+      !["manifest.json", "search-index.json"].includes(entry.name) &&
+      !entry.name.endsWith(".bak")
+    ) {
+      acc.push(full);
+    }
+  }
+  return acc;
+}
 
-for (const shard of collectShards(DATA_DIR)) {
-  const items = readJsonSafe(shard.full, []);
-  if (!Array.isArray(items)) continue;
-  for (const it of items) {
-    if (!it || !it.id || !it.title) continue;
-    const prev = byId.get(it.id) || {};
-    byId.set(it.id, {
-      id: it.id,
-      t: it.title,
-      e: it.en || prev.e || '',
-      c: catTitleMap.get(it.category) || prev.c || it.category || 'عمومی',
-      l: it.level || prev.l || 'beginner',
-      f: shard.rel,
-      g: Array.isArray(it.tags) ? it.tags : (prev.g || [])
-    });
+function readManifestCategories() {
+  const map = new Map();
+  if (!fs.existsSync(manifestPath)) return map;
+  try {
+    const raw = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    const list = Array.isArray(raw) ? raw : raw.categories || [];
+    for (const c of list) {
+      if (typeof c === "string") map.set(c, c);
+      else if (c && (c.id || c.slug)) {
+        const key = String(c.id || c.slug).trim();
+        map.set(key, String(c.title || c.name || key).trim());
+      }
+    }
+  } catch (_) {}
+  return map;
+}
+
+const catTitles = readManifestCategories();
+const shardFiles = walkShards(dataDir);
+const byId = new Map();
+const corrupt = [];
+
+for (const file of shardFiles) {
+  let arr;
+  try {
+    arr = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (err) {
+    corrupt.push({ file: path.relative(root, file), error: err.message });
+    continue;
+  }
+  if (!Array.isArray(arr)) continue;
+
+  for (const item of arr) {
+    if (!item || !item.id || !item.title) continue;
+    const id = String(item.id).trim();
+    const category = String(item.category || path.basename(path.dirname(file)) || "terms").trim();
+    const categoryTitle = catTitles.get(category) || category;
+    const tags = Array.isArray(item.tags)
+      ? item.tags.map((t) => String(t).trim()).filter(Boolean)
+      : [];
+    const faqText = Array.isArray(item.faq)
+      ? item.faq.map((f) => `${f?.q || ""} ${f?.a || ""}`).join(" ")
+      : "";
+    const tipsText = Array.isArray(item.tips) ? item.tips.join(" ") : String(item.tips || "");
+
+    const summary = String(
+      item.summary || item.hook || item.factCard || item.fullText || ""
+    )
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 220);
+
+    const rawBlob = [
+      id,
+      category,
+      categoryTitle,
+      item.level || "",
+      item.title || "",
+      item.en || "",
+      tags.join(" "),
+      item.hook || "",
+      item.factCard || "",
+      summary,
+      item.fullText || "",
+      item.example || "",
+      tipsText,
+      item.warning || "",
+      item.specs || "",
+      faqText
+    ].join(" ");
+
+    const normBlob = normalizeFa(rawBlob);
+    const searchText = `${normBlob} ${expandSynonyms(normBlob)}`.trim();
+
+    const record = {
+      id,
+      category,
+      categoryTitle,
+      level: String(item.level || "intermediate").trim(),
+      title: String(item.title).trim(),
+      en: item.en ? String(item.en).trim() : "",
+      tags,
+      summary,
+      specs: item.specs ? String(item.specs).trim() : "",
+      relatedIds: Array.isArray(item.relatedIds)
+        ? item.relatedIds.map((r) => String(r).trim()).filter(Boolean)
+        : [],
+      shopLink: item.shopLink || "https://virazhino.ir",
+      url: `items/${id}.html`,
+      searchText
+    };
+
+    const prev = byId.get(id);
+    if (!prev || record.searchText.length > prev.searchText.length) {
+      byId.set(id, record);
+    }
   }
 }
 
-const finalIndex = Array.from(byId.values());
-fs.writeFileSync(INDEX_PATH, JSON.stringify(finalIndex, null, 2) + '\n', 'utf8');
+const allIds = new Set(byId.keys());
+const indexList = Array.from(byId.values()).map((entry) => ({
+  ...entry,
+  relatedIds: entry.relatedIds.filter((rid) => allIds.has(rid))
+}));
 
-console.log(`Updated manifest.json and search-index.json (${finalIndex.length} total indexed items).`);
+fs.mkdirSync(dataDir, { recursive: true });
+fs.writeFileSync(outIndexPath, JSON.stringify(indexList, null, 2) + "\n", "utf8");
+
+console.log(
+  JSON.stringify(
+    {
+      shardsScanned: shardFiles.length,
+      corruptShardsCount: corrupt.length,
+      corruptShards: corrupt,
+      indexedEntries: indexList.length,
+      output: "data/search-index.json"
+    },
+    null,
+    2
+  )
+);
