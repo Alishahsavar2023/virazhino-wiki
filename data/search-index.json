@@ -1049,5 +1049,61 @@
       "لوازم یدکی",
       "راهنمای خرید"
     ]
+  },
+  {
+    "id": "torque-wrench-motorcycle-basics",
+    "t": "آچار ترکمتر در گاراژ موتور: چرا بستن پیچ با حس دست خطرناک است؟",
+    "e": "Torque Wrench Basics for Motorcycle Garages",
+    "c": "دیتیلینگ و ابزارآلات گاراژ",
+    "l": "intermediate",
+    "f": "data/detailing-garage-tools/detailing-garage-tools-01.json",
+    "g": [
+      "آچار ترکمتر",
+      "گشتاور پیچ",
+      "ابزار گاراژ",
+      "تعمیرات موتور"
+    ]
+  },
+  {
+    "id": "paddock-stand-vs-center-stand",
+    "t": "جک وسط، جک پدdock و جک بغل: کدام برای سرویس و پارک بهتر است؟",
+    "e": "Paddock Stand vs Center Stand vs Kickstand",
+    "c": "دیتیلینگ و ابزارآلات گاراژ",
+    "l": "beginner",
+    "f": "data/detailing-garage-tools/detailing-garage-tools-01.json",
+    "g": [
+      "جک پدdock",
+      "جک وسط",
+      "سرویس موتور",
+      "نگهداری"
+    ]
+  },
+  {
+    "id": "safe-motorcycle-wash-detailing",
+    "t": "شست‌وشوی اصولی موتور بدون آسیب به برق، رادیاتور و رنگ مات",
+    "e": "Safe Motorcycle Washing & Detailing Guide",
+    "c": "دیتیلینگ و ابزارآلات گاراژ",
+    "l": "beginner",
+    "f": "data/detailing-garage-tools/detailing-garage-tools-01.json",
+    "g": [
+      "کارواش موتور",
+      "دیتیلینگ",
+      "رنگ مات",
+      "نگهداری"
+    ]
+  },
+  {
+    "id": "winter-storage-prep-garage",
+    "t": "آماده‌سازی موتور برای خواب طولانی‌مدت در گاراژ (زمستان یا سفر)",
+    "e": "Long-Term Motorcycle Storage Preparation",
+    "c": "دیتیلینگ و ابزارآلات گاراژ",
+    "l": "intermediate",
+    "f": "data/detailing-garage-tools/detailing-garage-tools-01.json",
+    "g": [
+      "خواب موتور",
+      "نگهداری گاراژ",
+      "باتری",
+      "باک بنزین"
+    ]
   }
 ]
