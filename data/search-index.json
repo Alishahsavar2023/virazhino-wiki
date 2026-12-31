@@ -539,5 +539,63 @@
       "آینه موتور",
       "ایمنی"
     ]
+  },
+  {
+    "id": "tire-dot-date-wear-guide",
+    "t": "تاریخ تولید تایر موتور (DOT) و نشانگر سایش TWI چطور خوانده می‌شود؟",
+    "e": "Motorcycle Tire DOT Code & TWI Wear Indicator",
+    "c": "تعلیق، فرمان، تایر و رینگ",
+    "l": "beginner",
+    "f": "data/chassis-tires-suspension/chassis-tires-suspension-01.json",
+    "g": [
+      "تایر موتور",
+      "تاریخ تولید تایر",
+      "DOT",
+      "TWI",
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "front-fork-oil-seal-leak",
+    "t": "نشتی روغن کمک‌فنر جلو (کاسه‌نمد دوشاخ): علت و خطرات پنهان",
+    "e": "Motorcycle Front Fork Seal Leak Guide",
+    "c": "تعلیق، فرمان، تایر و رینگ",
+    "l": "intermediate",
+    "f": "data/chassis-tires-suspension/chassis-tires-suspension-01.json",
+    "g": [
+      "کمک فنر جلو",
+      "کاسه نمد",
+      "دوشاخ",
+      "نشتی روغن",
+      "تعلیق"
+    ]
+  },
+  {
+    "id": "steering-head-bearing-signs",
+    "t": "علائم خرابی بلبرینگ فرمان (توقی/کاسه فرمان) و راه تشخیص سریع",
+    "e": "Motorcycle Steering Head Bearing Symptoms",
+    "c": "تعلیق، فرمان، تایر و رینگ",
+    "l": "intermediate",
+    "f": "data/chassis-tires-suspension/chassis-tires-suspension-01.json",
+    "g": [
+      "فرمان موتور",
+      "بلبرینگ فرمان",
+      "کاسه فرمان",
+      "لقی فرمان"
+    ]
+  },
+  {
+    "id": "rear-shock-preload-basics",
+    "t": "تنظیم پیش‌بار (Preload) کمک‌فنر عقب برای تک‌نفره و دونفره",
+    "e": "Motorcycle Rear Shock Preload Adjustment",
+    "c": "تعلیق، فرمان، تایر و رینگ",
+    "l": "beginner",
+    "f": "data/chassis-tires-suspension/chassis-tires-suspension-01.json",
+    "g": [
+      "کمک فنر عقب",
+      "تنظیم فنر",
+      "دو ترک",
+      "تعلیق"
+    ]
   }
 ]
