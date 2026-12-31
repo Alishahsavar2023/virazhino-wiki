@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دانشنامه جامع موتورسواری ویراژینو | ViraZhino Wiki</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0e1624;
+      --surface-2: #142034;
+      --text: #eef6ff;
+      --muted: #93a7c2;
+      --blue: #00d4ff;
+      --red: #ff2a55;
+      --border: rgba(0, 212, 255, 0.22);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(0, 212, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(255, 42, 85, 0.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 18, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .brand-badge {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 14px var(--blue), 0 0 24px var(--red);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1 1 420px;
+      justify-content: flex-end;
+    }
+
+    input[type="search"], select, button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input[type="search"] {
+      flex: 1 1 240px;
+      min-width: 180px;
+    }
+
+    input[type="search"]:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.16);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    button:hover {
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 42, 85, 0.2));
+      border-color: rgba(255, 42, 85, 0.55);
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 12px;
+      padding-bottom: 4px;
+    }
+
+    .chip {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      color: var(--text);
+      border-color: var(--blue);
+      background: rgba(0, 212, 255, 0.16);
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 16px rgba(0, 212, 255, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .level {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 42, 85, 0.5);
+      color: #ff8ca3;
+      background: rgba(255, 42, 85, 0.12);
+      white-space: nowrap;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+
+    .en {
+      font-size: 0.8rem;
+      color: var(--blue);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 0 36px rgba(0, 212, 255, 0.2);
+    }
+
+    .modal h2 { margin-top: 0; }
+    .box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+      line-height: 1.75;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-badge"></span>
+          <span>دانشنامه ویراژینو</span>
+        </div>
+
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="جست‌وجو در عنوان، متن، تگ و FAQ..." />
+          <select id="levelFilter">
+            <option value="all">همه سطوح</option>
+            <option value="beginner">مبتدی</option>
+            <option value="intermediate">متوسط</option>
+            <option value="pro">حرفه‌ای</option>
+          </select>
+          <button id="favBtn" type="button">علاقه‌مندی‌ها (0)</button>
+          <button id="profileBtn" class="primary" type="button">پروفایل</button>
+        </div>
+      </div>
+      <div id="categoryChips" class="cats"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="meta-bar">
+      <div id="statusText">در حال بارگذاری مانیفست...</div>
+      <div id="shopHint"><a href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه ویراژینو (virazhino.ir)</a></div>
+    </div>
+    <div id="cardsGrid" class="grid"></div>
+  </main>
+
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="detailContent"></div>
+  </div>
+
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>پروفایل محلی موتورسوار</h2>
+      <p class="summary">این اطلاعات فقط در مرورگر خودتان (LocalStorage) ذخیره می‌شود.</p>
+      <div class="box">
+        <label>نام یا لقب: <input id="riderName" type="text" style="width:100%;margin-top:6px;" /></label>
+        <label style="display:block;margin-top:10px;">موتور فعلی / مورد علاقه: <input id="riderBike" type="text" style="width:100%;margin-top:6px;" /></label>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" onclick="closeModals()">بستن</button>
+        <button class="primary" type="button" onclick="saveProfile()">ذخیره</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      favs: "virazhino_wiki_favs_v1",
+      profile: "virazhino_wiki_profile_v1"
+    };
+
+    const state = {
+      manifest: null,
+      categories: [],
+      loadedFiles: new Set(),
+      itemsByCat: {},
+      activeCat: "all",
+      level: "all",
+      query: "",
+      onlyFavs: false,
+      favs: loadJson(STORAGE_KEYS.favs, []),
+      profile: loadJson(STORAGE_KEYS.profile, { name: "", bike: "" })
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
+
+    async function init() {
+      bindEvents();
+      updateFavButton();
+      try {
+        const res = await fetch("data/manifest.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("manifest not found");
+        state.manifest = await res.json();
+        state.categories = state.manifest.categories || [];
+        renderChips();
+        await ensureCategoryLoaded(state.categories[0]?.id || "all");
+        renderCards();
+      } catch {
+        document.getElementById("statusText").textContent = "خطا در خواندن data/manifest.json";
+        document.getElementById("cardsGrid").innerHTML =
+          '<div class="empty">فایل <b>data/manifest.json</b> پیدا نشد یا نامعتبر است.</div>';
+      }
+    }
+
+    function renderChips() {
+      const container = document.getElementById("categoryChips");
+      const allChip = `<button class="chip ${state.activeCat === "all" ? "active" : ""}" data-cat="all">همه دسته‌ها</button>`;
+      const catChips = state.categories.map(c =>
+        `<button class="chip ${state.activeCat === c.id ? "active" : ""}" data-cat="${c.id}">${c.title}</button>`
+      ).join("");
+      container.innerHTML = allChip + catChips;
+    }
+
+    async function ensureCategoryLoaded(catId) {
+      const targets = catId === "all"
+        ? state.categories
+        : state.categories.filter(c => c.id === catId);
+
+      for (const cat of targets) {
+        if (state.loadedFiles.has(cat.id)) continue;
+        try {
+          const res = await fetch(cat.file, { cache: "no-store" });
+          if (!res.ok) {
+            state.itemsByCat[cat.id] = [];
+            state.loadedFiles.add(cat.id);
+            continue;
+          }
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data.items || []);
+          state.itemsByCat[cat.id] = list.map(item => ({ ...item, category: item.category || cat.id }));
+          state.loadedFiles.add(cat.id);
+        } catch {
+          state.itemsByCat[cat.id] = [];
+          state.loadedFiles.add(cat.id);
+        }
+      }
+    }
+
+    function getAllLoadedItems() {
+      return Object.values(state.itemsByCat).flat();
+    }
+
+    function matchesQuery(item, q) {
+      if (!q) return true;
+      const needle = q.toLowerCase();
+      const faqText = Array.isArray(item.faq)
+        ? item.faq.map(f => `${f.q || ""} ${f.a || ""}`).join(" ")
+        : "";
+      const tagsText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
+      const hay = [
+        item.title, item.en, item.summary, item.fullText, item.example, item.tips, tagsText, faqText
+      ].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(needle);
+    }
+
+    function renderCards() {
+      const items = (state.activeCat === "all" ? getAllLoadedItems() : (state.itemsByCat[state.activeCat] || []))
+        .filter(item => state.level === "all" || item.level === state.level)
+        .filter(item => !state.onlyFavs || state.favs.includes(item.id))
+        .filter(item => matchesQuery(item, state.query));
+
+      const grid = document.getElementById("cardsGrid");
+      const status = document.getElementById("statusText");
+      status.textContent = `${items.length} مدخل نمایش داده شد (${state.loadedFiles.size} از ${state.categories.length} دسته لود شده)`;
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty">هنوز مدخلی برای این بخش ثبت نشده یا با فیلتر فعلی همخوانی ندارد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const isFav = state.favs.includes(item.id);
+        const tags = (item.tags || []).slice(0, 4).map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("");
+        return `
+          <article class="card">
+            <div class="card-top">
+              <h3 class="title">${escapeHtml(item.title || "بدون عنوان")}</h3>
+              <span class="level">${escapeHtml(item.level || "general")}</span>
+            </div>
+            ${item.en ? `<div class="en">${escapeHtml(item.en)}</div>` : ""}
+            <p class="summary">${escapeHtml(item.summary || "")}</p>
+            <div class="tags">${tags}</div>
+            <div class="card-actions">
+              <button type="button" onclick="openDetail('${escapeAttr(item.id)}')">مطالعه کامل</button>
+              <button type="button" onclick="toggleFav('${escapeAttr(item.id)}')">${isFav ? "★ ذخیره شده" : "☆ ذخیره"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.toggleFav = function(id) {
+      const idx = state.favs.indexOf(id);
+      if (idx >= 0) state.favs.splice(idx, 1);
+      else state.favs.push(id);
+      saveJson(STORAGE_KEYS.favs, state.favs);
+      updateFavButton();
+      renderCards();
+    };
+
+    function updateFavButton() {
+      document.getElementById("favBtn").textContent = `علاقه‌مندی‌ها (${state.favs.length})`;
+    }
+
+    window.openDetail = function(id) {
+      const item = getAllLoadedItems().find(x => x.id === id);
+      if (!item) return;
+      const faqHtml = Array.isArray(item.faq) && item.faq.length
+        ? `<div class="box"><b>سوالات متداول:</b>${item.faq.map(f => `<p><b>س:</b> ${escapeHtml(f.q)}<br/><b>ج:</b> ${escapeHtml(f.a)}</p>`).join("")}</div>`
+        : "";
+      const shopUrl = item.shopLink || "https://virazhino.ir";
+
+      document.getElementById("detailContent").innerHTML = `
+        <h2>${escapeHtml(item.title || "")}</h2>
+        ${item.en ? `<div class="en">${escapeHtml(item.en)}</div>` : ""}
+        <div class="box">${escapeHtml(item.fullText || item.summary || "")}</div>
+        ${item.example ? `<div class="box"><b>سناریوی واقعی:</b> ${escapeHtml(item.example)}</div>` : ""}
+        ${item.tips ? `<div class="box"><b>نکات کلیدی:</b> ${escapeHtml(item.tips)}</div>` : ""}
+        ${faqHtml}
+        <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;">
+          <a href="${escapeAttr(shopUrl)}" target="_blank" rel="noopener">مشاهده مرتبط در ویراژینو ←</a>
+          <button type="button" onclick="closeModals()">بستن</button>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    };
+
+    window.closeModals = function() {
+      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+    };
+
+    window.saveProfile = function() {
+      state.profile = {
+        name: document.getElementById("riderName").value.trim(),
+        bike: document.getElementById("riderBike").value.trim()
+      };
+      saveJson(STORAGE_KEYS.profile, state.profile);
+      closeModals();
+    };
+
+    function bindEvents() {
+      document.getElementById("categoryChips").addEventListener("click", async (e) => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        state.activeCat = btn.dataset.cat;
+        renderChips();
+        await ensureCategoryLoaded(state.activeCat);
+        renderCards();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", async (e) => {
+        state.query = e.target.value.trim();
+        if (state.query.length >= 2 && state.activeCat !== "all") {
+          await ensureCategoryLoaded("all");
+        }
+        renderCards();
+      });
+
+      document.getElementById("levelFilter").addEventListener("change", (e) => {
+        state.level = e.target.value;
+        renderCards();
+      });
+
+      document.getElementById("favBtn").addEventListener("click", async () => {
+        state.onlyFavs = !state.onlyFavs;
+        document.getElementById("favBtn").classList.toggle("primary", state.onlyFavs);
+        if (state.onlyFavs) await ensureCategoryLoaded("all");
+        renderCards();
+      });
+
+      document.getElementById("profileBtn").addEventListener("click", () => {
+        document.getElementById("riderName").value = state.profile.name || "";
+        document.getElementById("riderBike").value = state.profile.bike || "";
+        document.getElementById("profileModal").classList.add("open");
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(m => {
+        m.addEventListener("click", (e) => {
+          if (e.target === m) closeModals();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
