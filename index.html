@@ -3,539 +3,365 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دانشنامه موتورسواری ویراژینو | ViraZhino Wiki</title>
+  <title>دانشنامه جامع موتورسواری ویراژینو | ViraZhino Wiki</title>
+  <meta name="description" content="بانک اطلاعاتی جامع و رایگان موتورسیکلت ویراژینو: اصطلاحات فنی، مکانیک، سرویس، تشخیص اصل از فیک، برندها و تجهیزات ایمنی." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #070c16;
-      --surface: #111c30;
-      --surface-top: #182742;
-      --surface-low: #0b1322;
-      --text: #ffffff;
-      --muted: #d6e4f5;
-      --dim: #9db4d0;
+      --bg: #050811;
+      --bg-2: #0b1222;
+      --card: #0e172b;
+      --card-2: #131f3a;
+      --text: #eef5ff;
+      --muted: #9eb3d4;
       --blue: #00d4ff;
       --red: #ff2a55;
-      --gold: #ffcf56;
       --ok: #2df09f;
-      --accent-1: var(--blue);
-      --accent-2: var(--red);
-      --border: rgba(0, 212, 255, 0.34);
-      --radius: 20px;
+      --border: rgba(0, 212, 255, 0.28);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
-    body[data-theme="cyan"] {
-      --accent-1: #00e5ff;
-      --accent-2: #3b82f6;
-      --border: rgba(0, 229, 255, 0.4);
-    }
+    * { box-sizing: border-box; }
 
-    body[data-theme="crimson"] {
-      --accent-1: #ff2a55;
-      --accent-2: #ff7a18;
-      --border: rgba(255, 42, 85, 0.4);
-    }
-
-    * {
-      box-sizing: border-box;
-      text-align: center;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: "Vazirmatn", Tahoma, sans-serif;
-      font-size: 16px;
-      line-height: 1.8;
-      color: var(--text);
+      padding: 0;
       background:
-        radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--accent-1) 18%, transparent), transparent 36%),
-        radial-gradient(circle at 85% 5%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 34%),
-        linear-gradient(180deg, #091020 0%, var(--bg) 100%);
-      -webkit-font-smoothing: antialiased;
+        radial-gradient(circle at 12% 8%, rgba(0, 212, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 42, 85, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* بازدارنده سبک کپی متن (بدون قفل کردن ورودی‌ها) */
+    .protected {
       -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
       user-select: none;
     }
 
-    input,
-    textarea {
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      user-select: text;
-    }
+    a { color: var(--blue); text-decoration: none; }
 
-    a {
-      color: var(--accent-1);
-      text-decoration: none;
-      font-weight: 700;
-    }
-    a:hover { text-decoration: underline; }
-
-    .title-3d {
-      font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 3px 0 #1f3354, 0 6px 14px rgba(0, 0, 0, 0.55);
-    }
-
-    .wrap {
-      width: 100%;
+    .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 0 16px;
     }
 
+    /* هدر */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(8, 14, 26, 0.94);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      background: rgba(5, 8, 17, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .header-inner {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      padding: 12px 0;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      justify-content: center;
       gap: 10px;
       cursor: pointer;
-      user-select: none;
     }
 
-    .brand-orb {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
-      background: linear-gradient(145deg, color-mix(in srgb, var(--accent-1) 30%, #162846), color-mix(in srgb, var(--accent-2) 25%, #0d1629));
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 4px 0 #040812, 0 8px 18px rgba(0, 0, 0, 0.55);
+      font-weight: 900;
+      font-size: 18px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(255, 42, 85, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 0 #02040a, 0 0 18px rgba(0, 212, 255, 0.22);
     }
 
     .brand-title {
-      font-size: 1.3rem;
-      line-height: 1.3;
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1.2;
     }
 
+    .brand-title .vira { color: var(--blue); }
+    .brand-title .zhino { color: var(--red); }
+
     .brand-sub {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--accent-1);
-      letter-spacing: 0.08em;
-      direction: ltr;
+      font-size: 11px;
+      color: var(--muted);
     }
 
     .controls {
-      width: 100%;
-      max-width: 920px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex: 1 1 540px;
+      justify-content: flex-end;
     }
 
-    input[type="search"],
-    input[type="text"],
-    select,
-    textarea {
+    .search-input, .select-input, .btn {
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--card);
+      color: var(--text);
       font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: #0a1222;
-      border: 1px solid rgba(0, 212, 255, 0.38);
-      border-radius: 13px;
-      padding: 11px 14px;
+      font-size: 13.5px;
+      padding: 0 12px;
       outline: none;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    input[type="search"] {
-      flex: 1 1 280px;
-      max-width: 420px;
+    .search-input {
+      flex: 1 1 230px;
+      min-width: 180px;
     }
 
-    input::placeholder,
-    textarea::placeholder {
-      color: #8fa8c8;
-      font-weight: 500;
+    .search-input:focus, .select-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.16);
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--accent-1);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-1) 24%, transparent);
-    }
-
-    select option {
-      background: #0d1626;
-      color: #ffffff;
-    }
-
-    button {
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: #ffffff;
+    .btn {
       cursor: pointer;
-      border-radius: 13px;
-      padding: 10px 16px;
-      background: linear-gradient(180deg, #1d3254 0%, #111f36 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 4px 0 #060b14, 0 8px 16px rgba(0, 0, 0, 0.45);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.18s ease;
-    }
-
-    button:hover {
-      border-color: var(--accent-1);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 0 #060b14, 0 12px 20px rgba(0, 0, 0, 0.55);
-    }
-
-    button:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #060b14;
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, var(--accent-1) 0%, #0077b6 55%, var(--accent-2) 100%);
-      border-color: rgba(255, 255, 255, 0.4);
-      box-shadow: 0 4px 0 #1f0615, 0 8px 18px rgba(0, 0, 0, 0.5);
-    }
-
-    button.danger {
-      background: linear-gradient(180deg, #641628 0%, #3d0c18 100%);
-      border-color: rgba(255, 42, 85, 0.55);
-    }
-
-    button.is-active {
-      background: linear-gradient(180deg, #5c430d, #362707);
-      border-color: var(--gold);
-      color: #fff2c2;
-    }
-
-    .profile-btn {
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .mini-avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+    .btn:hover { transform: translateY(-1px); border-color: var(--blue); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00d4ff 0%, #0066cc 55%, #ff2a55 100%);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    /* هیرو + پروفایل */
+    .hero-grid {
       display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      margin: 20px 0 14px;
     }
 
-    .mini-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .panel {
+      background: linear-gradient(160deg, var(--card-2) 0%, var(--card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow), 0 6px 0 #03060f;
+      text-align: center;
     }
 
-    .cats {
-      width: 100%;
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 900;
+    }
+
+    .hero-desc {
+      margin: 0 auto 14px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      padding-top: 4px;
     }
 
-    .chip {
-      padding: 8px 14px;
+    .stat-pill {
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--muted);
-      background: linear-gradient(180deg, #16243b, #0d1526);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 3px 0 #050a14;
-    }
-
-    .chip.active {
-      color: #ffffff;
-      border-color: var(--accent-1);
-      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-1) 42%, #10243d), color-mix(in srgb, var(--accent-2) 28%, #101d35));
-      box-shadow: 0 3px 0 #042538, 0 0 14px color-mix(in srgb, var(--accent-1) 30%, transparent);
-    }
-
-    .hero-box {
-      margin: 20px auto 16px;
-      padding: 24px 20px;
-      max-width: 980px;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      background: linear-gradient(155deg, rgba(24, 39, 66, 0.96), rgba(10, 17, 31, 0.96));
-      box-shadow: 0 10px 0 #040812, 0 22px 42px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .hero-box h1 {
-      margin: 0;
-      font-size: clamp(1.4rem, 3vw, 2.05rem);
-      line-height: 1.45;
-    }
-
-    .hero-box p {
-      margin: 0;
-      max-width: 680px;
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.85;
-    }
-
-    .rider-strip {
-      width: 100%;
-      max-width: 680px;
-      margin-top: 6px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: rgba(5, 10, 20, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .rider-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 2rem;
-      overflow: hidden;
-      background: linear-gradient(145deg, color-mix(in srgb, var(--accent-1) 28%, #152845), color-mix(in srgb, var(--accent-2) 24%, #0f182c));
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 5px 0 #040812;
-    }
-
-    .rider-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .rider-rank {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #ffe9a8;
-      background: rgba(255, 207, 86, 0.15);
-      border: 1px solid rgba(255, 207, 86, 0.45);
-    }
-
-    .xp-wrap {
-      width: 100%;
-      max-width: 420px;
-      height: 11px;
-      border-radius: 999px;
-      background: #060b14;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .xp-bar {
-      height: 100%;
-      width: 6%;
+      width: 100%;
+      height: 10px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-      transition: width 0.35s ease;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 10px 0 12px;
     }
 
-    .meta-bar {
-      margin: 12px auto 16px;
-      max-width: 980px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      background: rgba(14, 23, 40, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 700;
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      transition: width 0.3s ease;
+    }
+
+    /* نوار دسته‌بندی‌ها */
+    .cats-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .cat-btn {
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #040711;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .cat-btn.active {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.28), rgba(255, 42, 85, 0.28));
+      border-color: var(--blue);
+      box-shadow: 0 4px 0 #040711, 0 0 18px rgba(0, 212, 255, 0.26);
+    }
+
+    /* نوار وضعیت */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* گرید کارت‌ها */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      justify-content: center;
-      gap: 18px;
-      padding-bottom: 36px;
-    }
-
     .card {
-      border-radius: var(--radius);
-      padding: 20px 18px;
+      background: linear-gradient(170deg, #13203d 0%, #0b1324 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 0 #040711, 0 14px 24px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(180deg, var(--surface-top) 0%, var(--surface) 60%, var(--surface-low) 100%);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 0 #040812, 0 18px 34px rgba(0, 0, 0, 0.55);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-1);
-    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(0, 212, 255, 0.55); }
 
-    .card.is-read {
-      border-color: rgba(45, 240, 159, 0.55);
-    }
-
-    .badges-row {
+    .card-top {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 8px;
     }
 
-    .level {
-      font-size: 0.8rem;
+    .badge {
+      font-size: 11px;
       font-weight: 800;
-      padding: 3px 11px;
+      padding: 3px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 42, 85, 0.65);
-      color: #ffd6df;
-      background: rgba(255, 42, 85, 0.24);
+      background: rgba(0, 212, 255, 0.14);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: #c8f5ff;
+      white-space: nowrap;
     }
 
-    .level.intermediate {
-      border-color: rgba(255, 207, 86, 0.65);
-      color: #fff0c2;
-      background: rgba(255, 207, 86, 0.2);
-    }
-
-    .level.pro {
-      border-color: rgba(0, 212, 255, 0.7);
-      color: #d4f7ff;
-      background: rgba(0, 212, 255, 0.2);
-    }
-
-    .read-pill {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #d1ffed;
-      background: rgba(45, 240, 159, 0.2);
-      border: 1px solid rgba(45, 240, 159, 0.55);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .cat-tag {
-      font-size: 0.82rem;
-      color: var(--dim);
-      font-weight: 700;
-    }
-
-    .title {
-      margin: 0;
-      font-size: 1.25rem;
-      line-height: 1.45;
+    .card-title {
+      margin: 4px 0 2px;
+      font-size: 17px;
       font-weight: 900;
-      color: #ffffff;
     }
 
-    .en {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--accent-1);
-      direction: ltr;
+    .card-en {
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .summary {
+    .card-summary {
       margin: 0;
-      color: #e6f0fc;
-      font-size: 0.98rem;
-      line-height: 1.85;
-      font-weight: 500;
+      font-size: 13.5px;
+      color: #dce9fb;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 6px;
     }
 
     .tag {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #d4e4f7;
-      background: rgba(5, 10, 20, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 3px 10px;
-      border-radius: 9px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
     }
 
     .card-actions {
-      width: 100%;
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
-      justify-content: center;
-      gap: 10px;
+      gap: 8px;
+      margin-top: auto;
     }
 
-    .card-actions button {
+    .card-actions .btn {
       flex: 1;
-      padding: 10px;
+      justify-content: center;
+      height: 36px;
+      font-size: 12.5px;
     }
 
+    .load-more-wrap {
+      text-align: center;
+      margin: 22px 0 28px;
+    }
+
+    /* مودال جزئیات و پروفایل */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 14, 0.84);
-      backdrop-filter: blur(8px);
+      z-index: 80;
+      background: rgba(2, 5, 12, 0.8);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 60;
+      padding: 16px;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -543,376 +369,620 @@
     .modal {
       width: 100%;
       max-width: 720px;
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 22px 18px;
-      background: linear-gradient(160deg, #162642 0%, #0b1324 100%);
-      border: 1px solid var(--accent-1);
-      box-shadow: 0 10px 0 #02050c, 0 28px 60px rgba(0, 0, 0, 0.78);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
 
-    .modal h2 {
-      margin: 0 0 6px;
-      font-size: 1.4rem;
-      line-height: 1.45;
-    }
-
-    .box {
-      background: rgba(6, 12, 24, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 15px;
-      padding: 14px 16px;
-      margin: 12px 0;
-      font-size: 0.98rem;
-      line-height: 1.9;
-      color: #edf4ff;
-    }
-
-    .box-title {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--accent-1);
-      font-weight: 900;
-      font-size: 1rem;
-    }
-
-    .box ul {
-      list-style: none;
-      padding: 0;
-      margin: 6px 0 0;
-    }
-
-    .box li { margin: 6px 0; }
-
-    .modal-footer {
+    .modal-head {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      justify-content: space-between;
       gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .field label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #e6f0ff;
+    .modal-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
     }
 
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
+    .modal-box h4 {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-size: 13.5px;
     }
 
-    .avatar-picker {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .avatar-opt {
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      font-size: 1.35rem;
-      display: grid;
-      place-items: center;
-    }
-
-    .avatar-opt.selected {
-      border-color: var(--accent-1);
-      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-1) 42%, #132540), color-mix(in srgb, var(--accent-2) 28%, #0e182b));
-    }
-
-    .profile-stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .mini-stat {
-      padding: 10px 6px;
-      border-radius: 13px;
-      background: rgba(5, 10, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .mini-stat strong {
-      display: block;
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--accent-1);
-    }
-
-    .mini-stat span {
-      font-size: 0.8rem;
+    footer {
+      margin-top: 32px;
+      padding: 20px 0 34px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
       color: var(--muted);
-      font-weight: 700;
-    }
-
-    .storage-note {
-      font-size: 0.85rem;
-      color: #ffe3a3;
-      background: rgba(255, 207, 86, 0.12);
-      border: 1px solid rgba(255, 207, 86, 0.35);
-      border-radius: 12px;
-      padding: 10px 12px;
-      line-height: 1.75;
-      margin-top: 10px;
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      padding: 40px 16px;
-      border: 1px dashed var(--border);
-      border-radius: 18px;
-      background: rgba(11, 18, 32, 0.75);
-      color: var(--muted);
-      font-weight: 700;
+      font-size: 13px;
     }
 
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      z-index: 90;
-      padding: 11px 18px;
-      border-radius: 14px;
+      transform: translateX(-50%) translateY(20px);
+      background: #10203e;
+      color: #fff;
+      border: 1px solid var(--blue);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 800;
-      font-size: 0.92rem;
-      color: #ffffff;
-      background: #0d2238;
-      border: 1px solid var(--accent-1);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
       opacity: 0;
-      transition: transform 0.22s ease, opacity 0.22s ease;
       pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 20px 16px 32px;
-      color: var(--dim);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    @media (max-width: 680px) {
-      .wrap { padding: 12px; }
-      .brand-title { font-size: 1.15rem; }
-      .controls { gap: 8px; }
-      input[type="search"] { flex: 1 1 100%; max-width: 100%; }
-      .controls select, .controls button { flex: 1 1 45%; font-size: 0.86rem; padding: 10px 8px; }
-      .cats { gap: 6px; }
-      .chip { font-size: 0.8rem; padding: 7px 11px; }
-      .hero-box { padding: 18px 14px; }
-      .grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .card-actions { flex-direction: column; }
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body data-theme="dual">
+<body>
   <header>
-    <div class="wrap header-inner">
-      <div class="brand" id="brandHome" title="نمایش همه دسته‌ها">
-        <div class="brand-orb">🏍️</div>
+    <div class="container header-inner">
+      <div class="brand" id="homeBrand">
+        <div class="brand-logo">🏍️</div>
         <div>
-          <span class="brand-title title-3d">دانشنامه ویراژینو</span>
-          <span class="brand-sub">VIRAZHINO WIKI</span>
+          <div class="brand-title">دانشنامه <span class="vira">ویرا</span><span class="zhino">ژینو</span></div>
+          <div class="brand-sub">بانک اطلاعاتی تخصصی موتورسیکلت</div>
         </div>
       </div>
 
       <div class="controls">
-        <input id="searchInput" type="search" placeholder="هر چی می‌خوای اینجا جست‌وجو کن..." />
-        <select id="levelFilter" aria-label="سطح مطلب">
+        <input id="searchInput" class="search-input" type="search" placeholder="جست‌وجو در مطالب لودشده (مثلاً ABS، شمع، هوندا)..." />
+        <select id="levelSelect" class="select-input" aria-label="سطح">
           <option value="all">همه سطوح</option>
           <option value="beginner">مبتدی</option>
           <option value="intermediate">متوسط</option>
           <option value="pro">حرفه‌ای</option>
         </select>
-        <button id="favBtn" type="button">★ علاقه‌مندی (0)</button>
-        <button id="profileBtn" class="primary profile-btn" type="button">
-          <span class="mini-avatar" id="headerAvatar">🏍️</span>
-          <span id="headerProfileLabel">پروفایل من</span>
-        </button>
+        <button id="favBtn" class="btn" type="button">★ علاقه‌مندی (<span id="favCount">0</span>)</button>
+        <button id="profileBtn" class="btn btn-primary" type="button">پروفایل من</button>
       </div>
-
-      <div id="categoryChips" class="cats"></div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero-box">
-      <h1 class="title-3d">یادگیری ساده و کامل موتورسواری</h1>
-      <p>اصطلاحات فنی، مکانیک، نگهداری و تشخیص قطعه اصل را خیلی ساده یاد بگیر و هر مطلبی را دوست داشتی برای خودت ذخیره کن.</p>
+  <main class="container">
+    <section class="hero-grid">
+      <div class="panel">
+        <h1 class="hero-title">یادگیری ساده و کامل موتورسواری</h1>
+        <p class="hero-desc">
+          اصطلاحات فنی، مکانیک، سرویس و عیب‌یابی، تشخیص قطعه اصل از فیک، برندها و تجهیزات ایمنی — بهینه برای مقیاس بزرگ با Lazy Load.
+        </p>
+        <div class="stats-row">
+          <span class="stat-pill" id="statCategories">۸ دسته</span>
+          <span class="stat-pill" id="statLoaded">۰ مدخل لودشده</span>
+          <span class="stat-pill" id="statTarget">هدف: ۸٬۰۰۰ مدخل</span>
+        </div>
+      </div>
 
-      <div class="rider-strip">
-        <div class="rider-avatar" id="heroAvatar">🏍️</div>
-        <div class="title-3d" id="heroName" style="font-size:1.15rem;">موتورسوار مهمان</div>
-        <div id="heroBike" style="font-size:0.9rem;color:var(--accent-1);font-weight:700;">پروفایلت را بساز تا اطلاعاتت ذخیره شود</div>
-        <span class="rider-rank" id="heroRank">رتبه: تازه‌وارد • سطح ۱</span>
-        <div class="xp-wrap"><div class="xp-bar" id="heroXpBar"></div></div>
-        <div id="heroCountsText" style="font-size:0.86rem;color:var(--muted);font-weight:700;">0 XP • 0 خوانده • 0 ذخیره</div>
-        <button type="button" class="primary" id="heroEditProfileBtn">ساخت / ویرایش پروفایل</button>
+      <div class="panel">
+        <div style="font-weight:900; font-size:16px;" id="profileNameDisplay">موتورسوار مهمان</div>
+        <div style="font-size:12.5px; color:var(--muted);" id="profileRankDisplay">رتبه: تازه‌وارد • سطح ۱</div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+        <div style="font-size:12.5px; margin-bottom:10px;">
+          <span id="xpText">0 XP</span> • <span id="readText">0 خوانده</span> • <span id="savedText">0 ذخیره</span>
+        </div>
+        <button id="editProfileBtn" class="btn btn-primary" type="button">ساخت / ویرایش پروفایل</button>
       </div>
     </section>
 
-    <div class="meta-bar">
-      <div id="statusText">در حال بارگذاری...</div>
-      <a href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه ویراژینو (virazhino.ir)</a>
+    <nav class="cats-bar" id="categoriesBar" aria-label="دسته‌بندی‌ها"></nav>
+
+    <div class="status-bar">
+      <span id="statusBar">در حال بارگذاری فهرست دانشنامه...</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="loadAllBtn" class="btn" type="button" style="height:32px; font-size:12px;">بارگذاری همه دسته‌ها</button>
+        <a class="btn" href="https://virazhino.ir" target="_blank" rel="noopener noreferrer" style="height:32px; font-size:12px;">فروشگاه ویراژینو ↗</a>
+      </div>
     </div>
 
-    <div id="cardsGrid" class="grid"></div>
+    <section class="cards-grid protected" id="cardsGrid"></section>
+
+    <div class="load-more-wrap">
+      <button id="loadMoreBtn" class="btn btn-primary" type="button" style="display:none;">نمایش مطالب بیشتر</button>
+    </div>
   </main>
 
   <footer>
-    جامعه موتورسواران ویراژینو • <a href="https://virazhino.ir" target="_blank" rel="noopener">virazhino.ir</a>
+    <div class="container">
+      جامعه موتورسواران ویراژینو • <a href="https://virazhino.ir" target="_blank" rel="noopener noreferrer">virazhino.ir</a>
+    </div>
   </footer>
 
-  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal" id="detailContent"></div>
-  </div>
-
-  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <h2 class="title-3d">پروفایل من</h2>
-      <div class="profile-stats-row">
-        <div class="mini-stat"><strong id="statRead">0</strong><span>خوانده‌شده</span></div>
-        <div class="mini-stat"><strong id="statFav">0</strong><span>ذخیره‌شده</span></div>
-        <div class="mini-stat"><strong id="statXp">0</strong><span>امتیاز</span></div>
+  <!-- مودال جزئیات مطلب -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal protected">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle" style="margin:0; font-size:20px; font-weight:900;"></h3>
+          <div id="modalEn" style="font-size:12.5px; color:var(--muted);"></div>
+        </div>
+        <button id="closeDetailBtn" class="btn" type="button">✕ بستن</button>
       </div>
-
-      <div class="box">
-        <span class="box-title">انتخاب عکس یا آیکون پروفایل</span>
-        <div style="display:flex;justify-content:center;margin-bottom:10px;">
-          <div class="rider-avatar" id="modalAvatarPreview">🏍️</div>
-        </div>
-        <div class="avatar-picker" id="avatarPicker"></div>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;">
-          <label style="cursor:pointer;margin:0;">
-            <input id="avatarUpload" type="file" accept="image/*" style="display:none;" />
-            <span style="display:inline-block;padding:8px 14px;border-radius:11px;background:#1a2d4e;border:1px solid rgba(0,212,255,0.45);font-size:0.86rem;font-weight:800;">آپلود عکس</span>
-          </label>
-          <button type="button" id="removeAvatarPhotoBtn" style="padding:8px 12px;font-size:0.84rem;display:none;">حذف عکس</button>
-        </div>
-      </div>
-
-      <div class="box">
-        <span class="box-title">اطلاعات شما</span>
-        <div class="form-grid">
-          <div class="field">
-            <label for="riderName">نام یا لقب</label>
-            <input id="riderName" type="text" placeholder="مثلاً: علی‌محمد" maxlength="40" />
-          </div>
-          <div class="field">
-            <label for="riderCity">شهر</label>
-            <input id="riderCity" type="text" placeholder="مثلاً: تهران" maxlength="40" />
-          </div>
-          <div class="field">
-            <label for="riderBike">موتور فعلی یا مورد علاقه</label>
-            <input id="riderBike" type="text" placeholder="مثلاً: آپاچی 200" maxlength="60" />
-          </div>
-          <div class="field">
-            <label for="riderStyle">سبک سواری</label>
-            <select id="riderStyle">
-              <option value="street">شهری</option>
-              <option value="sport">اسپرت و ریس</option>
-              <option value="scooter">اسکوتر</option>
-              <option value="offroad">آفرود</option>
-              <option value="touring">سفر</option>
-              <option value="learner">تازه‌کار</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="riderExp">سابقه سواری</label>
-            <select id="riderExp">
-              <option value="less1">کمتر از ۱ سال</option>
-              <option value="1to3">۱ تا ۳ سال</option>
-              <option value="3to5">۳ تا ۵ سال</option>
-              <option value="5plus">بیشتر از ۵ سال</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="riderTheme">رنگ دلخواه صفحه</label>
-            <select id="riderTheme">
-              <option value="dual">آبی و قرمز ویراژینو</option>
-              <option value="cyan">آبی روشن</option>
-              <option value="crimson">قرمز روشن</option>
-            </select>
-          </div>
-        </div>
-        <div class="field" style="margin-top:12px;">
-          <label for="riderBio">معرفی کوتاه</label>
-          <textarea id="riderBio" rows="2" maxlength="160" placeholder="یک جمله درباره خودت بنویس"></textarea>
-        </div>
-      </div>
-
-      <div class="box" id="recentBox" style="display:none;">
-        <span class="box-title">آخرین مطالب دیده‌شده</span>
-        <div id="recentList" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;"></div>
-      </div>
-
-      <div class="box">
-        <span class="box-title">بکاپ پروفایل</span>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
-          <button type="button" id="exportBackupBtn">دانلود بکاپ</button>
-          <label style="cursor:pointer;margin:0;">
-            <input id="importBackupInput" type="file" accept="application/json,.json" style="display:none;" />
-            <span style="display:inline-block;padding:10px 14px;border-radius:13px;background:#162844;border:1px solid rgba(255,255,255,0.22);font-size:0.88rem;font-weight:800;">بازیابی بکاپ</span>
-          </label>
-          <button type="button" class="danger" id="resetProfileBtn">پاک کردن پروفایل</button>
-        </div>
-        <div class="storage-note">
-          اطلاعات شما فقط روی همین مرورگر ذخیره می‌شود. برای اینکه پاک نشود، سایت را در <strong>تب عادی مرورگر</strong> (نه حالت ناشناس) باز کن.
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" onclick="closeModals()">بستن</button>
-        <button class="primary" type="button" onclick="saveProfile()">ذخیره پروفایل</button>
+      <div id="modalBody"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+        <button id="modalFavBtn" class="btn" type="button">★ ذخیره در علاقه‌مندی</button>
+        <button id="modalCopyLinkBtn" class="btn" type="button">🔗 کپی لینک مطلب</button>
+        <a id="modalShopBtn" class="btn btn-primary" href="https://virazhino.ir" target="_blank" rel="noopener noreferrer">مشاهده در فروشگاه ویراژینو ↗</a>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- مودال پروفایل و بکاپ -->
+  <div class="modal-backdrop" id="profileModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="margin:0; font-size:19px; font-weight:900;">پروفایل محلی و بکاپ (LocalStorage)</h3>
+        <button id="closeProfileBtn" class="btn" type="button">✕ بستن</button>
+      </div>
+      <div class="modal-box">
+        <label style="display:block; margin-bottom:6px; font-weight:700;">نام یا لقب موتورسوار</label>
+        <input id="profileNameInput" class="search-input" style="width:100%;" type="text" placeholder="مثلاً علی - رایدر" />
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <button id="saveProfileBtn" class="btn btn-primary" type="button">ذخیره پروفایل</button>
+        <button id="exportJsonBtn" class="btn" type="button">⬇ خروجی بکاپ JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          ⬆ بازیابی بکاپ
+          <input id="importJsonInput" type="file" accept="application/json" style="display:none;" />
+        </label>
+      </div>
+      <div class="modal-box">
+        <h4>اطلاعات ذخیره‌شده</h4>
+        <div id="profileStatsDetail" style="font-size:13px; color:var(--muted);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEYS = {
-      favs: "virazhino_wiki_favs_v1",
-      profile: "virazhino_wiki_profile_v1",
-      progress: "virazhino_wiki_progress_v1"
+    const STORAGE_KEY = 'virazhino_wiki_state_v1';
+    const PAGE_SIZE = 24;
+
+    const state = {
+      manifest: null,
+      categories: [],
+      loadedCats: new Set(),
+      items: [],
+      activeCat: 'all',
+      onlyFavs: false,
+      level: 'all',
+      query: '',
+      visibleCount: PAGE_SIZE,
+      currentModalItem: null,
+      user: {
+        name: 'موتورسوار مهمان',
+        xp: 0,
+        readIds: [],
+        favIds: []
+      }
     };
 
-    const AVATAR_OPTIONS = ["🏍️", "🏁", "⚡", "🔥", "🛡️", "🚀", "🦁", "👑"];
+    const $ = (id) => document.getElementById(id);
 
-    const LEVEL_LABELS = {
-      beginner: "مبتدی",
-      intermediate: "متوسط",
-      pro: "حرفه‌ای"
-    };
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
 
-    const RANKS = [
-      { minRead: 0, title: "تازه‌وارد", lvl: 1, next: 1 },
-      { minRead: 1, title: "مسیرشناس",
+    function loadUserState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.user = { ...state.user, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveUserState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.user));
+      } catch (e) {}
+      renderProfileUI();
+    }
+
+    function getRank(xp) {
+      if (xp >= 500) return { rank: 'استاد مسیر', level: 5 };
+      if (xp >= 250) return { rank: 'تکنسین حرفه‌ای', level: 4 };
+      if (xp >= 120) return { rank: 'رایدر باتجربه', level: 3 };
+      if (xp >= 40) return { rank: 'هم‌سفر فنی', level: 2 };
+      return { rank: 'تازه‌وارد', level: 1 };
+    }
+
+    function renderProfileUI() {
+      const { rank, level } = getRank(state.user.xp);
+      $('profileNameDisplay').textContent = state.user.name || 'موتورسوار مهمان';
+      $('profileRankDisplay').textContent = `رتبه: ${rank} • سطح ${level}`;
+      $('xpText').textContent = `${state.user.xp} XP`;
+      $('readText').textContent = `${state.user.readIds.length} خوانده`;
+      $('savedText').textContent = `${state.user.favIds.length} ذخیره`;
+      $('favCount').textContent = state.user.favIds.length;
+      const pct = Math.min(100, (state.user.xp % 100));
+      $('xpFill').style.width = `${pct}%`;
+      $('profileStatsDetail').textContent =
+        `امتیاز: ${state.user.xp} XP | مطالب خوانده‌شده: ${state.user.readIds.length} | علاقه‌مندی‌ها: ${state.user.favIds.length}`;
+    }
+
+    function levelLabel(lvl) {
+      if (lvl === 'pro') return 'حرفه‌ای';
+      if (lvl === 'intermediate') return 'متوسط';
+      return 'مبتدی';
+    }
+
+    function categoryTitle(catId) {
+      const c = state.categories.find((x) => x.id === catId);
+      return c ? c.title : catId;
+    }
+
+    async function fetchCategoryData(cat) {
+      if (state.loadedCats.has(cat.id)) return;
+      const files = Array.isArray(cat.shards) && cat.shards.length
+        ? cat.shards
+        : (cat.file ? [cat.file] : []);
+
+      let added = 0;
+      for (const filePath of files) {
+        try {
+          const res = await fetch(`${filePath}?v=${encodeURIComponent(state.manifest?.version || '1')}`, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const list = Array.isArray(json) ? json : (Array.isArray(json.items) ? json.items : []);
+          for (const item of list) {
+            const id = item.id || `${cat.id}-${Math.random().toString(36).slice(2, 8)}`;
+            if (!state.items.some((x) => x.id === id)) {
+              state.items.push({
+                ...item,
+                id,
+                category: item.category || cat.id,
+                shopLink: item.shopLink || cat.shopLink || state.manifest?.site?.domain || 'https://virazhino.ir'
+              });
+              added++;
+            }
+          }
+        } catch (err) {
+          console.warn('خطا در فایل شارد:', filePath, err);
+        }
+      }
+      state.loadedCats.add(cat.id);
+      return added;
+    }
+
+    function renderCategories() {
+      const bar = $('categoriesBar');
+      bar.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `cat-btn ${state.activeCat === 'all' && !state.onlyFavs ? 'active' : ''}`;
+      allBtn.textContent = 'همه دسته‌ها';
+      allBtn.onclick = () => selectCategory('all');
+      bar.appendChild(allBtn);
+
+      for (const cat of state.categories) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cat-btn ${state.activeCat === cat.id && !state.onlyFavs ? 'active' : ''}`;
+        btn.textContent = cat.title;
+        btn.onclick = () => selectCategory(cat.id);
+        bar.appendChild(btn);
+      }
+    }
+
+    async function selectCategory(catId) {
+      state.onlyFavs = false;
+      state.activeCat = catId;
+      state.visibleCount = PAGE_SIZE;
+      renderCategories();
+
+      if (catId === 'all') {
+        if (state.categories[0]) {
+          $('statusBar').textContent = `در حال بارگذاری ${state.categories[0].title}...`;
+          await fetchCategoryData(state.categories[0]);
+        }
+      } else {
+        const cat = state.categories.find((c) => c.id === catId);
+        if (cat) {
+          $('statusBar').textContent = `در حال بارگذاری ${cat.title}...`;
+          await fetchCategoryData(cat);
+        }
+      }
+      renderCards();
+    }
+
+    async function loadAllCategories() {
+      $('statusBar').textContent = 'در حال بارگذاری همه دسته‌ها...';
+      for (const cat of state.categories) {
+        await fetchCategoryData(cat);
+      }
+      renderCards();
+      showToast('همه دسته‌های موجود بارگذاری شدند');
+    }
+
+    function getFilteredItems() {
+      const q = state.query.trim().toLowerCase();
+      return state.items.filter((item) => {
+        if (state.onlyFavs && !state.user.favIds.includes(item.id)) return false;
+        if (!state.onlyFavs && state.activeCat !== 'all' && item.category !== state.activeCat) return false;
+        if (state.level !== 'all' && (item.level || 'beginner') !== state.level) return false;
+        if (!q) return true;
+        const hay = [
+          item.title, item.en, item.summary, item.fullText,
+          ...(Array.isArray(item.tags) ? item.tags : [])
+        ].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderCards() {
+      const filtered = getFilteredItems();
+      const slice = filtered.slice(0, state.visibleCount);
+      const grid = $('cardsGrid');
+      grid.innerHTML = '';
+
+      if (!slice.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;">موردی با این فیلتر پیدا نشد. اگر دنبال مطلبی در سایر دسته‌ها هستید، «بارگذاری همه دسته‌ها» را بزنید.</div>`;
+      } else {
+        for (const item of slice) {
+          const isFav = state.user.favIds.includes(item.id);
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="badge">${categoryTitle(item.category)}</span>
+                <span class="tag">${levelLabel(item.level)}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(item.title || '')}</h3>
+              <div class="card-en">${escapeHtml(item.en || '')}</div>
+            </div>
+            <p class="card-summary">${escapeHtml(item.summary || '')}</p>
+            <div class="tags">
+              ${(item.tags || []).slice(0, 4).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary" type="button" data-open="${escapeHtml(item.id)}">مطالعه کامل</button>
+              <button class="btn" type="button" data-fav="${escapeHtml(item.id)}">${isFav ? '★ ذخیره شد' : '☆ ذخیره'}</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      }
+
+      $('loadMoreBtn').style.display = filtered.length > state.visibleCount ? 'inline-flex' : 'none';
+      $('statLoaded').textContent = `${state.items.length} مدخل لودشده`;
+      $('statusBar').textContent =
+        `نمایش ${slice.length} از ${filtered.length} نتیجه • دسته‌های لودشده: ${state.loadedCats.size} از ${state.categories.length}`;
+
+      grid.querySelectorAll('[data-open]').forEach((btn) => {
+        btn.onclick = () => openDetail(btn.getAttribute('data-open'));
+      });
+      grid.querySelectorAll('[data-fav]').forEach((btn) => {
+        btn.onclick = () => toggleFav(btn.getAttribute('data-fav'));
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toggleFav(id) {
+      const idx = state.user.favIds.indexOf(id);
+      if (idx >= 0) {
+        state.user.favIds.splice(idx, 1);
+        showToast('از علاقه‌مندی‌ها حذف شد');
+      } else {
+        state.user.favIds.push(id);
+        state.user.xp += 5;
+        showToast('به علاقه‌مندی‌ها اضافه شد (+5 XP)');
+      }
+      saveUserState();
+      renderCards();
+      if (state.currentModalItem && state.currentModalItem.id === id) {
+        updateModalFavLabel();
+      }
+    }
+
+    function updateModalFavLabel() {
+      if (!state.currentModalItem) return;
+      const saved = state.user.favIds.includes(state.currentModalItem.id);
+      $('modalFavBtn').textContent = saved ? '★ ذخیره‌شده در علاقه‌مندی' : '☆ ذخیره در علاقه‌مندی';
+    }
+
+    function openDetail(id) {
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+      state.currentModalItem = item;
+
+      if (!state.user.readIds.includes(id)) {
+        state.user.readIds.push(id);
+        state.user.xp += 10;
+        saveUserState();
+      }
+
+      $('modalTitle').textContent = item.title || '';
+      $('modalEn').textContent = `${item.en || ''} • ${categoryTitle(item.category)}`;
+      $('modalShopBtn').href = item.shopLink || 'https://virazhino.ir';
+
+      const faqHtml = Array.isArray(item.faq) && item.faq.length
+        ? `<div class="modal-box"><h4>سوالات متداول</h4>${item.faq.map((f) => `<p style="margin:6px 0;"><strong>س:</strong> ${escapeHtml(f.q)}<br/><strong>پ:</strong> ${escapeHtml(f.a)}</p>`).join('')}</div>`
+        : '';
+
+      $('modalBody').innerHTML = `
+        <div class="modal-box"><h4>توضیح کامل</h4><div>${escapeHtml(item.fullText || item.summary || '')}</div></div>
+        ${item.example ? `<div class="modal-box"><h4>مثال واقعی</h4><div>${escapeHtml(item.example)}</div></div>` : ''}
+        ${item.tips ? `<div class="modal-box"><h4>نکته کاربردی</h4><div>${escapeHtml(item.tips)}</div></div>` : ''}
+        ${faqHtml}
+      `;
+
+      updateModalFavLabel();
+      history.replaceState(null, '', `#item=${encodeURIComponent(item.id)}`);
+      $('detailModal').classList.add('open');
+    }
+
+    function closeDetail() {
+      $('detailModal').classList.remove('open');
+      state.currentModalItem = null;
+      if (location.hash.startsWith('#item=')) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    }
+
+    async function init() {
+      loadUserState();
+      renderProfileUI();
+
+      // جلوگیری از کلیک راست روی متن محافظت‌شده
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('.protected')) e.preventDefault();
+      });
+
+      $('searchInput').addEventListener('input', (e) => {
+        state.query = e.target.value;
+        state.visibleCount = PAGE_SIZE;
+        renderCards();
+      });
+
+      $('levelSelect').addEventListener('change', (e) => {
+        state.level = e.target.value;
+        state.visibleCount = PAGE_SIZE;
+        renderCards();
+      });
+
+      $('favBtn').onclick = () => {
+        state.onlyFavs = !state.onlyFavs;
+        state.visibleCount = PAGE_SIZE;
+        renderCategories();
+        renderCards();
+      };
+
+      $('loadMoreBtn').onclick = () => {
+        state.visibleCount += PAGE_SIZE;
+        renderCards();
+      };
+
+      $('loadAllBtn').onclick = loadAllCategories;
+      $('homeBrand').onclick = () => selectCategory('all');
+
+      $('closeDetailBtn').onclick = closeDetail;
+      $('detailModal').onclick = (e) => { if (e.target === $('detailModal')) closeDetail(); };
+      $('modalFavBtn').onclick = () => state.currentModalItem && toggleFav(state.currentModalItem.id);
+      $('modalCopyLinkBtn').onclick = () => {
+        if (!state.currentModalItem) return;
+        const url = `${location.origin}${location.pathname}#item=${encodeURIComponent(state.currentModalItem.id)}`;
+        navigator.clipboard?.writeText(url).then(() => showToast('لینک مطلب کپی شد'));
+      };
+
+      const openProfile = () => {
+        $('profileNameInput').value = state.user.name || '';
+        $('profileModal').classList.add('open');
+      };
+      $('profileBtn').onclick = openProfile;
+      $('editProfileBtn').onclick = openProfile;
+      $('closeProfileBtn').onclick = () => $('profileModal').classList.remove('open');
+      $('profileModal').onclick = (e) => { if (e.target === $('profileModal')) $('profileModal').classList.remove('open'); };
+
+      $('saveProfileBtn').onclick = () => {
+        state.user.name = $('profileNameInput').value.trim() || 'موتورسوار مهمان';
+        saveUserState();
+        $('profileModal').classList.remove('open');
+        showToast('پروفایل ذخیره شد');
+      };
+
+      $('exportJsonBtn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state.user, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'virazhino-wiki-backup.json';
+        a.click();
+      };
+
+      $('importJsonInput').onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          state.user = { ...state.user, ...data };
+          saveUserState();
+          renderCards();
+          showToast('بکاپ با موفقیت بازیابی شد');
+        } catch (err) {
+          showToast('فایل بکاپ معتبر نیست');
+        }
+      };
+
+      try {
+        const res = await fetch(`data/manifest.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const manifest = await res.json();
+        state.manifest = manifest;
+        state.categories = Array.isArray(manifest.categories) ? manifest.categories : [];
+
+        $('statCategories').textContent = `${state.categories.length} دسته`;
+        if (manifest.totalTargetItems) {
+          $('statTarget').textContent = `هدف: ${Number(manifest.totalTargetItems).toLocaleString('fa-IR')} مدخل`;
+        }
+
+        renderCategories();
+
+        // فقط دسته اول برای شروع سریع لود می‌شود
+        if (state.categories[0]) {
+          await fetchCategoryData(state.categories[0]);
+        }
+        renderCards();
+
+        // اگر لینک مستقیم #item=... باز شده بود
+        const hash = location.hash || '';
+        if (hash.startsWith('#item=')) {
+          const targetId = decodeURIComponent(hash.slice(6));
+          if (!state.items.some((x) => x.id === targetId)) {
+            await loadAllCategories();
+          }
+          openDetail(targetId);
+        }
+      } catch (err) {
+        console.error(err);
+        $('statusBar').textContent = 'خطا در خواندن data/manifest.json — لطفاً Ctrl + F5 بزنید.';
+        $('cardsGrid').innerHTML = `<div class="panel" style="grid-column:1/-1;">امکان بارگذاری فهرست دانشنامه وجود نداشت. مسیر <code>data/manifest.json</code> را بررسی کنید.</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
