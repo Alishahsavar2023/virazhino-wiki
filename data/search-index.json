@@ -1217,5 +1217,61 @@
       "سوالات پرسرچ",
       "ایمنی"
     ]
+  },
+  {
+    "id": "mech-two-vs-four-stroke",
+    "t": "تفاوت موتور دو زمانه و چهار زمانه: ساختار، شتاب و آلایندگی",
+    "e": "2-Stroke vs 4-Stroke Motorcycle Engines",
+    "c": "مکانیک پایه و اصول موتور",
+    "l": "beginner",
+    "f": "data/mechanics/mechanics-01.json",
+    "g": [
+      "موتور دو زمانه",
+      "چهار زمانه",
+      "اصول موتور",
+      "مکانیک پایه"
+    ]
+  },
+  {
+    "id": "mech-compression-ratio-explained",
+    "t": "نسبت تراکم (Compression Ratio) موتور چیست و چه تاثیری روی قدرت دارد؟",
+    "e": "Motorcycle Engine Compression Ratio Explained",
+    "c": "مکانیک پایه و اصول موتور",
+    "l": "intermediate",
+    "f": "data/mechanics/mechanics-01.json",
+    "g": [
+      "نسبت تراکم",
+      "مکانیک موتور",
+      "اکتان",
+      "توان موتور"
+    ]
+  },
+  {
+    "id": "mech-wet-vs-dry-clutch-basics",
+    "t": "تفاوت کلاچ تر (Wet) و کلاچ خشک (Dry) در موتورسیکلت",
+    "e": "Wet vs Dry Motorcycle Clutch Systems",
+    "c": "مکانیک پایه و اصول موتور",
+    "l": "intermediate",
+    "f": "data/mechanics/mechanics-01.json",
+    "g": [
+      "کلاچ تر",
+      "کلاچ خشک",
+      "انتقال قدرت",
+      "مکانیک موتور"
+    ]
+  },
+  {
+    "id": "mech-counterbalancer-vibration-control",
+    "t": "شافت بالانسر (Counterbalancer) چیست و چطور لرزش موتور را می‌گیرد؟",
+    "e": "Engine Counterbalancer Shafts Explained",
+    "c": "مکانیک پایه و اصول موتور",
+    "l": "pro",
+    "f": "data/mechanics/mechanics-01.json",
+    "g": [
+      "شافت بالانسر",
+      "لرزش موتور",
+      "مکانیک پیشرفته",
+      "انجین"
+    ]
   }
 ]
