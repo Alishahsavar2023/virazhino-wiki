@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>دانشنامه جامع موتورسواری ویراژینو | ViraZhino 3D Wiki</title>
+  <meta name="description" content="دانشنامه جامع و تخصصی موتورسواری ویراژینو: آموزش ساده و فنی ترمز ABS، لنت، گشتاور، اسب‌بخار، نگهداری و سرویس موتورسیکلت با ۲۴ دسته‌بندی." />
+  <meta name="keywords" content="دانشنامه موتورسواری, ویراژینو, آموزش موتورسیکلت, ترمز ABS, لنت ترمز موتور, گشتاور, اسب بخار, سرویس موتور" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#02050e" />
+  <link rel="canonical" href="https://virazhino.ir/wiki/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="دانشنامه جامع موتورسواری ویراژینو | ViraZhino 3D Wiki" />
+  <meta property="og:description" content="مرجع جامع، ساده و فنی اصطلاحات، تعمیرات، ایمنی و سرویس موتورسیکلت." />
+  <meta property="og:url" content="https://virazhino.ir/wiki/" />
+  <meta property="og:site_name" content="ویراژینو" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="دانشنامه جامع موتورسواری ویراژینو" />
+  <meta name="twitter:description" content="آموزش تخصصی و ساده موتورسواری در ۲۴ دسته‌بندی همراه با گاراژ شخصی رایدر." />
+
+  <script id="schemaJsonLd" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "دانشنامه جامع موتورسواری ویراژینو",
+      "url": "https://virazhino.ir/wiki/",
+      "inLanguage": "fa-IR"
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @property --neon-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --bg: #02050e;
+      --bg-elevated: rgba(7, 14, 32, 0.94);
+      --card: rgba(12, 22, 48, 0.96);
+      --text: #f9fcff;
+      --text-soft: #d5e4fa;
+      --muted: #9eb6dd;
+      --blue: #00e5ff;
+      --red: #ff1744;
+      --ok: #2ef5a3;
+      --radius-lg: 22px;
+      --shadow-3d: 0 10px 0 #02040c, 0 22px 46px rgba(0, 0, 0, 0.78);
+      --top-fixed-h: 170px;
+      --bottom-fixed-h: 36px;
+      --neon-glow-strength: 1;
+    }
+    body.neon-boost { --neon-glow-strength: 1.45; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      color: var(--text); font-family: "Vazirmatn", Tahoma, sans-serif;
+      background: var(--bg); overflow-x: clip; scroll-behavior: smooth;
+    }
+    body { padding-top: var(--top-fixed-h); padding-bottom: calc(var(--bottom-fixed-h) + 16px); }
+
+    .ambient-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(960px 580px at 90% -6%, rgba(0, 229, 255, 0.38), transparent 62%),
+        radial-gradient(920px 560px at 6% 10%, rgba(255, 23, 68, 0.38), transparent 62%),
+        linear-gradient(180deg, #040919 0%, #02040b 100%);
+    }
+    .ambient-bg::before {
+      content: ""; position: absolute; inset: -40%;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 23, 68, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform: perspective(700px) rotateX(62deg);
+      transform-origin: center top;
+      animation: gridDrift 22s linear infinite;
+      opacity: 0.72;
+    }
+    @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 0 96px; } }
+    .orb {
+      position: absolute; width: 46vw; max-width: 560px; aspect-ratio: 1;
+      border-radius: 50%; filter: blur(98px); opacity: 0.36;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+    .orb.blue { background: var(--blue); top: -120px; right: -80px; }
+    .orb.red { background: var(--red); bottom: -140px; left: -100px; animation-delay: -7s; }
+    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-28px, 34px) scale(1.14); } }
+    .num-font { font-family: "Orbitron", "Vazirmatn", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+
+    .neon-box {
+      position: relative;
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      background-clip: padding-box;
+    }
+    .neon-box::after {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      pointer-events: none;
+      background: conic-gradient(
+        from var(--neon-angle),
+        var(--blue) 0deg,
+        #0077ff 70deg,
+        rgba(0, 229, 255, 0.14) 135deg,
+        var(--red) 195deg,
+        #ff6b88 265deg,
+        rgba(255, 23, 68, 0.14) 320deg,
+        var(--blue) 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: neonAngleSpin 7s linear infinite;
+      opacity: calc(0.78 * var(--neon-glow-strength));
+    }
+    @keyframes neonAngleSpin { from { --neon-angle: 0deg; } to { --neon-angle: 360deg; } }
+
+    .btn3d {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: linear-gradient(180deg, #1d3466 0%, #0b1631 100%);
+      color: var(--text); padding: 9px 14px; border-radius: 13px; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 800; white-space: nowrap;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 5px 0 #030712, 0 12px 24px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.24);
+      transition: transform 0.12s ease, box-shadow 0.16s ease, border-color 0.2s ease;
+    }
+    .btn3d:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn3d:hover:not(:disabled) { border-color: var(--blue); box-shadow: 0 5px 0 #030712, 0 0 24px rgba(0,229,255,0.52); }
+    .btn3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #030712, 0 4px 10px rgba(0,0,0,0.5); }
+    .btn3d-blue {
+      border-color: rgba(175, 246, 255, 0.85);
+      background: linear-gradient(180deg, #47ecff 0%, #00a8ff 52%, #0055e5 100%);
+      color: #02101e; text-shadow: 0 1px 0 rgba(255,255,255,0.45);
+      box-shadow: 0 5px 0 #002f75, 0 14px 30px rgba(0, 229, 255, 0.55);
+    }
+    .btn3d-red {
+      border-color: rgba(255, 150, 172, 0.85);
+      background: linear-gradient(180deg, #ff476e 0%, #ff1744 54%, #9c0022 100%);
+      color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.55);
+      box-shadow: 0 5px 0 #4d0011, 0 14px 30px rgba(255, 23, 68, 0.55);
+    }
+
+    select.btn3d { color-scheme: dark; background: linear-gradient(180deg, #162954 0%, #091329 100%); color: #f9fcff; }
+    select.btn3d option { background-color: #071024; color: #f9fcff; padding: 8px 12px; }
+    select.btn3d option:checked, select.btn3d option:hover { background-color: #004e92; color: #00e5ff; }
+
+    .fixed-top-stack {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+      backdrop-filter: blur(22px);
+      background: linear-gradient(180deg, rgba(3, 7, 19, 0.98), rgba(6, 12, 29, 0.96));
+      border-bottom: 1px solid rgba(0, 229, 255, 0.52);
+      box-shadow: 0 14px 44px rgba(0,0,0,0.88), 0 0 28px rgba(0,229,255,0.24), 0 0 28px rgba(255,23,68,0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .brand-strip {
+      max-width: 1640px; margin: 0 auto; padding: 6px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: padding 0.2s ease;
+    }
+    .fixed-top-stack.scrolled .brand-strip { padding: 4px 18px; }
+    .brand-strip-center { display: flex; align-items: center; gap: 10px; margin: 0 auto; }
+
+    .logo-wrap {
+      position: relative; width: 66px; height: 66px; flex-shrink: 0;
+      display: grid; place-items: center;
+      animation: logoFloat3D 4.8s ease-in-out infinite;
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+    .fixed-top-stack.scrolled .logo-wrap { width: 44px; height: 44px; }
+    .logo-ring-spin {
+      position: absolute; inset: 0; border-radius: 50%; padding: 3px;
+      background: conic-gradient(from 0deg, var(--blue), #0077ff, transparent 36%, var(--red), #ff5c7c, transparent 78%, var(--blue));
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.85), 0 0 26px rgba(255, 23, 68, 0.82);
+      animation: ringSpin 5.2s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .logo-pulse-halo {
+      position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(0,229,255,0.38) 38%, rgba(255,23,68,0.38) 72%, transparent 82%);
+      filter: blur(7px);
+      animation: neonPulse 2.4s ease-in-out infinite alternate;
+    }
+    .logo-core {
+      position: relative; z-index: 2; width: 60px; height: 60px; border-radius: 50%; overflow: hidden;
+      background: #040711; border: 1px solid rgba(255,255,255,0.38);
+      display: grid; place-items: center;
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+    .fixed-top-stack.scrolled .logo-core { width: 39px; height: 39px; }
+    .logo-core img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .logo-wrap:hover .logo-core img { transform: scale(1.14) rotate(-4deg); }
+    .logo-fallback {
+      width: 100%; height: 100%; display: grid; place-items: center;
+      font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 16px; color: #fff;
+      background: linear-gradient(135deg, var(--blue), #0b1631, var(--red));
+    }
+    @keyframes ringSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes neonPulse { 0% { opacity: 0.55; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.1); } }
+    @keyframes logoFloat3D {
+      0%, 100% { transform: perspective(500px) rotateY(-9deg) translateY(0); }
+      50% { transform: perspective(500px) rotateY(9deg) translateY(-3px); }
+    }
+
+    .logo-caption {
+      font-family: "Orbitron", "Vazirmatn", sans-serif; font-weight: 900; font-size: clamp(13px, 1.4vw, 17px); letter-spacing: 0.08em;
+      background: linear-gradient(90deg, var(--blue) 0%, #ffffff 50%, var(--red) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: textGlow 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes textGlow { 0% { filter: drop-shadow(0 0 6px rgba(0,229,255,0.45)); } 100% { filter: drop-shadow(0 0 15px rgba(255,23,68,0.72)); } }
+    .fixed-top-stack.scrolled .logo-sub { display: none; }
+
+    .topbar { max-width: 1640px; margin: 0 auto; padding: 8px 18px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-title {
+      font-weight: 900; font-size: clamp(14px, 1.4vw, 16.5px);
+      background: linear-gradient(90deg, #ffffff 0%, var(--blue) 48%, #ff5c7c 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap;
+    }
+    .xp-mini { width: 126px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; margin-top: 3px; }
+    .xp-mini-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--blue), var(--red)); transition: width 0.45s ease; }
+
+    .search-box { flex: 1; max-width: 540px; position: relative; }
+    .search-box input {
+      width: 100%; padding: 9px 14px; border-radius: 13px;
+      border: 1px solid rgba(0, 229, 255, 0.55); background: rgba(5, 11, 25, 0.96);
+      color: var(--text); font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--red); box-shadow: 0 0 22px rgba(0,229,255,0.45), 0 0 22px rgba(255,23,68,0.38); }
+    .search-results {
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+      background: #081126; border: 1px solid var(--blue); border-radius: 16px;
+      max-height: 390px; overflow-y: auto; display: none; z-index: 95;
+    }
+    .search-results.open { display: block; }
+    .search-item { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.07); cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+    .search-item:hover { background: linear-gradient(90deg, rgba(0,229,255,0.22), rgba(255,23,68,0.18)); }
+
+    .shell { position: relative; z-index: 1; display: grid; grid-template-columns: 310px 1fr; gap: 22px; max-width: 1640px; margin: 0 auto; padding: 18px 18px 128px; }
+    .sidebar {
+      background: var(--bg-elevated); backdrop-filter: blur(18px);
+      border-radius: var(--radius-lg); padding: 16px;
+      height: calc(100vh - var(--top-fixed-h) - var(--bottom-fixed-h) - 42px);
+      position: sticky; top: calc(var(--top-fixed-h) + 14px); overflow-y: auto;
+    }
+    .group-title {
+      font-size: 12.5px; font-weight: 800; color: #ff809a; margin: 16px 0 7px; padding: 6px 10px;
+      border-radius: 10px; background: linear-gradient(90deg, rgba(255,23,68,0.26), transparent); border-right: 3px solid var(--red);
+    }
+    .cat-btn {
+      width: 100%; text-align: right; background: rgba(255,255,255,0.025); border: 1px solid transparent;
+      color: var(--text-soft); padding: 10px 12px; border-radius: 12px; cursor: pointer;
+      font-family: inherit; font-size: 13.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;
+    }
+    .cat-btn:hover { background: rgba(0,229,255,0.15); color: #fff; border-color: rgba(0,229,255,0.42); transform: translateX(-4px); }
+    .cat-btn.active { background: linear-gradient(90deg, rgba(0,229,255,0.32), rgba(255,23,68,0.24)); border-color: var(--blue); color: #fff; font-weight: 800; }
+
+    .main-card { background: var(--bg-elevated); backdrop-filter: blur(18px); border-radius: 26px; padding: clamp(16px, 2vw, 26px); }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stat-3d {
+      position: relative; background: linear-gradient(155deg, rgba(22, 40, 82, 0.96), rgba(6, 12, 28, 0.99));
+      border-radius: 18px; padding: 15px 18px; overflow: hidden;
+      box-shadow: 0 8px 0 #02050e, 0 18px 32px rgba(0,0,0,0.65);
+    }
+    .stat-3d::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--red)); }
+    .stat-3d small { color: var(--muted); font-size: 12px; display: block; margin-bottom: 5px; }
+    .stat-3d strong { font-size: clamp(21px, 2.1vw, 27px); font-weight: 900; color: #fff; text-shadow: 0 0 20px rgba(0,229,255,0.75); }
+
+    .progress-strip {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+      padding: 10px 14px; border-radius: 14px; background: rgba(10, 20, 44, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.25); font-size: 12.5px;
+    }
+    .progress-bar { flex: 1; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .progress-bar > span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--red)); transition: width 0.35s ease; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .toolbar h1 { margin: 0; margin-left: auto; font-size: clamp(18px, 1.9vw, 23px); font-weight: 900; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; perspective: 1200px; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .card-3d {
+      position: relative; background: linear-gradient(160deg, var(--card), rgba(7, 13, 30, 0.99));
+      border-radius: 22px; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px; cursor: pointer;
+      box-shadow: var(--shadow-3d); animation: cardIn 0.45s cubic-bezier(.22,1,.36,1) both;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .card-3d:hover { transform: translateY(-4px); box-shadow: 0 14px 0 #02040c, 0 28px 54px rgba(0,0,0,0.9), 0 0 28px rgba(0,229,255,0.45), 0 0 28px rgba(255,23,68,0.35); }
+    .card-3d h3 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.58; }
+    .hook-3d { font-size: 13px; font-weight: 700; color: #ffa6b9; background: rgba(255, 23, 68, 0.18); border: 1px solid rgba(255, 23, 68, 0.46); border-radius: 12px; padding: 8px 12px; line-height: 1.65; }
+    .card-3d p { margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.82; }
+    .card-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; font-size: 12px; color: var(--blue); font-weight: 700; }
+
+    .fixed-footer {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 95;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(90deg, rgba(0, 36, 76, 0.94), rgba(5, 9, 22, 0.98), rgba(86, 0, 24, 0.94));
+      border-top: 1px solid rgba(0, 229, 255, 0.55);
+      padding: 7px 18px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 12px; color: var(--text-soft);
+    }
+    .footer-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      box-shadow: 0 0 12px var(--blue);
+      animation: neonPulse 1.8s ease-in-out infinite alternate;
+    }
+
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(0, 229, 255, 0.18); border: 1px solid rgba(0, 229, 255, 0.55); color: #a6f2ff; }
+    .chip.ok { background: rgba(46, 245, 163, 0.16); border-color: rgba(46, 245, 163, 0.5); color: var(--ok); }
+    .chip.red { background: rgba(255, 23, 68, 0.25); border-color: rgba(255, 23, 68, 0.65); color: #ffb8c7; }
+    .chip.tag-btn { cursor: pointer; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.22); color: #dce8ff; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 5, 14, 0.88); backdrop-filter: blur(12px); display: none; justify-content: center; align-items: center; padding: 18px; z-index: 120; }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(1020px, 100%); max-height: 90vh; overflow-y: auto;
+      background:
+        radial-gradient(620px 260px at 88% 0%, rgba(0, 229, 255, 0.18), transparent 60%),
+        radial-gradient(560px 260px at 12% 10%, rgba(255, 23, 68, 0.18), transparent 60%),
+        linear-gradient(165deg, #0f1e40, #050a19);
+      border-radius: 26px; padding: clamp(18px, 2.5vw, 28px); box-shadow: 0 32px 90px rgba(0,0,0,0.92);
+    }
+    .modal-mini-brand {
+      position: sticky; top: -28px; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; margin: -8px 0 14px; border-radius: 14px;
+      background: rgba(6, 12, 28, 0.96); border: 1px solid rgba(0, 229, 255, 0.35);
+      font-size: 12px; font-weight: 800; color: var(--blue);
+    }
+    .modal-mini-left { display: flex; align-items: center; gap: 8px; }
+    .modal-mini-brand img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--red); }
+
+    .garage-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .rider-card-3d {
+      border-radius: 20px; padding: 18px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(10, 20, 46, 0.96) 46%, rgba(255, 23, 68, 0.22));
+      box-shadow: 0 8px 0 #02050d, 0 20px 38px rgba(0,0,0,0.7);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .rider-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rider-avatar-3d {
+      width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+      font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 18px; color: #fff;
+      background: linear-gradient(135deg, var(--blue), #0c1938, var(--red));
+      box-shadow: 0 0 22px rgba(0,229,255,0.5), 0 0 22px rgba(255,23,68,0.45);
+    }
+    .garage-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .garage-kpi { border-radius: 16px; padding: 12px 14px; background: linear-gradient(160deg, rgba(16, 30, 62, 0.96), rgba(6, 12, 26, 0.99)); box-shadow: 0 6px 0 #02040c; }
+    .garage-kpi small { color: var(--muted); font-size: 11.5px; display: block; }
+    .garage-kpi strong { font-size: 18px; font-weight: 900; color: var(--blue); }
+
+    .profile-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+      padding: 6px; border-radius: 16px; background: rgba(5, 11, 25, 0.9);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+    }
+    .ptab-btn {
+      flex: 1; min-width: 120px; border: 1px solid transparent; border-radius: 12px;
+      padding: 9px 12px; font-family: inherit; font-size: 13px; font-weight: 800;
+      color: var(--muted); background: transparent; cursor: pointer;
+    }
+    .ptab-btn.active {
+      color: #fff; border-color: var(--blue);
+      background: linear-gradient(90deg, rgba(0,229,255,0.28), rgba(255,23,68,0.22));
+      box-shadow: 0 0 18px rgba(0,229,255,0.3);
+    }
+    .ptab-panel { display: none; }
+    .ptab-panel.active { display: block; }
+
+    .garage-form-grid { display: grid; grid-template-columns: repeat(3, minmax(170px, 1fr)); gap: 12px; }
+    .field-3d {
+      width: 100%; padding: 10px 13px; border-radius: 13px;
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      background: rgba(5, 11, 26, 0.96); color: #fff;
+      font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    .field-3d:focus { border-color: var(--red); box-shadow: 0 0 18px rgba(0,229,255,0.35), 0 0 16px rgba(255,23,68,0.3); }
+
+    .service-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+    .svc-meter-card { border-radius: 16px; padding: 13px 14px; background: linear-gradient(160deg, rgba(16, 30, 62, 0.95), rgba(6, 12, 26, 0.99)); box-shadow: 0 6px 0 #02040c; }
+    .svc-meter-card strong { display: block; font-size: 13.5px; color: #fff; }
+    .svc-meter-card small { display: block; color: var(--blue); font-size: 11.5px; margin: 4px 0 8px; }
+
+    .sec-head { color: var(--blue); font-size: 15px; font-weight: 900; margin: 18px 0 8px; }
+    .box { background: rgba(15, 28, 58, 0.94); border-radius: 15px; padding: 14px 16px; margin: 10px 0; border-right: 4px solid var(--blue); line-height: 1.9; color: var(--text-soft); font-size: 14.5px; }
+    .box strong { color: #fff; }
+    .box.warn { border-right-color: var(--red); background: rgba(255,23,68,0.16); }
+    .box.ok { border-right-color: var(--ok); background: rgba(46,245,163,0.1); }
+    .tips-list { margin: 8px 0 0; padding-right: 20px; line-height: 1.95; color: var(--text-soft); }
+
+    details.faq-item { background: rgba(14, 27, 56, 0.94); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 14px; margin: 8px 0; overflow: hidden; }
+    details.faq-item summary { list-style: none; cursor: pointer; padding: 12px 16px; font-weight: 800; color: #fff; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item[open] { border-color: var(--red); }
+    details.faq-item .faq-ans { padding: 10px 16px 14px; color: var(--text-soft); line-height: 1.85; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
+    .rel-card {
+      text-align: right; background: rgba(18, 32, 66, 0.96); border: 1px solid rgba(0, 229, 255, 0.42);
+      border-radius: 14px; padding: 12px 14px; cursor: pointer; color: #fff; font-family: inherit;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .rel-card:hover { transform: translateY(-2px); border-color: var(--red); }
+    .rel-card small { color: var(--blue); font-size: 11px; }
+
+    .modal-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+      justify-content: space-between; align-items: center;
+      padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .quiz-opt {
+      width: 100%; text-align: right; margin: 7px 0; padding: 11px 14px;
+      border-radius: 13px; border: 1px solid rgba(0,229,255,0.38);
+      background: linear-gradient(90deg, rgba(14,27,56,0.96), rgba(9,16,35,0.98));
+      color: #fff; font-family: inherit; font-weight: 700; cursor: pointer;
+    }
+    .quiz-opt.correct { border-color: var(--ok); background: rgba(46,245,163,0.2); }
+    .quiz-opt.wrong { border-color: var(--red); background: rgba(255,23,68,0.26); }
+
+    .bottom-nav { display: none; position: fixed; bottom: var(--bottom-fixed-h); left: 0; right: 0; background: rgba(3, 7, 18, 0.98); backdrop-filter: blur(18px); border-top: 1px solid rgba(0, 229, 255, 0.48); z-index: 92; padding: 8px; justify-content: space-around; }
+    .bottom-nav button { background: transparent; border: none; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .bottom-nav button.active { color: var(--blue); }
+
+    @media (max-width: 960px) {
+      .logo-wrap { width: 52px; height: 52px; }
+      .logo-core { width: 46px; height: 46px; }
+      .topbar { flex-wrap: wrap; padding: 7px 12px; gap: 7px; }
+      .search-box { order: 3; flex-basis: 100%; max-width: 100%; }
+      .xp-mini { width: 92px; }
+      .shell { grid-template-columns: 1fr; padding: 12px 10px 136px; gap: 12px; }
+      .sidebar { display: none; position: fixed; inset: var(--top-fixed-h) 10px calc(var(--bottom-fixed-h) + 52px); height: auto; z-index: 96; }
+      .sidebar.open { display: block; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .garage-hero, .garage-form-grid, .service-cards-grid { grid-template-columns: 1fr; }
+      .bottom-nav { display: flex; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal { border-radius: 26px 26px 0 0; max-height: 92vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"><div class="orb blue"></div><div class="orb red"></div></div>
+
+  <div class="fixed-top-stack" id="fixedTopStack">
+    <div class="brand-strip">
+      <div class="brand-strip-center">
+        <div class="logo-wrap" title="VIRAZHINO WIKI">
+          <div class="logo-pulse-halo"></div>
+          <div class="logo-ring-spin"></div>
+          <div class="logo-core" id="logoRing">
+            <img id="logoImg" alt="لوگوی ویراژینو" />
+          </div>
+        </div>
+        <div>
+          <div class="logo-caption">VIRAZHINO WIKI</div>
+          <small class="logo-sub" style="color:var(--text-soft);font-size:11px;display:block;">دانشنامه 3D نئونی موتورسواری</small>
+        </div>
+      </div>
+      <button class="btn3d" id="neonBoostBtn" style="padding:6px 10px;font-size:11px;" title="تقویت هاله نئونی">⚡ نئون+</button>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <div class="brand-title">دانشنامه ویراژینو 3D</div>
+          <small id="riderBadge" style="color:var(--text-soft);font-size:11.5px;display:block;">مهمان • 0 XP</small>
+          <div class="xp-mini"><div class="xp-mini-fill" id="xpFill"></div></div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="جستجوی هوشمند (فارسی، عربی، انگلیسی • Ctrl+K)..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn3d" id="goHomeTopBtn" title="بازگشت به خانه">🏠 خانه</button>
+        <button class="btn3d" id="randomItemBtn" title="مدخل شانسی">🎲 شانسی</button>
+        <button class="btn3d btn3d-blue" id="openProfileBtn">پروفایل و گاراژ</button>
+      </div>
+    </header>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar neon-box" id="sidebar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:var(--blue);font-size:14.5px;">دسته‌بندی‌ها (۲۴)</strong>
+        <button class="btn3d" id="resetFilterBtn" style="padding:6px 12px;font-size:11.5px;">ریست</button>
+      </div>
+      <div id="categoriesTree"></div>
+    </aside>
+
+    <main class="main-card neon-box">
+      <section class="hero-stats" aria-label="آمار دانشنامه">
+        <div class="stat-3d neon-box"><small>هدف دانشنامه</small><strong class="num-font" id="targetCount">24,000</strong></div>
+        <div class="stat-3d neon-box"><small>ایندکس‌شده</small><strong class="num-font" id="indexedCount">0</strong></div>
+        <div class="stat-3d neon-box"><small>خوانده‌شده</small><strong class="num-font" id="readCount">0</strong></div>
+        <div class="stat-3d neon-box"><small>ذخیره‌شده</small><strong class="num-font" id="favCount">0</strong></div>
+      </section>
+
+      <div class="progress-strip" aria-label="پیشرفت مطالعه دسته فعلی">
+        <span id="catProgressLabel">پیشرفت دسته: ۰٪</span>
+        <div class="progress-bar"><span id="catProgressFill"></span></div>
+      </div>
+
+      <div class="toolbar">
+        <h1 id="currentCatTitle">در حال بارگذاری...</h1>
+        <select id="levelFilter" class="btn3d" aria-label="فیلتر سطح">
+          <option value="all">همه سطوح</option>
+          <option value="beginner">مبتدی</option>
+          <option value="intermediate">متوسط</option>
+          <option value="pro">حرفه‌ای</option>
+        </select>
+        <select id="sortFilter" class="btn3d" aria-label="مرتب‌سازی">
+          <option value="default">مرتب‌سازی: پیش‌فرض</option>
+          <option value="faq">بیشترین پرسش</option>
+          <option value="title">حروف الفبا</option>
+        </select>
+        <button class="btn3d" id="onlyUnreadBtn">خوانده‌نشده‌ها</button>
+        <button class="btn3d" id="onlyNotesBtn">یادداشت‌دارها</button>
+        <button class="btn3d btn3d-red" id="onlyFavBtn">فقط ذخیره‌ها</button>
+      </div>
+
+      <section id="itemsGrid" class="grid" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Rich Item Modal -->
+  <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true">
+    <article class="modal neon-box" id="itemModalBox">
+      <div class="modal-mini-brand">
+        <div class="modal-mini-left">
+          <img id="modalLogoImg" alt="ویراژینو" />
+          <span>VIRAZHINO 3D WIKI</span>
+        </div>
+        <button class="btn3d" id="closeItemModal" style="padding:5px 11px;font-size:12px;" title="بستن">✕</button>
+      </div>
+
+      <div>
+        <div class="chips" id="mChips"></div>
+        <h2 id="mTitle" style="margin:10px 0 4px;font-size:clamp(19px,2vw,25px);font-weight:900;color:#fff;line-height:1.5;"></h2>
+        <small id="mEn" class="num-font" style="color:var(--blue);font-size:12.5px;"></small>
+      </div>
+
+      <div id="mHook" class="hook-3d" style="margin-top:14px;display:none;"></div>
+      <div class="box ok" id="mFactWrap" style="display:none;"><strong>داده سریع / آمار:</strong> <span id="mFact"></span></div>
+      <div class="box" id="mSummary"></div>
+
+      <div class="sec-head">توضیح جامع و فنی</div>
+      <div id="mFullText" style="line-height:2.05;font-size:15px;color:#edf3ff;white-space:pre-line;"></div>
+
+      <div class="box" id="mExampleWrap" style="display:none;"><strong>مثال واقعی در سواری:</strong> <span id="mExample"></span></div>
+
+      <div id="mTipsWrap" style="display:none;">
+        <div class="sec-head">نکات طلایی و کاربردی</div>
+        <div class="box ok" id="mTipsContainer"></div>
+      </div>
+
+      <div class="box warn" id="mWarnWrap" style="display:none;"><strong>هشدار ایمنی و خطای رایج:</strong> <span id="mWarn"></span></div>
+      <div id="mSpecs" class="num-font" style="color:var(--blue);font-size:13px;margin:10px 0;"></div>
+      <div id="mTagsWrap" style="display:none;margin:12px 0;">
+        <div class="sec-head" style="margin-top:8px;">کلمات کلیدی (برای جست‌وجو کلیک کنید)</div>
+        <div class="chips" id="mTags"></div>
+      </div>
+
+      <div id="mFaqWrap" style="display:none;">
+        <div class="sec-head">پرسش‌ها و سوالات پرتکرار</div>
+        <div id="mFaq"></div>
+      </div>
+
+      <div id="mRelatedWrap" style="display:none;">
+        <div class="sec-head">مرتبط با این موضوع</div>
+        <div id="mRelated" class="related-grid"></div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <label for="mNote" style="display:block;font-size:13.5px;font-weight:800;margin-bottom:6px;color:var(--blue);">یادداشت خصوصی من برای این مطلب:</label>
+        <textarea id="mNote" rows="2" class="field-3d" placeholder="مثلاً: کد لنت یا نظر مکانیک..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn3d" id="backHomeModalBtn">بازگشت به صفحه اصلی</button>
+          <button class="btn3d btn3d-blue" id="toggleReadBtn">ثبت مطالعه (+10 XP)</button>
+          <button class="btn3d" id="toggleFavBtn">ذخیره</button>
+          <button class="btn3d" id="copyLinkBtn">کپی لینک مستقیم</button>
+          <a class="btn3d" id="mAskBtn" href="https://virazhino.ir" target="_blank" rel="noopener">سؤال / گزارش</a>
+          <a class="btn3d btn3d-red" id="mShopLink" href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه ویراژینو</a>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn3d" id="prevItemBtn">‹ قبلی</button>
+          <button class="btn3d" id="nextItemBtn">بعدی ›</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 3D Profile & Garage Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true">
+    <div class="modal neon-box">
+      <div class="modal-mini-brand">
+        <div class="modal-mini-left">
+          <img id="profileLogoImg" alt="ویراژینو" />
+          <span>VIRAZHINO 3D GARAGE</span>
+        </div>
+        <button class="btn3d" id="closeProfileModal" style="padding:5px 11px;font-size:12px;" title="بستن">✕</button>
+      </div>
+
+      <div class="garage-hero">
+        <div class="rider-card-3d neon-box">
+          <div class="rider-card-top">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="rider-avatar-3d">VZ</div>
+              <div>
+                <h2 id="pHeroName" style="margin:0;font-size:19px;font-weight:900;color:#fff;">رایدر ویراژینو</h2>
+                <small id="pHeroBike" style="color:var(--blue);font-size:12.5px;">موتور ثبت‌نشده • آماده سواری</small>
+              </div>
+            </div>
+            <span class="chip red" id="pRankChip">تازه‌نفس</span>
+          </div>
+          <div class="progress-bar"><span id="pXpBar"></span></div>
+          <small id="pStatsText" style="color:var(--text-soft);"></small>
+        </div>
+
+        <div class="garage-kpis">
+          <div class="garage-kpi neon-box"><small>کیلومتر فعلی</small><strong class="num-font" id="pKpiKm">0</strong></div>
+          <div class="garage-kpi neon-box"><small>امتیاز XP</small><strong class="num-font" id="pKpiXp">0</strong></div>
+          <div class="garage-kpi neon-box"><small>خوانده‌شده</small><strong class="num-font" id="pKpiRead">0</strong></div>
+          <div class="garage-kpi neon-box"><small>ذخیره‌شده</small><strong class="num-font" id="pKpiFav">0</strong></div>
+        </div>
+      </div>
+
+      <div class="profile-tabs" role="tablist">
+        <button class="ptab-btn active" data-ptab="garage">گاراژ و سرویس</button>
+        <button class="ptab-btn" data-ptab="quiz">کوئیز و چالش</button>
+        <button class="ptab-btn" data-ptab="notes">یادداشت‌ها و بکاپ</button>
+      </div>
+
+      <div class="ptab-panel active" id="ptab-garage">
+        <div class="garage-form-grid">
+          <div><label style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px;">نام رایدر</label><input id="pName" class="field-3d" /></div>
+          <div><label style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px;">موتور من (گاراژ)</label><input id="pBike" class="field-3d" placeholder="MT-25 / CB1300" /></div>
+          <div><label style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px;">کیلومتر فعلی</label><input id="pKm" type="number" class="field-3d num-font" placeholder="15000" /></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          <button class="btn3d btn3d-blue" id="saveProfileBtn">ذخیره پروفایل</button>
+          <button class="btn3d" id="exportProfileBtn">دانلود بکاپ JSON</button>
+          <label class="btn3d" style="cursor:pointer;">بازیابی بکاپ <input id="importProfileInput" type="file" accept=".json" hidden /></label>
+        </div>
+
+        <div class="service-cards-grid" id="svcMeters"></div>
+
+        <div class="sec-head">ثبت سرویس در دفترچه گاراژ</div>
+        <div style="display:grid;grid-template-columns:2fr 1fr auto;gap:8px;align-items:center;">
+          <input id="svcTitle" class="field-3d" placeholder="مثلاً: تعویض روغن موتور یا لنت جلو" />
+          <input id="svcKm" type="number" class="field-3d num-font" placeholder="کیلومتر" />
+          <button class="btn3d btn3d-blue" id="addSvcBtn">ثبت</button>
+        </div>
+        <div id="svcList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="ptab-panel" id="ptab-quiz">
+        <div class="box" id="quizBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="color:var(--blue);">کوئیز سریع موتورسواری (+15 XP)</strong>
+            <span class="chip" id="quizCounter">سؤال ۱ از ۳</span>
+          </div>
+          <div id="quizQuestion" style="font-weight:800;color:#fff;margin-bottom:10px;"></div>
+          <div id="quizOptions"></div>
+          <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+            <button class="btn3d btn3d-red" id="nextQuizBtn">سؤال بعدی ›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ptab-panel" id="ptab-notes">
+        <div class="sec-head" style="margin-top:0;">یادداشت‌های ذخیره‌شده من</div>
+        <div id="notesList"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn3d btn3d-blue" id="backHomeProfileBtn">بازگشت به صفحه اصلی</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="active" id="navHome">خانه</button>
+    <button id="navCats">دسته‌ها</button>
+    <button id="navSearch">جستجو</button>
+    <button id="navProfile">پروفایل</button>
+  </nav>
+
+  <footer class="fixed-footer" id="fixedFooter" aria-label="نوار ثابت پایین">
+    <span class="footer-dot"></span>
+    <span>VIRAZHINO 3D WIKI</span>
+    <span>•</span>
+    <span>نئون آبی و قرمز موتورسواری</span>
+  </footer>
+
+  <script>
+    const LOGO_SRC = 'virazhino-logo.jpg';
+    const LEVEL_META = {
+      beginner: { label: 'مبتدی', cls: 'ok' },
+      intermediate: { label: 'متوسط', cls: '' },
+      pro: { label: 'حرفه‌ای', cls: 'red' }
+    };
+
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function levelBadge(lvl) {
+      const m = LEVEL_META[lvl] || { label: lvl || 'مبتدی', cls: 'ok' };
+      return `<span class="chip ${m.cls}">${escapeHtml(m.label)}</span>`;
+    }
+
+    function syncFixedBars() {
+      const stack = document.getElementById('fixedTopStack');
+      const footer = document.getElementById('fixedFooter');
+      if (stack) document.documentElement.style.setProperty('--top-fixed-h', `${Math.ceil(stack.getBoundingClientRect().height)}px`);
+      if (footer) document.documentElement.style.setProperty('--bottom-fixed-h', `${Math.ceil(footer.getBoundingClientRect().height)}px`);
+    }
+    window.addEventListener('resize', syncFixedBars);
+
+    window.addEventListener('scroll', () => {
+      const stack = document.getElementById('fixedTopStack');
+      if (!stack) return;
+      stack.classList.toggle('scrolled', window.scrollY > 40);
+      syncFixedBars();
+    }, { passive: true });
+
+    function bindLogo() {
+      const v = `?v=${Date.now()}`;
+      const finalSrc = `${LOGO_SRC}${v}`;
+      ['logoImg', 'modalLogoImg', 'profileLogoImg'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = finalSrc;
+      });
+      const logoImg = document.getElementById('logoImg');
+      logoImg.onerror = () => {
+        logoImg.style.display = 'none';
+        const ring = document.getElementById('logoRing');
+        if (ring && !ring.querySelector('.logo-fallback')) {
+          const d = document.createElement('div');
+          d.className = 'logo-fallback';
+          d.textContent = 'VZ';
+          ring.appendChild(d);
+        }
+      };
+    }
+    bindLogo();
+    syncFixedBars();
+
+    const PROFILE_KEY = 'virazhino_wiki_profile_v1';
+    const BASE_TITLE = 'دانشنامه جامع موتورسواری ویراژینو | ViraZhino 3D Wiki';
+    const defaultProfile = () => ({ name: 'رایدر ویراژینو', bike: '', km: 0, xp: 0, readIds: [], favIds: [], notes: {}, services: [], quizAnswered: [] });
+
+    function loadProfile() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null') || {};
+        return {
+          ...defaultProfile(),
+          ...raw,
+          services: Array.isArray(raw.services) ? raw.services : [],
+          quizAnswered: Array.isArray(raw.quizAnswered) ? raw.quizAnswered : []
+        };
+      } catch { return defaultProfile(); }
+    }
+
+    let profile = loadProfile();
+    let manifest = null, searchIndex = [], currentCat = null, currentItems = [], activeItem = null, quizIdx = 0;
+    let onlyFav = false, onlyUnread = false, onlyNotes = false;
+
+    function saveProfile() { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); renderStats(); updateServiceMeters(); updateCategoryProgress(); }
+
+    function updateCategoryProgress() {
+      const label = document.getElementById('catProgressLabel');
+      const fill = document.getElementById('catProgressFill');
+      if (!label || !fill) return;
+      if (!currentItems.length) { label.textContent = 'پیشرفت دسته: ۰٪'; fill.style.width = '0%'; return; }
+      const done = currentItems.filter(it => profile.readIds.includes(it.id)).length;
+      const pct = Math.round((done / currentItems.length) * 100);
+      label.textContent = `پیشرفت دسته: ${pct}٪ (${done} از ${currentItems.length})`;
+      fill.style.width = `${pct}%`;
+    }
+
+    function updateServiceMeters() {
+      const meters = document.getElementById('svcMeters');
+      if (!meters) return;
+      const km = Number(profile.km || 0);
+      const specs = [
+        { title: 'روغن موتور', interval: 3000 },
+        { title: 'زنجیر و آچارکشی', interval: 1000 },
+        { title: 'بازرسی لنت ترمز', interval: 5000 }
+      ];
+      meters.innerHTML = specs.map(s => {
+        const rem = km ? (s.interval - (km % s.interval)) : s.interval;
+        const pct = Math.max(8, Math.min(100, Math.round(((s.interval - rem) / s.interval) * 100)));
+        return `
+          <div class="svc-meter-card neon-box">
+            <strong>${s.title}</strong>
+            <small class="num-font">${km ? `${rem.toLocaleString()} km تا سرویس` : `بازه: ${s.interval.toLocaleString()} km`}</small>
+            <div class="progress-bar"><span style="width:${pct}%"></span></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const QUIZZES = [
+      { q: 'در ترمزگیری اضطراری روی سطح لغزنده، وظیفه اصلی ABS چیست؟', options: ['قفل کردن کامل چرخ برای توقف سریع‌تر', 'جلوگیری از قفل شدن چرخ و حفظ فرمان‌پذیری', 'افزایش گشتاور موتور در دور پایین'], answer: 1 },
+      { q: 'چه زمانی یک لنت ارزان بیشترین آسیب را به دیسک می‌زند؟', options: ['وقتی گوشت لنت تمام شود و پایه فلزی به دیسک برسد', 'وقتی در هوای خنک استفاده شود', 'وقتی دیسک نو باشد'], answer: 0 },
+      { q: 'کدام ویژگی بیشتر روی شتاب اولیه از پشت چراغ قرمز اثر دارد؟', options: ['گشتاور (Torque) در دور پایین و میانه', 'رنگ فلاپ موتور', 'حجم باک بنزین'], answer: 0 }
+    ];
+
+    function renderQuiz() {
+      const qEl = document.getElementById('quizQuestion');
+      const optsEl = document.getElementById('quizOptions');
+      const counterEl = document.getElementById('quizCounter');
+      if (!qEl || !optsEl) return;
+      const item = QUIZZES[quizIdx % QUIZZES.length];
+      if (counterEl) counterEl.textContent = `سؤال ${(quizIdx % QUIZZES.length) + 1} از ${QUIZZES.length}`;
+      qEl.textContent = item.q;
+      optsEl.innerHTML = '';
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          optsEl.querySelectorAll('.quiz-opt').forEach((b, i) => {
+            b.classList.remove('correct', 'wrong');
+            if (i === item.answer) b.classList.add('correct');
+            else if (i === idx) b.classList.add('wrong');
+          });
+          if (idx === item.answer && !profile.quizAnswered.includes(quizIdx)) {
+            profile.quizAnswered.push(quizIdx);
+            profile.xp += 15;
+            saveProfile();
+            alert('آفرین! پاسخ درست بود؛ ۱۵ XP اضافه شد.');
+          }
+        };
+        optsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('nextQuizBtn').onclick = () => { quizIdx = (quizIdx + 1) % QUIZZES.length; renderQuiz(); };
+
+    document.querySelectorAll('.ptab-btn').forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.dataset.ptab;
+        document.querySelectorAll('.ptab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.ptab-panel').forEach(p => p.classList.toggle('active', p.id === `ptab-${target}`));
+      };
+    });
+
+    function normalizeSearch(text) {
+      if (!text) return '';
+      return String(text).toLowerCase()
+        .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه').replace(/أ|إ|آ/g, 'ا')
+        .replace(/[\u200c\u200d\u200e\u200f]/g, ' ')
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/[\u064B-\u065F]/g, '').replace(/[^\w\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function updateSeoForItem(it) {
+      const schemaEl = document.getElementById('schemaJsonLd');
+      if (!schemaEl) return;
+      if (!it) {
+        document.title = BASE_TITLE;
+        schemaEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'دانشنامه جامع موتورسواری ویراژینو', url: location.origin + location.pathname, inLanguage: 'fa-IR' });
+        return;
+      }
+      document.title = `${it.title} | دانشنامه ویراژینو`;
+      const graph = [{ '@type': 'TechArticle', headline: it.title, description: it.summary || '', inLanguage: 'fa-IR', keywords: (it.tags || []).join(', ') }];
+      if (Array.isArray(it.faq) && it.faq.length) {
+        graph.push({ '@type': 'FAQPage', mainEntity: it.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+      }
+      schemaEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+      history.replaceState(null, '', `#item=${encodeURIComponent(it.id)}`);
+    }
+
+    function animateCount(el, target) {
+      if (!el) return;
+      const end = Number(target) || 0, t0 = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / 550);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function renderStats() {
+      const rank = profile.xp >= 300 ? 'استاد فنی' : profile.xp >= 100 ? 'هم‌سفر حرفه‌ای' : 'تازه‌نفس';
+      const xpPct = Math.max(profile.xp > 0 ? 8 : 0, Math.min(100, (profile.xp % 300) / 3));
+      document.getElementById('riderBadge').textContent = `${profile.name} • ${profile.xp} XP (${rank})`;
+      document.getElementById('xpFill').style.width = `${xpPct}%`;
+      document.getElementById('readCount').textContent = profile.readIds.length.toLocaleString();
+      document.getElementById('favCount').textContent = profile.favIds.length.toLocaleString();
+      document.getElementById('indexedCount').textContent = searchIndex.length.toLocaleString();
+
+      document.getElementById('pHeroName').textContent = profile.name;
+      document.getElementById('pHeroBike').textContent = profile.bike ? `موتور: ${profile.bike}` : 'موتور ثبت‌نشده • آماده سواری';
+      document.getElementById('pRankChip').textContent = rank;
+      document.getElementById('pXpBar').style.width = `${xpPct}%`;
+      document.getElementById('pStatsText').textContent = `${profile.xp} XP — رتبه: ${rank} — خوانده‌شده: ${profile.readIds.length}`;
+      document.getElementById('pKpiKm').textContent = Number(profile.km || 0).toLocaleString();
+      document.getElementById('pKpiXp').textContent = Number(profile.xp || 0).toLocaleString();
+      document.getElementById('pKpiRead').textContent = profile.readIds.length.toLocaleString();
+      document.getElementById('pKpiFav').textContent = profile.favIds.length.toLocaleString();
+    }
+
+    function renderCategories() {
+      const tree = document.getElementById('categoriesTree');
+      if (!tree || !manifest) return;
+      tree.innerHTML = '';
+      for (const grp of (manifest.groups || [])) {
+        const gTitle = document.createElement('div');
+        gTitle.className = 'group-title'; gTitle.textContent = grp.title;
+        tree.appendChild(gTitle);
+        for (const cat of (manifest.categories || []).filter(c => c.group === grp.id)) {
+          const btn = document.createElement('button');
+          btn.className = 'cat-btn' + (currentCat && currentCat.id === cat.id ? ' active' : '');
+          btn.innerHTML = `<span>${escapeHtml(cat.title)}</span><small style="color:var(--blue)">›</small>`;
+          btn.onclick = () => { selectCategory(cat); document.getElementById('sidebar').classList.remove('open'); };
+          tree.appendChild(btn);
+        }
+      }
+    }
+
+    async function tryFetchJson(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function selectCategory(cat) {
+      currentCat = cat; renderCategories();
+      const titleEl = document.getElementById('currentCatTitle');
+      const grid = document.getElementById('itemsGrid');
+      if (titleEl) titleEl.textContent = cat.title;
+      if (grid) grid.innerHTML = '<div class="box">در حال بارگذاری شاردها...</div>';
+
+      const loaded = [];
+      const baseDir = (cat.dir || `data/${cat.id}`).replace(/\/+$/, '');
+      for (let i = 1; i <= 10; i++) {
+        try {
+          const part = await tryFetchJson(`${baseDir}/${cat.id}-${String(i).padStart(2, '0')}.json`);
+          if (Array.isArray(part)) loaded.push(...part);
+        } catch { if (i === 1) break; }
+      }
+      currentItems = loaded;
+      updateCategoryProgress();
+      renderGrid();
+    }
+
+    function getFilteredList() {
+      const level = document.getElementById('levelFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+      const list = currentItems.filter(it => {
+        if (level !== 'all' && it.level !== level) return false;
+        if (onlyFav && !profile.favIds.includes(it.id)) return false;
+        if (onlyUnread && profile.readIds.includes(it.id)) return false;
+        if (onlyNotes && !(profile.notes[it.id] || '').trim()) return false;
+        return true;
+      });
+      if (sort === 'faq') list.sort((a, b) => (b.faq?.length || 0) - (a.faq?.length || 0));
+      if (sort === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'fa'));
+      return list;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('itemsGrid');
+      if (!grid) return;
+      const list = getFilteredList();
+      if (!list.length) { grid.innerHTML = '<div class="box">هنوز مدخلی در این دسته یا فیلتر ثبت نشده است.</div>'; return; }
+      grid.innerHTML = '';
+      list.forEach((it, idx) => {
+        const isRead = profile.readIds.includes(it.id);
+        const hasNote = Boolean((profile.notes[it.id] || '').trim());
+        const card = document.createElement('div');
+        card.className = 'card-3d neon-box'; card.style.animationDelay = `${Math.min(idx * 55, 380)}ms`;
+        card.innerHTML = `
+          <div class="chips">
+            ${levelBadge(it.level || 'beginner')}
+            ${isRead ? '<span class="chip ok">خوانده‌شده</span>' : '<span class="chip red">ویژه</span>'}
+            ${hasNote ? '<span class="chip">یادداشت</span>' : ''}
+            ${Array.isArray(it.faq) && it.faq.length ? `<span class="chip">${it.faq.length} سوال</span>` : ''}
+          </div>
+          <h3>${escapeHtml(it.title)}</h3>
+          ${it.hook ? `<div class="hook-3d">⚡ ${escapeHtml(it.hook)}</div>` : ''}
+          <p>${escapeHtml(it.summary || '')}</p>
+          <div class="card-foot"><span>مشاهده کامل + پرسش و مرتبط‌ها</span><span style="color:var(--red);">‹</span></div>
+        `;
+        card.onclick = () => openItem(it);
+        grid.appendChild(card);
+      });
+    }
+
+    async function findItemById(id) {
+      const inCurrent = currentItems.find(x => x.id === id);
+      if (inCurrent) return inCurrent;
+      const hit = searchIndex.find(x => x.id === id);
+      if (!hit || !hit.f) return null;
+      try { const shard = await tryFetchJson(hit.f); return Array.isArray(shard) ? (shard.find(x => x.id === id) || null) : null; }
+      catch { return null; }
+    }
+
+    async function openById(id) {
+      const found = await findItemById(id);
+      if (found) { openItem(found); document.getElementById('itemModalBox').scrollTo({ top: 0, behavior: 'smooth' }); }
+    }
+
+    function openItem(it) {
+      activeItem = it; updateSeoForItem(it);
+      document.getElementById('mTitle').textContent = it.title;
+      document.getElementById('mEn').textContent = it.en || '';
+      const hookEl = document.getElementById('mHook');
+      hookEl.style.display = it.hook ? 'block' : 'none';
+      hookEl.textContent = it.hook ? `⚡ ${it.hook}` : '';
+      document.getElementById('mSummary').textContent = it.summary || '';
+      document.getElementById('mFullText').textContent = it.fullText || '';
+      document.getElementById('mSpecs').textContent = it.specs ? `SPECS: ${it.specs}` : '';
+      document.getElementById('mShopLink').href = it.shopLink || manifest?.site?.domain || 'https://virazhino.ir';
+      document.getElementById('mNote').value = profile.notes[it.id] || '';
+
+      const toggleBox = (wrapId, textId, val) => {
+        const wrap = document.getElementById(wrapId);
+        if (val) { wrap.style.display = 'block'; document.getElementById(textId).textContent = val; } else wrap.style.display = 'none';
+      };
+      toggleBox('mFactWrap', 'mFact', it.factCard);
+      toggleBox('mExampleWrap', 'mExample', it.example);
+      toggleBox('mWarnWrap', 'mWarn', it.warning);
+
+      const tipsWrap = document.getElementById('mTipsWrap');
+      const tipsContainer = document.getElementById('mTipsContainer');
+      if (Array.isArray(it.tips) && it.tips.length) {
+        tipsWrap.style.display = 'block';
+        tipsContainer.innerHTML = `<ul class="tips-list">${it.tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`;
+      } else if (it.tips) { tipsWrap.style.display = 'block'; tipsContainer.textContent = it.tips; } else tipsWrap.style.display = 'none';
+
+      const tagsWrap = document.getElementById('mTagsWrap');
+      const tagsBox = document.getElementById('mTags');
+      if (Array.isArray(it.tags) && it.tags.length) {
+        tagsWrap.style.display = 'block'; tagsBox.innerHTML = '';
+        for (const tg of it.tags) {
+          const tb = document.createElement('button'); tb.className = 'chip tag-btn'; tb.textContent = `#${tg}`;
+          tb.onclick = () => { closeItemModal(); searchInput.value = tg; searchInput.dispatchEvent(new Event('input')); searchInput.focus(); };
+          tagsBox.appendChild(tb);
+        }
+      } else tagsWrap.style.display = 'none';
+
+      const faqWrap = document.getElementById('mFaqWrap');
+      const faqBox = document.getElementById('mFaq');
+      if (Array.isArray(it.faq) && it.faq.length) {
+        faqWrap.style.display = 'block';
+        faqBox.innerHTML = it.faq.map((f, i) => `<details class="faq-item" ${i === 0 ? 'open' : ''}><summary><span>؟ ${escapeHtml(f.q)}</span><span style="color:var(--blue)">▾</span></summary><div class="faq-ans">${escapeHtml(f.a)}</div></details>`).join('');
+      } else faqWrap.style.display = 'none';
+
+      const relWrap = document.getElementById('mRelatedWrap');
+      const relBox = document.getElementById('mRelated');
+      if (Array.isArray(it.relatedIds) && it.relatedIds.length) {
+        const cards = it.relatedIds.map(rid => {
+          const meta = searchIndex.find(s => s.id === rid) || currentItems.find(x => x.id === rid);
+          const lbl = LEVEL_META[meta?.l || meta?.level]?.label || (meta?.l || meta?.level || '');
+          return { rid, title: meta ? (meta.t || meta.title) : rid, cat: meta ? (meta.c || meta.category || 'مرتبط') : 'مرتبط', lvl: lbl };
+        });
+        relWrap.style.display = 'block'; relBox.innerHTML = '';
+        for (const c of cards) {
+          const btn = document.createElement('button'); btn.className = 'rel-card';
+          btn.innerHTML = `<small>${escapeHtml(c.cat)}${c.lvl ? ` • ${escapeHtml(c.lvl)}` : ''}</small><strong>${escapeHtml(c.title)}</strong>`;
+          btn.onclick = () => openById(c.rid); relBox.appendChild(btn);
+        }
+      } else relWrap.style.display = 'none';
+
+      const chips = document.getElementById('mChips');
+      chips.innerHTML = levelBadge(it.level || 'beginner');
+      if (profile.readIds.includes(it.id)) chips.innerHTML += `<span class="chip ok">خوانده‌شده</span>`;
+      if (profile.favIds.includes(it.id)) chips.innerHTML += `<span class="chip red">ذخیره‌شده</span>`;
+
+      const list = getFilteredList(), idx = list.findIndex(x => x.id === it.id);
+      document.getElementById('prevItemBtn').disabled = idx <= 0;
+      document.getElementById('nextItemBtn').disabled = idx < 0 || idx >= list.length - 1;
+      document.getElementById('itemModal').classList.add('open');
+    }
+
+    document.getElementById('prevItemBtn').onclick = () => { const list = getFilteredList(), idx = list.findIndex(x => x.id === activeItem?.id); if (idx > 0) openItem(list[idx - 1]); };
+    document.getElementById('nextItemBtn').onclick = () => { const list = getFilteredList(), idx = list.findIndex(x => x.id === activeItem?.id); if (idx >= 0 && idx < list.length - 1) openItem(list[idx + 1]); };
+
+    function goHomeClean() {
+      document.getElementById('itemModal').classList.remove('open');
+      document.getElementById('profileModal').classList.remove('open');
+      document.getElementById('sidebar').classList.remove('open');
+      searchResults.classList.remove('open');
+      searchInput.value = '';
+      onlyFav = false; onlyUnread = false; onlyNotes = false;
+      document.getElementById('levelFilter').value = 'all';
+      document.getElementById('sortFilter').value = 'default';
+      document.getElementById('onlyUnreadBtn').style.borderColor = '';
+      document.getElementById('onlyNotesBtn').style.borderColor = '';
+      document.getElementById('onlyFavBtn').style.opacity = '1';
+      history.replaceState(null, '', location.pathname + location.search);
+      updateSeoForItem(null);
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeItemModal() {
+      document.getElementById('itemModal').classList.remove('open');
+      history.replaceState(null, '', location.pathname + location.search);
+      updateSeoForItem(null); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    searchInput.addEventListener('input', () => {
+      const q = normalizeSearch(searchInput.value);
+      if (!q) { searchResults.classList.remove('open'); return; }
+      const tokens = q.split(' ').filter(Boolean);
+      const hits = searchIndex.map(row => ({ row, score: tokens.reduce((a, tk) => a + (normalizeSearch(`${row.t} ${row.e} ${(row.g || []).join(' ')}`).includes(tk) ? 1 : 0), 0) }))
+        .filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 15);
+      searchResults.innerHTML = hits.length
+        ? hits.map(h => `<div class="search-item" data-id="${escapeHtml(h.row.id)}"><span>${escapeHtml(h.row.t)}</span><small style="color:var(--blue)">${escapeHtml(h.row.c)}</small></div>`).join('')
+        : '<div class="search-item"><small>نتیجه‌ای پیدا نشد.</small></div>';
+      searchResults.classList.add('open');
+      searchResults.querySelectorAll('.search-item[data-id]').forEach(el => { el.onclick = () => { searchResults.classList.remove('open'); openById(el.dataset.id); }; });
+    });
+
+    document.addEventListener('click', e => { if (!e.target.closest('.search-box')) searchResults.classList.remove('open'); });
+
+    document.getElementById('goHomeTopBtn').onclick = goHomeClean;
+    document.getElementById('backHomeProfileBtn').onclick = goHomeClean;
+    document.getElementById('randomItemBtn').onclick = () => { const pool = currentItems.length ? currentItems : searchIndex; if (!pool.length) return; openById(pool[Math.floor(Math.random() * pool.length)].id); };
+    document.getElementById('neonBoostBtn').onclick = () => { document.body.classList.toggle('neon-boost'); document.getElementById('neonBoostBtn').classList.toggle('btn3d-red'); };
+
+    document.getElementById('toggleReadBtn').onclick = () => { if (!activeItem) return; if (!profile.readIds.includes(activeItem.id)) { profile.readIds.push(activeItem.id); profile.xp += 10; } profile.notes[activeItem.id] = document.getElementById('mNote').value.trim(); saveProfile(); renderGrid(); openItem(activeItem); };
+    document.getElementById('toggleFavBtn').onclick = () => { if (!activeItem) return; const idx = profile.favIds.indexOf(activeItem.id); if (idx >= 0) profile.favIds.splice(idx, 1); else profile.favIds.push(activeItem.id); saveProfile(); renderGrid(); openItem(activeItem); };
+    document.getElementById('copyLinkBtn').onclick = () => { if (!activeItem) return; navigator.clipboard?.writeText(`${location.origin}${location.pathname}#item=${encodeURIComponent(activeItem.id)}`); alert('لینک مستقیم این مدخل کپی شد.'); };
+    document.getElementById('mNote').addEventListener('change', () => { if (activeItem) { profile.notes[activeItem.id] = document.getElementById('mNote').value.trim(); saveProfile(); renderGrid(); } });
+
+    function renderProfileExtras() {
+      const svcList = document.getElementById('svcList');
+      svcList.innerHTML = '';
+      if (!profile.services.length) {
+        svcList.innerHTML = '<div class="box">هنوز سرویسی ثبت نشده است.</div>';
+      } else {
+        profile.services.forEach((s, i) => {
+          const row = document.createElement('div');
+          row.className = 'box';
+          row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin:6px 0;';
+          const span = document.createElement('span');
+          span.innerHTML = `<strong>${escapeHtml(s.title)}</strong> — <span class="num-font">${Number(s.km || 0)} km</span> (${escapeHtml(s.date)})`;
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn3d btn3d-red';
+          delBtn.style.cssText = 'padding:4px 8px;font-size:11px;';
+          delBtn.textContent = 'حذف';
+          delBtn.onclick = () => { profile.services.splice(i, 1); saveProfile(); renderProfileExtras(); };
+          row.append(span, delBtn);
+          svcList.appendChild(row);
+        });
+      }
+
+      const notesList = document.getElementById('notesList');
+      notesList.innerHTML = '';
+      const entries = Object.entries(profile.notes).filter(([, v]) => v && v.trim());
+      if (!entries.length) {
+        notesList.innerHTML = '<div class="box">هنوز یادداشتی روی مطالب ننوشته‌ای.</div>';
+      } else {
+        entries.forEach(([id, text]) => {
+          const hit = searchIndex.find(x => x.id === id);
+          const box = document.createElement('div');
+          box.className = 'box';
+          box.style.cursor = 'pointer';
+          box.innerHTML = `<strong>${escapeHtml(hit?.t || id)}</strong> <small style="color:var(--blue);">(${escapeHtml(hit?.c || 'یادداشت')})</small><div style="margin-top:4px;">${escapeHtml(text)}</div>`;
+          box.onclick = () => { document.getElementById('profileModal').classList.remove('open'); openById(id); };
+          notesList.appendChild(box);
+        });
+      }
+      updateServiceMeters();
+      renderQuiz();
+    }
+
+    document.getElementById('addSvcBtn').onclick = () => {
+      const title = document.getElementById('svcTitle').value.trim();
+      const km = Number(document.getElementById('svcKm').value || profile.km || 0);
+      if (!title) return;
+      profile.services.unshift({ title, km, date: new Date().toLocaleDateString('fa-IR') });
+      document.getElementById('svcTitle').value = ''; document.getElementById('svcKm').value = '';
+      saveProfile(); renderProfileExtras();
+    };
+
+    document.getElementById('openProfileBtn').onclick = () => { document.getElementById('pName').value = profile.name; document.getElementById('pBike').value = profile.bike; document.getElementById('pKm').value = profile.km; renderStats(); renderProfileExtras(); document.getElementById('profileModal').classList.add('open'); };
+    document.getElementById('saveProfileBtn').onclick = () => { profile.name = document.getElementById('pName').value.trim() || 'رایدر ویراژینو'; profile.bike = document.getElementById('pBike').value.trim(); profile.km = Number(document.getElementById('pKm').value || 0); saveProfile(); alert('پروفایل ذخیره شد.'); };
+    document.getElementById('exportProfileBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(profile, null, 2)], { type: 'application/json' })); a.download = 'virazhino-profile-backup.json'; a.click(); };
+    document.getElementById('importProfileInput').onchange = async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      try { const data = JSON.parse(await file.text()); if (!Array.isArray(data.readIds) || !Array.isArray(data.favIds)) throw new Error('invalid'); profile = { ...defaultProfile(), ...data, xp: Math.max(0, Number(data.xp || 0)), services: Array.isArray(data.services) ? data.services : [], quizAnswered: Array.isArray(data.quizAnswered) ? data.quizAnswered : [] }; saveProfile(); renderGrid(); renderProfileExtras(); alert('بکاپ با موفقیت بازیابی شد.'); } catch { alert('فایل بکاپ معتبر نیست.'); }
+    };
+
+    document.getElementById('backHomeModalBtn').onclick = goHomeClean;
+    document.getElementById('closeItemModal').onclick = closeItemModal;
+    document.getElementById('closeProfileModal').onclick = () => document.getElementById('profileModal').classList.remove('open');
+    document.getElementById('levelFilter').onchange = renderGrid;
+    document.getElementById('sortFilter').onchange = renderGrid;
+    document.getElementById('onlyFavBtn').onclick = () => { onlyFav = !onlyFav; document.getElementById('onlyFavBtn').style.opacity = onlyFav ? '0.85' : '1'; renderGrid(); };
+    document.getElementById('onlyUnreadBtn').onclick = () => { onlyUnread = !onlyUnread; document.getElementById('onlyUnreadBtn').style.borderColor = onlyUnread ? 'var(--ok)' : ''; renderGrid(); };
+    document.getElementById('onlyNotesBtn').onclick = () => { onlyNotes = !onlyNotes; document.getElementById('onlyNotesBtn').style.borderColor = onlyNotes ? 'var(--blue)' : ''; renderGrid(); };
+    document.getElementById('resetFilterBtn').onclick = () => { onlyFav = false; onlyUnread = false; onlyNotes = false; document.getElementById('levelFilter').value = 'all'; document.getElementById('sortFilter').value = 'default'; document.getElementById('onlyUnreadBtn').style.borderColor = ''; document.getElementById('onlyNotesBtn').style.borderColor = ''; renderGrid(); };
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeItemModal(); document.getElementById('profileModal').classList.remove('open'); searchResults.classList.remove('open'); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); searchInput.focus(); }
+    });
+
+    document.getElementById('navHome').onclick = goHomeClean;
+    document.getElementById('navCats').onclick = () => document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('navSearch').onclick = () => searchInput.focus();
+    document.getElementById('navProfile').onclick = () => document.getElementById('openProfileBtn').click();
+
+    (async function init() {
+      const grid = document.getElementById('itemsGrid'), titleEl = document.getElementById('currentCatTitle');
+      try { manifest = await tryFetchJson('data/manifest.json'); animateCount(document.getElementById('targetCount'), manifest.totalTargetItems || 24000); renderCategories(); }
+      catch (err) { if (titleEl) titleEl.textContent = 'خطا در بارگذاری manifest.json'; if (grid) grid.innerHTML = `<div class="box warn"><strong>جزئیات خطا:</strong> ${escapeHtml(err.message)}</div>`; return; }
+      try { searchIndex = await tryFetchJson('data/search-index.json'); } catch { searchIndex = []; }
+      animateCount(document.getElementById('indexedCount'), searchIndex.length); renderStats();
+      const cats = Array.isArray(manifest.categories) ? manifest.categories : [];
+      if (cats.length) { try { await selectCategory(cats[0]); } catch (err) { if (titleEl) titleEl.textContent = cats[0].title || 'خطا در شارد'; if (grid) grid.innerHTML = `<div class="box warn"><strong>خطا در بارگذاری شارد:</strong> ${escapeHtml(err.message)}</div>`; } }
+      const match = location.hash.match(/#item=([^&]+)/);
+      if (match) openById(decodeURIComponent(match[1]));
+      syncFixedBars();
+    })();
+  </script>
+</body>
+</html>
