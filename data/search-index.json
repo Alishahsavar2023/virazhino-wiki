@@ -1554,5 +1554,61 @@
       "مکانیک ترمز",
       "تیونینگ ترمز"
     ]
+  },
+  {
+    "id": "rectifier-regulator-stator-test",
+    "t": "تست کویل شارژ (استاتور) و یکسوساز (رگولاتور): چرا باتری نو هم خالی می‌شود؟",
+    "e": "Motorcycle Stator & Regulator Rectifier Testing",
+    "c": "برق، ECU و سیستم خنک‌کننده",
+    "l": "intermediate",
+    "f": "data/electrical-cooling/electrical-cooling-02.json",
+    "g": [
+      "استاتور موتور",
+      "رگولاتور شارژ",
+      "تست باتری",
+      "برق موتور"
+    ]
+  },
+  {
+    "id": "thermostat-coolant-bleed-guide",
+    "t": "ترموستات، ضدیخ و هواگیری مدار رادیاتور موتور آب‌خنک",
+    "e": "Motorcycle Thermostat, Coolant & Bleeding Basics",
+    "c": "برق، ECU و سیستم خنک‌کننده",
+    "l": "intermediate",
+    "f": "data/electrical-cooling/electrical-cooling-02.json",
+    "g": [
+      "رادیاتور موتور",
+      "ضدیخ",
+      "هواگیری رادیاتور",
+      "خنک کاری"
+    ]
+  },
+  {
+    "id": "starter-relay-click-no-crank",
+    "t": "عیب‌یابی صدای «تیک» رله استارت و روشن نشدن موتور",
+    "e": "Starter Relay Click No-Crank Troubleshooting",
+    "c": "برق، ECU و سیستم خنک‌کننده",
+    "l": "beginner",
+    "f": "data/electrical-cooling/electrical-cooling-02.json",
+    "g": [
+      "رله استارت",
+      "استارت موتور",
+      "عیب یابی برق",
+      "باتری"
+    ]
+  },
+  {
+    "id": "auxiliary-led-lights-relay-wiring",
+    "t": "نصب اصولی پروژکتور و چراغ کمکی (LED) با رله و فیوز اختصاصی",
+    "e": "Auxiliary LED Light Wiring with Relay & Fuse",
+    "c": "برق، ECU و سیستم خنک‌کننده",
+    "l": "intermediate",
+    "f": "data/electrical-cooling/electrical-cooling-02.json",
+    "g": [
+      "پروژکتور موتور",
+      "سیم کشی LED",
+      "رله و فیوز",
+      "تجهیزات برقی"
+    ]
   }
 ]
