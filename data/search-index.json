@@ -712,5 +712,61 @@
       "نگهداری موتور",
       "سرویس"
     ]
+  },
+  {
+    "id": "air-filter-paper-foam-highflow",
+    "t": "تفاوت فیلتر هوای کاغذی، فومی (اسفنجی) و اسپرت (High-Flow)",
+    "e": "Paper vs Foam vs High-Flow Motorcycle Air Filters",
+    "c": "فیلترها، هواکش و اگزوز",
+    "l": "beginner",
+    "f": "data/intake-exhaust-filters/intake-exhaust-filters-01.json",
+    "g": [
+      "فیلتر هوا",
+      "هواکش موتور",
+      "مصرف سوخت",
+      "سرویس"
+    ]
+  },
+  {
+    "id": "fuel-filter-clogged-signs",
+    "t": "نشانه‌های گرفتگی صافی بنزین و فیلتر پمپ سوخت موتور",
+    "e": "Clogged Motorcycle Fuel Filter Symptoms",
+    "c": "فیلترها، هواکش و اگزوز",
+    "l": "intermediate",
+    "f": "data/intake-exhaust-filters/intake-exhaust-filters-01.json",
+    "g": [
+      "صافی بنزین",
+      "فیلتر سوخت",
+      "پمپ بنزین",
+      "انژکتور"
+    ]
+  },
+  {
+    "id": "slipon-vs-full-exhaust",
+    "t": "تفاوت اگزوز اسلیپ‌آن (Slip-On) و فول‌سیستم در موتور",
+    "e": "Slip-On vs Full System Motorcycle Exhaust",
+    "c": "فیلترها، هواکش و اگزوز",
+    "l": "intermediate",
+    "f": "data/intake-exhaust-filters/intake-exhaust-filters-01.json",
+    "g": [
+      "اگزوز موتور",
+      "اسلیپ آن",
+      "فول سیستم",
+      "تیونینگ"
+    ]
+  },
+  {
+    "id": "exhaust-backpressure-basics",
+    "t": "بک‌پرشر (فشار برگشتی اگزوز) چیست و چرا لولهٔ خالی موتور را تنبل می‌کند؟",
+    "e": "Motorcycle Exhaust Backpressure Explained",
+    "c": "فیلترها، هواکش و اگزوز",
+    "l": "pro",
+    "f": "data/intake-exhaust-filters/intake-exhaust-filters-01.json",
+    "g": [
+      "بک پرشر",
+      "اگزوز",
+      "گشتاور",
+      "مکانیک موتور"
+    ]
   }
 ]
