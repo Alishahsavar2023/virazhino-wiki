@@ -824,5 +824,61 @@
       "مسیریابی",
       "لوازم جانبی"
     ]
+  },
+  {
+    "id": "pre-trip-motorcycle-checklist",
+    "t": "چک‌لیست طلایی قبل از سفر با موتور (T-CLOCS به زبان ساده)",
+    "e": "Pre-Trip Motorcycle Inspection Checklist (T-CLOCS)",
+    "c": "سفر، تورینگ و کمپینگ",
+    "l": "beginner",
+    "f": "data/touring-camping/touring-camping-01.json",
+    "g": [
+      "سفر با موتور",
+      "تورینگ",
+      "چک لیست",
+      "ایمنی سفر"
+    ]
+  },
+  {
+    "id": "touring-tool-kit-essentials",
+    "t": "جعبه ابزار و کیت اضطراری سفر با موتور: چه چیزهایی واقعاً لازم است؟",
+    "e": "Essential Motorcycle Touring Tool Kit",
+    "c": "سفر، تورینگ و کمپینگ",
+    "l": "beginner",
+    "f": "data/touring-camping/touring-camping-01.json",
+    "g": [
+      "ابزار موتور",
+      "پنچرگیری",
+      "کیت اضطراری",
+      "تورینگ"
+    ]
+  },
+  {
+    "id": "fatigue-hydration-long-rides",
+    "t": "مدیریت خستگی، گرمازدگی و زمان استراحت در سفرهای طولانی",
+    "e": "Rider Fatigue & Hydration Management on Long Rides",
+    "c": "سفر، تورینگ و کمپینگ",
+    "l": "beginner",
+    "f": "data/touring-camping/touring-camping-01.json",
+    "g": [
+      "خستگی رایدر",
+      "گرمازدگی",
+      "استراحت در سفر",
+      "تورینگ"
+    ]
+  },
+  {
+    "id": "group-riding-formation-signals",
+    "t": "آرایش گروهی (Staggered) و علائم دستی در سفرهای گروهی با موتور",
+    "e": "Group Motorcycle Riding Formation & Signals",
+    "c": "سفر، تورینگ و کمپینگ",
+    "l": "intermediate",
+    "f": "data/touring-camping/touring-camping-01.json",
+    "g": [
+      "سفر گروهی",
+      "آرایش زیگزاگی",
+      "تورینگ",
+      "ایمنی"
+    ]
   }
 ]
