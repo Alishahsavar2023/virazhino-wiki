@@ -483,5 +483,61 @@
       "مصرف سوخت",
       "سرویس"
     ]
+  },
+  {
+    "id": "cornering-vision-countersteering",
+    "t": "دید در پیچ و کانتر‌استیرینگ (Countersteering) به زبان ساده",
+    "e": "Motorcycle Cornering Vision & Countersteering",
+    "c": "مهارت‌های سواری و کنترل",
+    "l": "beginner",
+    "f": "data/riding-skills/riding-skills-01.json",
+    "g": [
+      "پیچیدن",
+      "کانتر استیرینگ",
+      "دید رایدر",
+      "مهارت سواری"
+    ]
+  },
+  {
+    "id": "wet-road-riding-basics",
+    "t": "اصول موتورسواری در باران و آسفالت خیس بدون استرس",
+    "e": "Wet Weather Motorcycle Riding Basics",
+    "c": "مهارت‌های سواری و کنترل",
+    "l": "intermediate",
+    "f": "data/riding-skills/riding-skills-01.json",
+    "g": [
+      "باران",
+      "آسفالت خیس",
+      "چسبندگی تایر",
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "emergency-braking-posture",
+    "t": "تکنیک ترمزگیری اضطراری و تقسیم نیرو بین جلو و عقب",
+    "e": "Emergency Braking Posture on Motorcycles",
+    "c": "مهارت‌های سواری و کنترل",
+    "l": "intermediate",
+    "f": "data/riding-skills/riding-skills-01.json",
+    "g": [
+      "ترمز اضطراری",
+      "ترمز جلو",
+      "تکنیک سواری",
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "traffic-filtering-etiquette",
+    "t": "اصول حرکت بین خطوط (Filtering) و نقاط کور خودروها",
+    "e": "Safe Lane Filtering & Blind Spots",
+    "c": "مهارت‌های سواری و کنترل",
+    "l": "beginner",
+    "f": "data/riding-skills/riding-skills-01.json",
+    "g": [
+      "نقطه کور",
+      "ترافیک شهری",
+      "آینه موتور",
+      "ایمنی"
+    ]
   }
 ]
